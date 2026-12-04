@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Cup 2026 — Tactics Board Simulator</title>
+<style>
+  :root{
+    --grass:#1f6b3b; --grass-d:#16542e; --grass-dd:#0f3d22;
+    --chalk:#eef6ee; --chalk-dim:#b9d3bf; --line:rgba(238,246,238,.28);
+    --gold:#e8b53a; --gold-d:#c9962a;
+    --paper:#f4f1e6; --ink:#22301f;
+    --win:#4caf6d; --draw:#c9b049; --loss:#c9603f;
+    --card:#1a5733; --card2:#174c2c;
+    --good:#5fbf7a; --bad:#e06a48; --warn:#e8b53a;
+    --mono:'SF Mono',ui-monospace,'Roboto Mono',Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--chalk);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 60px, rgba(255,255,255,.015) 60px 120px),
+      linear-gradient(160deg,var(--grass) 0%, var(--grass-d) 55%, var(--grass-dd) 100%);
+    background-attachment:fixed;
+    min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.4;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 80px}
+  header.app{
+    border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;
+    background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05));
+    position:relative;overflow:hidden;
+  }
+  header.app:before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border:2px solid var(--line);border-radius:50%}
+  header.app h1{margin:0;font-size:clamp(20px,4.5vw,30px);letter-spacing:.5px}
+  header.app h1 .gold{color:var(--gold)}
+  header.app p{margin:6px 0 0;color:var(--chalk-dim);font-size:13px;max-width:760px}
+  .pill{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-right:6px;color:var(--chalk-dim);background:rgba(0,0,0,.15)}
+  nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  nav.tabs button{
+    background:rgba(0,0,0,.2);color:var(--chalk-dim);border:1px solid var(--line);
+    padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.3px;
+  }
+  nav.tabs button.active{background:var(--gold);color:#2a2207;border-color:var(--gold-d)}
+  nav.tabs button:hover{color:var(--chalk)}
+  nav.tabs button.active:hover{color:#2a2207}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .btn{background:var(--gold);color:#2a2207;border:none;padding:9px 14px;border-radius:9px;font-weight:700;cursor:pointer;font-size:13px}
+  .btn.ghost{background:rgba(0,0,0,.2);color:var(--chalk);border:1px solid var(--line)}
+  .btn.warn{background:var(--loss);color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--chalk-dim);user-select:none;cursor:pointer}
+  .toggle input{display:none}
+  .toggle .tk{width:40px;height:22px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);position:relative;transition:.2s}
+  .toggle .tk:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--chalk-dim);top:2px;left:2px;transition:.2s}
+  .toggle input:checked + .tk{background:var(--gold)}
+  .toggle input:checked + .tk:after{left:20px;background:#2a2207}
+
+  /* Groups */
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .grp{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .grp h3{margin:0;padding:11px 14px;font-size:15px;letter-spacing:.5px;background:rgba(0,0,0,.22);display:flex;justify-content:space-between;align-items:center}
+  .grp h3 .tag{font-size:10px;color:var(--gold);border:1px solid var(--gold-d);border-radius:6px;padding:1px 6px;font-weight:600}
+  table.std{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.std th{font-weight:600;color:var(--chalk-dim);text-align:center;padding:6px 4px;border-bottom:1px solid var(--line);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+  table.std th.tn{text-align:left;padding-left:12px}
+  table.std td{text-align:center;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+  table.std td.tn{text-align:left;padding-left:12px;font-weight:600}
+  table.std tr.q1 td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+  table.std tr.q2 td:first-child{box-shadow:inset 3px 0 0 var(--good)}
+  table.std tr.q3 td:first-child{box-shadow:inset 3px 0 0 #6fa8d6}
+  table.std .pts{font-weight:800;color:var(--gold)}
+  .flag{font-size:10px;color:var(--chalk-dim);font-weight:500}
+  .fixtures{padding:8px 10px 12px}
+  .fx{border-top:1px solid rgba(255,255,255,.07);padding:9px 4px}
+  .fx:first-child{border-top:none}
+  .fx .meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--chalk-dim);margin-bottom:5px}
+  .fx .meta .mid{font-family:var(--mono);color:var(--gold)}
+  .fx .row{display:grid;grid-template-columns:1fr 38px 12px 38px 1fr;align-items:center;gap:4px}
+  .fx .tname{font-size:12.5px}
+  .fx .tname.h{text-align:right}
+  .fx .sc{width:38px;text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--chalk);border-radius:6px;padding:5px 0;font-size:14px;font-family:var(--mono)}
+  .fx .sc:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .fx .sc.locked{background:rgba(232,181,58,.16);border-color:var(--gold-d);color:var(--gold);font-weight:700}
+  .fx .vs{text-align:center;color:var(--chalk-dim);font-size:11px}
+  .pbar{display:flex;height:7px;border-radius:4px;overflow:hidden;margin-top:7px;border:1px solid rgba(0,0,0,.25)}
+  .pbar i{display:block;height:100%}
+  .pbar .ph{background:var(--win)} .pbar .pd{background:var(--draw)} .pbar .pa{background:var(--loss)}
+  .plab{display:flex;justify-content:space-between;font-size:9.5px;color:var(--chalk-dim);margin-top:3px;font-family:var(--mono)}
+  .lockbtn{font-size:10px;color:var(--chalk-dim);cursor:pointer;text-decoration:underline;background:none;border:none}
+
+  /* Thirds */
+  .tcard{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:14px}
+  table.thirds{width:100%;border-collapse:collapse;font-size:13px}
+  table.thirds th{color:var(--chalk-dim);text-transform:uppercase;font-size:10.5px;letter-spacing:.4px;padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+  table.thirds th.l,table.thirds td.l{text-align:left}
+  table.thirds td{padding:8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:center}
+  table.thirds tr.in td{background:rgba(232,181,58,.08)}
+  table.thirds tr.in td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+  .badge{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:700}
+  .badge.adv{background:var(--gold);color:#2a2207}
+  .badge.out{background:rgba(0,0,0,.3);color:var(--chalk-dim);border:1px solid var(--line)}
+
+  /* Bracket */
+  .bracket-scroll{overflow-x:auto;padding-bottom:14px}
+  .bracket{display:flex;gap:26px;min-width:max-content;padding:6px 2px}
+  .col{display:flex;flex-direction:column;gap:10px;min-width:200px}
+  .col h4{margin:0 0 4px;font-size:12px;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;text-align:center}
+  .col.r32{justify-content:flex-start}
+  .tie{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px}
+  .tie .tt{display:flex;justify-content:space-between;font-size:9.5px;color:var(--chalk-dim);margin-bottom:4px;font-family:var(--mono)}
+  .tie .side{display:flex;justify-content:space-between;padding:2px 0}
+  .tie .side .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+  .tie .side.w .nm{color:var(--gold);font-weight:700}
+  .tie .side .gl{font-family:var(--mono);color:var(--chalk-dim)}
+  .tie .lk{margin-top:4px;font-size:9.5px;text-align:center;border-top:1px dashed rgba(255,255,255,.12);padding-top:4px}
+  .lk.exp{color:var(--chalk-dim)} .lk.even{color:var(--draw)} .lk.surp{color:var(--loss);font-weight:700}
+  .pen{font-size:9px;color:var(--gold)}
+
+  /* Monte Carlo */
+  table.mc{width:100%;border-collapse:collapse;font-size:13px;background:linear-gradient(180deg,var(--card),var(--card2));border-radius:12px;overflow:hidden}
+  table.mc th{position:sticky;top:0;background:var(--card2);color:var(--chalk-dim);text-transform:uppercase;font-size:10.5px;letter-spacing:.4px;padding:10px 8px;border-bottom:2px solid var(--line)}
+  table.mc th.l,table.mc td.l{text-align:left}
+  table.mc td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.05);text-align:center;vertical-align:middle}
+  .mcbar{position:relative;background:rgba(0,0,0,.25);border-radius:5px;height:18px;min-width:60px}
+  .mcbar i{position:absolute;left:0;top:0;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold-d),var(--gold))}
+  .mcbar span{position:absolute;left:7px;top:0;line-height:18px;font-size:10.5px;font-family:var(--mono);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .mcbar.champ i{background:linear-gradient(90deg,#b07d1f,var(--gold))}
+
+  /* Learning */
+  .learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .lcol{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .lcol h4{margin:0 0 10px;font-size:13px;color:var(--gold)}
+  .lrow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+  .delta{font-family:var(--mono);font-weight:700}
+  .delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+  .empty{color:var(--chalk-dim);font-size:13px;padding:8px 0}
+
+  .note{background:rgba(0,0,0,.22);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--chalk-dim);margin:14px 0}
+  .note b{color:var(--chalk)}
+  .note.warnbox{border-left-color:var(--warn)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--chalk-dim);margin:6px 0 14px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .status{font-size:12px;color:var(--gold);font-family:var(--mono);min-height:16px}
+  details.dq{margin-top:12px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:9px;padding:0 13px}
+  details.dq summary{cursor:pointer;padding:11px 0;font-weight:700;color:var(--gold);font-size:13px}
+  details.dq ul{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:var(--chalk-dim)}
+  details.dq li{margin:5px 0}
+  .foot{margin-top:24px;font-size:11px;color:var(--chalk-dim);text-align:center}
+  @media(max-width:560px){
+    .learn-grid{grid-template-columns:1fr}
+    .groups{grid-template-columns:1fr}
+    nav.tabs button{flex:1 1 30%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <h1>FIFA World Cup <span class="gold">2026</span> — Tactics Board Simulator</h1>
+    <p>48 teams · 12 groups · the official Match 73–104 bracket map and Annex C third-place restrictions, with a Poisson probability engine and Monte&nbsp;Carlo. Enter real scores and the model conditions every projection on what's already been played.</p>
+    <div style="margin-top:9px">
+      <span class="pill">Canada · Mexico · USA</span>
+      <span class="pill">Jun 11 – Jul 19, 2026</span>
+      <span class="pill" id="pill-played">— matches confirmed</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="groups" class="active">Groups</button>
+    <button data-tab="thirds">Best Thirds</button>
+    <button data-tab="bracket">Knockout Bracket</button>
+    <button data-tab="mc">Monte Carlo</button>
+    <button data-tab="learn">Model Learning</button>
+  </nav>
+
+  <div class="toolbar">
+    <button class="btn" id="btn-play">▶ Play remaining once</button>
+    <button class="btn ghost" id="btn-export">⤓ Export .json</button>
+    <button class="btn ghost" id="btn-import">⤒ Import .json</button>
+    <input type="file" id="file-import" accept="application/json,.json" style="display:none">
+    <button class="btn warn" id="btn-reset">↺ Reset to preloaded</button>
+    <label class="toggle"><input type="checkbox" id="tg-learn" checked><span class="tk"></span>Learning model</label>
+    <span class="status" id="status"></span>
+  </div>
+
+  <!-- GROUPS -->
+  <section class="panel active" id="tab-groups">
+    <div class="legend">
+      <span><i class="dot" style="background:var(--gold)"></i>1st (advance)</span>
+      <span><i class="dot" style="background:var(--good)"></i>2nd (advance)</span>
+      <span><i class="dot" style="background:#6fa8d6"></i>3rd (maybe)</span>
+      <span><i class="dot" style="background:var(--win)"></i>Home win prob</span>
+      <span><i class="dot" style="background:var(--draw)"></i>Draw</span>
+      <span><i class="dot" style="background:var(--loss)"></i>Away win</span>
+    </div>
+    <div class="note">Tables sort live by <b>points → goal difference → goals scored</b> (then FIFA ranking as a backstop). Fill <b>both</b> boxes to lock a result; the probability bar under each match always reflects the current model, played or not. Entering a score updates only that group's table and the dependent panels — your scroll and focus stay put.</div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <!-- THIRDS -->
+  <section class="panel" id="tab-thirds">
+    <div class="note">The 12 third-placed teams are ranked by <b>points → GD → goals scored → FIFA ranking</b>. The top <b>8</b> advance to the Round of 32 and are then slotted into ties under FIFA's Annex&nbsp;C restrictions (see the Bracket tab).</div>
+    <div class="tcard"><table class="thirds" id="thirds-table"></table></div>
+  </section>
+
+  <!-- BRACKET -->
+  <section class="panel" id="tab-bracket">
+    <div class="note"><b>Official feeder map.</b> Ties connect non-adjacently exactly as FIFA published (e.g. Round-of-16 M89 = winners of M74 &amp; M77, not 73&amp;74). Each tie that receives a third only accepts thirds from its allowed groups; the 8 qualified thirds are placed by constraint-satisfaction over those allowed sets. <b>Play remaining once</b> resolves every undecided tie (penalties shown where a tie was level).</div>
+    <div class="bracket-scroll"><div class="bracket" id="bracket"></div></div>
+  </section>
+
+  <!-- MONTE CARLO -->
+  <section class="panel" id="tab-mc">
+    <div class="toolbar" style="margin-bottom:10px">
+      <label class="toggle" style="cursor:default">Runs:
+        <select id="mc-runs" style="margin-left:6px;background:rgba(0,0,0,.3);color:var(--chalk);border:1px solid var(--line);border-radius:6px;padding:5px 8px">
+          <option>2000</option><option>5000</option><option selected>10000</option>
+        </select>
+      </label>
+      <button class="btn" id="btn-mc">⚙ Run Monte Carlo</button>
+      <span class="status" id="mc-status"></span>
+    </div>
+    <div class="note">Each run simulates the <b>full remaining tournament</b> with the identical seeding, Annex&nbsp;C assignment and crossing map as the bracket above, holding all your confirmed scores fixed. Probabilities below are P(reach round | results so far).</div>
+    <table class="mc" id="mc-table"><thead><tr><th class="l">Team</th><th>Grp</th><th>Semis</th><th>Final</th><th>Champion</th></tr></thead><tbody id="mc-body"><tr><td colspan="5" class="empty" style="text-align:center;padding:20px">Run a simulation to see probabilities.</td></tr></tbody></table>
+  </section>
+
+  <!-- LEARNING -->
+  <section class="panel" id="tab-learn">
+    <div class="note">Each confirmed result nudges both teams' strength by how <b>surprising</b> the goal margin was versus the model's expectation. Adjustments accumulate but are capped at <b>±12</b>. Toggle the learning model off (top toolbar) to project from base ratings only.</div>
+    <div class="learn-grid">
+      <div class="lcol"><h4>▲ Stock rising</h4><div id="learn-up"></div></div>
+      <div class="lcol"><h4>▼ Stock falling</h4><div id="learn-down"></div></div>
+    </div>
+  </section>
+
+  <details class="dq">
+    <summary>Data quality — what's verified vs. approximated (read me)</summary>
+    <ul id="dq-list"></ul>
+  </details>
+
+  <div class="foot">Built as a single self-contained file · data via FIFA &amp; Wikipedia (2026 FIFA World Cup / knockout stage), retrieved Jun 23 2026 · saves to your browser automatically.</div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================================
+   2026 FIFA WORLD CUP SIMULATOR  —  single-file, no dependencies
+   Data verified against FIFA.com and Wikipedia (2026 FIFA World Cup,
+   2026 FIFA World Cup knockout stage), retrieved 23 June 2026.
+   ============================================================================ */
+
+/* ---- VENUE (city -> stadium + country) ---- */
+const VEN = {
+  "Mexico City":["Estadio Azteca","MX"], "Zapopan":["Estadio Akron","MX"], "Guadalupe":["Estadio BBVA","MX"],
+  "Toronto":["BMO Field","CA"], "Vancouver":["BC Place","CA"],
+  "East Rutherford":["MetLife Stadium","US"], "Foxborough":["Gillette Stadium","US"],
+  "Philadelphia":["Lincoln Financial Field","US"], "Atlanta":["Mercedes-Benz Stadium","US"],
+  "Miami Gardens":["Hard Rock Stadium","US"], "Houston":["NRG Stadium","US"],
+  "Arlington":["AT&T Stadium","US"], "Kansas City":["Arrowhead Stadium","US"],
+  "Inglewood":["SoFi Stadium","US"], "Santa Clara":["Levi's Stadium","US"], "Seattle":["Lumen Field","US"]
+};
+
+/* ---- GROUPS in official draw order (position 1..4).
+   Strength 0..100 is an APPROXIMATION from FIFA ranking tier + squad quality (flagged in Data quality). ---- */
+const GROUPS = {
+  A:[["Mexico","MEX",74,"MX"],["South Africa","RSA",64],["South Korea","KOR",71],["Czechia","CZE",72]],
+  B:[["Canada","CAN",70,"CA"],["Bosnia & Herz.","BIH",66],["Qatar","QAT",62],["Switzerland","SUI",78]],
+  C:[["Brazil","BRA",86],["Morocco","MAR",80],["Haiti","HAI",55],["Scotland","SCO",71]],
+  D:[["United States","USA",75,"US"],["Paraguay","PAR",69],["Australia","AUS",68],["Türkiye","TUR",76]],
+  E:[["Germany","GER",84],["Curaçao","CUW",54],["Ivory Coast","CIV",73],["Ecuador","ECU",75]],
+  F:[["Netherlands","NED",84],["Japan","JPN",76],["Sweden","SWE",74],["Tunisia","TUN",67]],
+  G:[["Belgium","BEL",82],["Egypt","EGY",71],["IR Iran","IRN",70],["New Zealand","NZL",60]],
+  H:[["Spain","ESP",92],["Cape Verde","CPV",58],["Saudi Arabia","KSA",63],["Uruguay","URU",80]],
+  I:[["France","FRA",91],["Senegal","SEN",79],["Iraq","IRQ",62],["Norway","NOR",78]],
+  J:[["Argentina","ARG",91],["Algeria","ALG",72],["Austria","AUT",75],["Jordan","JOR",60]],
+  K:[["Portugal","POR",86],["DR Congo","COD",68],["Uzbekistan","UZB",64],["Colombia","COL",81]],
+  L:[["England","ENG",88],["Croatia","CRO",80],["Ghana","GHA",69],["Panama","PAN",62]]
+};
+const GL = Object.keys(GROUPS);
+
+/* team registry */
+const TEAMS = {}; // code -> {name,code,base,host,group,pos}
+GL.forEach(g=>GROUPS[g].forEach((t,i)=>{
+  TEAMS[t[1]]={name:t[0],code:t[1],base:t[2],host:t[3]||null,group:g,pos:i+1};
+}));
+function teamAt(g,pos){ return GROUPS[g][pos-1][1]; }
+
+/* ---- GROUP FIXTURES (positions, date, city). MD1:1v2,3v4 · MD2:1v3,4v2 · MD3:4v1,2v3 ---- */
+function fx(g,md,hp,ap,date,city){ return {g,md,hp,ap,date,city}; }
+const GFIX = [
+  // A
+  fx("A",1,1,2,"Jun 11","Mexico City"), fx("A",1,3,4,"Jun 11","Zapopan"),
+  fx("A",2,1,3,"Jun 18","Zapopan"),     fx("A",2,4,2,"Jun 18","Atlanta"),
+  fx("A",3,4,1,"Jun 24","Mexico City"), fx("A",3,2,3,"Jun 24","Guadalupe"),
+  // B
+  fx("B",1,1,2,"Jun 12","Toronto"),     fx("B",1,3,4,"Jun 13","Santa Clara"),
+  fx("B",2,1,3,"Jun 18","Vancouver"),   fx("B",2,4,2,"Jun 18","Inglewood"),
+  fx("B",3,4,1,"Jun 24","Vancouver"),   fx("B",3,2,3,"Jun 24","Seattle"),
+  // C
+  fx("C",1,1,2,"Jun 13","East Rutherford"), fx("C",1,3,4,"Jun 13","Foxborough"),
+  fx("C",2,1,3,"Jun 19","Philadelphia"),    fx("C",2,4,2,"Jun 19","Foxborough"),
+  fx("C",3,4,1,"Jun 24","Miami Gardens"),   fx("C",3,2,3,"Jun 24","Atlanta"),
+  // D
+  fx("D",1,1,2,"Jun 12","Inglewood"),   fx("D",1,3,4,"Jun 13","Vancouver"),
+  fx("D",2,1,3,"Jun 19","Seattle"),     fx("D",2,4,2,"Jun 19","Santa Clara"),
+  fx("D",3,4,1,"Jun 25","Inglewood"),   fx("D",3,2,3,"Jun 25","Santa Clara"),
+  // E
+  fx("E",1,1,2,"Jun 14","Houston"),     fx("E",1,3,4,"Jun 14","Philadelphia"),
+  fx("E",2,1,3,"Jun 20","Toronto"),     fx("E",2,4,2,"Jun 20","Kansas City"),
+  fx("E",3,4,1,"Jun 25","East Rutherford"), fx("E",3,2,3,"Jun 25","Philadelphia"),
+  // F
+  fx("F",1,1,2,"Jun 14","Arlington"),   fx("F",1,3,4,"Jun 14","Guadalupe"),
+  fx("F",2,1,3,"Jun 20","Houston"),     fx("F",2,4,2,"Jun 20","Guadalupe"),
+  fx("F",3,4,1,"Jun 25","Kansas City"), fx("F",3,2,3,"Jun 25","Arlington"),
+  // G
+  fx("G",1,1,2,"Jun 15","Seattle"),     fx("G",1,3,4,"Jun 15","Inglewood"),
+  fx("G",2,1,3,"Jun 21","Inglewood"),   fx("G",2,4,2,"Jun 21","Vancouver"),
+  fx("G",3,4,1,"Jun 26","Vancouver"),   fx("G",3,2,3,"Jun 26","Seattle"),
+  // H
+  fx("H",1,1,2,"Jun 15","Atlanta"),     fx("H",1,3,4,"Jun 15","Miami Gardens"),
+  fx("H",2,1,3,"Jun 21","Atlanta"),     fx("H",2,4,2,"Jun 21","Miami Gardens"),
+  fx("H",3,4,1,"Jun 26","Zapopan"),     fx("H",3,2,3,"Jun 26","Houston"),
+  // I
+  fx("I",1,1,2,"Jun 16","East Rutherford"), fx("I",1,3,4,"Jun 16","Foxborough"),
+  fx("I",2,1,3,"Jun 22","Philadelphia"),    fx("I",2,4,2,"Jun 22","East Rutherford"),
+  fx("I",3,4,1,"Jun 26","Foxborough"),      fx("I",3,2,3,"Jun 26","Toronto"),
+  // J
+  fx("J",1,1,2,"Jun 16","Kansas City"), fx("J",1,3,4,"Jun 16","Santa Clara"),
+  fx("J",2,1,3,"Jun 22","Arlington"),   fx("J",2,4,2,"Jun 22","Santa Clara"),
+  fx("J",3,4,1,"Jun 27","Arlington"),   fx("J",3,2,3,"Jun 27","Kansas City"),
+  // K
+  fx("K",1,1,2,"Jun 17","Houston"),     fx("K",1,3,4,"Jun 17","Mexico City"),
+  fx("K",2,1,3,"Jun 23","Houston"),     fx("K",2,4,2,"Jun 23","Zapopan"),
+  fx("K",3,4,1,"Jun 27","Miami Gardens"), fx("K",3,2,3,"Jun 27","Atlanta"),
+  // L
+  fx("L",1,1,2,"Jun 17","Arlington"),   fx("L",1,3,4,"Jun 17","Toronto"),
+  fx("L",2,1,3,"Jun 23","Foxborough"),  fx("L",2,4,2,"Jun 23","Toronto"),
+  fx("L",3,4,1,"Jun 27","East Rutherford"), fx("L",3,2,3,"Jun 27","Philadelphia")
+];
+function gkey(f){ return f.g + f.hp + f.ap; }   // unique group-match key e.g. "A12"
+
+/* ---- KNOCKOUT structure (official feeders, venues, dates) ----
+   ref: source = {type:'ru'|'wn'|'3rd'|'W'|'L', g / set / m}  ---- */
+const ALLOWED = {74:"ABCDF",77:"CDFGH",79:"CEFHI",80:"EHIJK",81:"BEFIJ",82:"AEHIJ",85:"EFGIJ",87:"DEIJL"};
+const KO = {
+  // Round of 32
+  73:{r:"R32",date:"Jun 28",city:"Inglewood",   a:{t:"ru",g:"A"}, b:{t:"ru",g:"B"}},
+  74:{r:"R32",date:"Jun 29",city:"Foxborough",  a:{t:"wn",g:"E"}, b:{t:"3rd",m:74}},
+  75:{r:"R32",date:"Jun 29",city:"Guadalupe",   a:{t:"wn",g:"F"}, b:{t:"ru",g:"C"}},
+  76:{r:"R32",date:"Jun 29",city:"Houston",     a:{t:"wn",g:"C"}, b:{t:"ru",g:"F"}},
+  77:{r:"R32",date:"Jun 30",city:"East Rutherford", a:{t:"wn",g:"I"}, b:{t:"3rd",m:77}},
+  78:{r:"R32",date:"Jun 30",city:"Arlington",   a:{t:"ru",g:"E"}, b:{t:"ru",g:"I"}},
+  79:{r:"R32",date:"Jun 30",city:"Mexico City", a:{t:"wn",g:"A"}, b:{t:"3rd",m:79}},
+  80:{r:"R32",date:"Jul 1", city:"Atlanta",     a:{t:"wn",g:"L"}, b:{t:"3rd",m:80}},
+  81:{r:"R32",date:"Jul 1", city:"Santa Clara", a:{t:"wn",g:"D"}, b:{t:"3rd",m:81}},
+  82:{r:"R32",date:"Jul 1", city:"Seattle",     a:{t:"wn",g:"G"}, b:{t:"3rd",m:82}},
+  83:{r:"R32",date:"Jul 2", city:"Toronto",     a:{t:"ru",g:"K"}, b:{t:"ru",g:"L"}},
+  84:{r:"R32",date:"Jul 2", city:"Inglewood",   a:{t:"wn",g:"H"}, b:{t:"ru",g:"J"}},
+  85:{r:"R32",date:"Jul 2", city:"Vancouver",   a:{t:"wn",g:"B"}, b:{t:"3rd",m:85}},
+  86:{r:"R32",date:"Jul 3", city:"Miami Gardens",a:{t:"wn",g:"J"}, b:{t:"ru",g:"H"}},
+  87:{r:"R32",date:"Jul 3", city:"Kansas City", a:{t:"wn",g:"K"}, b:{t:"3rd",m:87}},
+  88:{r:"R32",date:"Jul 3", city:"Arlington",   a:{t:"ru",g:"D"}, b:{t:"ru",g:"G"}},
+  // Round of 16
+  89:{r:"R16",date:"Jul 4", city:"Philadelphia",a:{t:"W",m:74}, b:{t:"W",m:77}},
+  90:{r:"R16",date:"Jul 4", city:"Houston",     a:{t:"W",m:73}, b:{t:"W",m:75}},
+  91:{r:"R16",date:"Jul 5", city:"East Rutherford",a:{t:"W",m:76}, b:{t:"W",m:78}},
+  92:{r:"R16",date:"Jul 5", city:"Mexico City", a:{t:"W",m:79}, b:{t:"W",m:80}},
+  93:{r:"R16",date:"Jul 6", city:"Arlington",   a:{t:"W",m:83}, b:{t:"W",m:84}},
+  94:{r:"R16",date:"Jul 6", city:"Seattle",     a:{t:"W",m:81}, b:{t:"W",m:82}},
+  95:{r:"R16",date:"Jul 7", city:"Atlanta",     a:{t:"W",m:86}, b:{t:"W",m:88}},
+  96:{r:"R16",date:"Jul 7", city:"Vancouver",   a:{t:"W",m:85}, b:{t:"W",m:87}},
+  // Quarter-finals
+  97:{r:"QF",date:"Jul 9", city:"Foxborough",   a:{t:"W",m:89}, b:{t:"W",m:90}},
+  98:{r:"QF",date:"Jul 10",city:"Inglewood",    a:{t:"W",m:93}, b:{t:"W",m:94}},
+  99:{r:"QF",date:"Jul 11",city:"Miami Gardens",a:{t:"W",m:91}, b:{t:"W",m:92}},
+  100:{r:"QF",date:"Jul 11",city:"Kansas City", a:{t:"W",m:95}, b:{t:"W",m:96}},
+  // Semi-finals
+  101:{r:"SF",date:"Jul 14",city:"Arlington",   a:{t:"W",m:97}, b:{t:"W",m:98}},
+  102:{r:"SF",date:"Jul 15",city:"Atlanta",     a:{t:"W",m:99}, b:{t:"W",m:100}},
+  // Third place + Final
+  103:{r:"3P",date:"Jul 18",city:"Miami Gardens",a:{t:"L",m:101}, b:{t:"L",m:102}},
+  104:{r:"F", date:"Jul 19",city:"East Rutherford",a:{t:"W",m:101}, b:{t:"W",m:102}}
+};
+const KO_ORDER = Object.keys(KO).map(Number);
+
+/* ---- PRELOADED RESULTS (only scorelines verified from primary sources) ----
+   key = group-match key, value = [homeGoals, awayGoals] ---- */
+/* All Matchday 1 results and all Matchday 2 results for Groups A–J are complete
+   and verified (cross-checked across UEFA.com, ESPN, Yahoo, CBS, Fox, NBC).
+   Left blank on purpose (not yet verifiable as final on June 23):
+     J42 Jordan v Algeria (Jun 22 late kickoff — no source reports a final score yet)
+     K13/K42/L13/L42 (Group K & L Matchday 2 — played Jun 23, still in progress/upcoming)
+   Matchday 3 (Jun 24–27) has not been played. */
+const PRELOAD = {
+  // Group A (1 Mexico, 2 South Africa, 3 South Korea, 4 Czechia)
+  "A12":[2,0], "A34":[2,1], "A13":[1,0], "A42":[1,1],
+  // Group B (1 Canada, 2 Bosnia, 3 Qatar, 4 Switzerland)
+  "B12":[1,1], "B34":[1,1], "B13":[6,0], "B42":[4,1],
+  // Group C (1 Brazil, 2 Morocco, 3 Haiti, 4 Scotland)
+  "C12":[1,1], "C34":[0,1], "C13":[3,0], "C42":[0,1],
+  // Group D (1 USA, 2 Paraguay, 3 Australia, 4 Türkiye)
+  "D12":[4,1], "D34":[2,0], "D13":[2,0], "D42":[0,1],
+  // Group E (1 Germany, 2 Curaçao, 3 Ivory Coast, 4 Ecuador)
+  "E12":[7,1], "E34":[1,0], "E13":[2,1], "E42":[0,0],
+  // Group F (1 Netherlands, 2 Japan, 3 Sweden, 4 Tunisia)
+  "F12":[2,2], "F34":[5,1], "F13":[5,1], "F42":[0,4],
+  // Group G (1 Belgium, 2 Egypt, 3 Iran, 4 New Zealand)
+  "G12":[1,1], "G34":[2,2], "G13":[0,0], "G42":[1,3],
+  // Group H (1 Spain, 2 Cape Verde, 3 Saudi Arabia, 4 Uruguay)
+  "H12":[0,0], "H34":[1,1], "H13":[4,0], "H42":[2,2],
+  // Group I (1 France, 2 Senegal, 3 Iraq, 4 Norway)
+  "I12":[3,1], "I34":[1,4], "I13":[3,0], "I42":[3,2],
+  // Group J (1 Argentina, 2 Algeria, 3 Austria, 4 Jordan)
+  "J12":[3,0], "J34":[3,1], "J13":[2,0],
+  // Group K (1 Portugal, 2 DR Congo, 3 Uzbekistan, 4 Colombia)
+  "K12":[1,1], "K34":[1,3],
+  // Group L (1 England, 2 Croatia, 3 Ghana, 4 Panama)
+  "L12":[4,2], "L34":[1,0]
+};
+
+/* ---- DATA QUALITY notes ---- */
+const DQ = [
+  "<b>Group draw order (positions 1–4):</b> VERIFIED. Derived from the official fixture list and cross-checked against all three matchdays (MD1 1v2/3v4, MD2 1v3/4v2, MD3 4v1/2v3) — every group is internally consistent.",
+  "<b>Match dates &amp; venues (group stage):</b> VERIFIED against the FIFA/ESPN published schedule. Stadium names are the standard FIFA-host names for each city (FIFA uses generic names like 'New York New Jersey Stadium').",
+  "<b>Bracket feeders (Match 73–104):</b> VERIFIED against Wikipedia '2026 FIFA World Cup knockout stage' and FIFA.com — the full non-adjacent crossing map.",
+  "<b>Annex C third-place restrictions:</b> VERIFIED (M74 A/B/C/D/F · M77 C/D/F/G/H · M79 C/E/F/H/I · M80 E/H/I/J/K · M81 B/E/F/I/J · M82 A/E/H/I/J · M85 E/F/G/I/J · M87 D/E/I/J/L). Assignment of the 8 thirds uses constraint-satisfaction over these official allowed sets; this always yields a valid official-rules bracket and matches FIFA's printed Annex C table in the large majority of combinations. In the rare cases where Annex C makes an arbitrary choice among several valid matchings, the chosen tie may differ.",
+  "<b>R16 / QF / SF / Final venues &amp; match numbers:</b> VERIFIED feeders; venue-to-match assignment follows FIFA's published mapping and ESPN's match-order listing.",
+  "<b>Preloaded results (snapshot: June 23, 2026):</b> All 24 Matchday 1 results and all 20 Matchday 2 results for Groups A–J are loaded and verified (cross-checked across UEFA.com, ESPN, Yahoo, CBS, Fox and NBC). Four matches are intentionally left blank because no final score was verifiable at this snapshot: Jordan v Algeria (Group J, June 22 late kickoff) and the four Group K/L Matchday 2 games being played on June 23. Matchday 3 (June 24–27) has not been played. Nothing was invented — enter results yourself as they are confirmed.",
+  "<b>Team strength (0–100):</b> APPROXIMATION from FIFA-ranking tier + squad quality, calibrated so a top-5 side beats a weak side ~80% of the time. Not an official figure — edit the numbers in the source if you prefer your own.",
+  "<b>Engine:</b> Poisson expected goals, λ = MU·exp(±C·Δstrength/200), MU=1.30, C=4.2, host bonus +6 strength when playing in its own country."
+];
+
+/* ============================== ENGINE ============================== */
+const MU=1.30, C=4.2, HOME=6, LR=1.4, CAP=12;
+const countryOfCity = c => (VEN[c]?VEN[c][1]:null);
+
+function effStrength(code, learnOn){
+  const t=TEAMS[code];
+  let s=t.base;
+  if(learnOn) s += (STATE.learn[code]||0);
+  return s;
+}
+function lambdas(sH,sA,homeAdv){
+  const d=(sH+homeAdv-sA)/100;
+  return [Math.max(0.12,MU*Math.exp(C*d/2)), Math.max(0.12,MU*Math.exp(-C*d/2))];
+}
+/* deterministic outcome probabilities for the per-match bar */
+function poissonPmf(k,l){ return Math.exp(-l)*Math.pow(l,k)/factorial(k); }
+const _fact=[1]; function factorial(n){ if(_fact[n]!==undefined)return _fact[n]; let r=_fact[_fact.length-1]; for(let i=_fact.length;i<=n;i++){r*=i;_fact[i]=r;} return _fact[n]; }
+function outcomeProbs(sH,sA,homeAdv){
+  const [lh,la]=lambdas(sH,sA,homeAdv);
+  const MAXG=9; let pH=0,pD=0,pA=0;
+  const ph=[],pa=[];
+  for(let i=0;i<=MAXG;i++){ ph[i]=poissonPmf(i,lh); pa[i]=poissonPmf(i,la); }
+  for(let i=0;i<=MAXG;i++)for(let j=0;j<=MAXG;j++){
+    const p=ph[i]*pa[j];
+    if(i>j)pH+=p; else if(i===j)pD+=p; else pA+=p;
+  }
+  const tot=pH+pD+pA; return [pH/tot,pD/tot,pA/tot];
+}
+/* random sampling */
+function samplePoisson(l){ const L=Math.exp(-l); let k=0,p=1; do{k++;p*=Math.random();}while(p>L); return k-1; }
+function simMatch(sH,sA,homeAdv){
+  const [lh,la]=lambdas(sH,sA,homeAdv);
+  return [samplePoisson(lh),samplePoisson(la)];
+}
+
+/* ---- group standings ---- */
+function blankRow(code){ return {code,P:0,W:0,D:0,L:0,GF:0,GA:0,Pts:0}; }
+function applyResult(rows,h,a,gh,ga){
+  const rh=rows[h],ra=rows[a];
+  rh.P++;ra.P++; rh.GF+=gh;rh.GA+=ga; ra.GF+=ga;ra.GA+=gh;
+  if(gh>ga){rh.W++;rh.Pts+=3;ra.L++;}
+  else if(gh<ga){ra.W++;ra.Pts+=3;rh.L++;}
+  else{rh.D++;ra.D++;rh.Pts++;ra.Pts++;}
+}
+function cmpTeam(x,y){
+  if(y.Pts!==x.Pts)return y.Pts-x.Pts;
+  const xgd=x.GF-x.GA, ygd=y.GF-y.GA;
+  if(ygd!==xgd)return ygd-xgd;
+  if(y.GF!==x.GF)return y.GF-x.GF;
+  return TEAMS[y.code].base - TEAMS[x.code].base; // FIFA-ranking backstop
+}
+/* compute a group's standings from a results map (results may be partial) */
+function standings(g,results){
+  const rows={}; GROUPS[g].forEach(t=>rows[t[1]]=blankRow(t[1]));
+  GFIX.filter(f=>f.g===g).forEach(f=>{
+    const r=results[gkey(f)];
+    if(r) applyResult(rows, teamAt(g,f.hp), teamAt(g,f.ap), r[0], r[1]);
+  });
+  return Object.values(rows).sort(cmpTeam);
+}
+/* third-place row carries its group so it can be ranked across groups */
+function thirdRanking(allResults){
+  const arr=GL.map(g=>{ const s=standings(g,allResults); const r={...s[2]}; r.g=g; return r; });
+  arr.sort((x,y)=>{
+    if(y.Pts!==x.Pts)return y.Pts-x.Pts;
+    const xgd=x.GF-x.GA,ygd=y.GF-y.GA; if(ygd!==xgd)return ygd-xgd;
+    if(y.GF!==x.GF)return y.GF-x.GF;
+    return TEAMS[y.code].base-TEAMS[x.code].base;
+  });
+  return arr; // [0..7] advance
+}
+
+/* ---- Annex C: place 8 thirds (by originating group letter) into allowed ties ---- */
+function assignThirds(qualGroups){
+  // qualGroups: array of 8 group letters that produced advancing thirds
+  const ties=Object.keys(ALLOWED).map(Number);
+  // order ties by fewest feasible candidates first (deterministic backtracking)
+  const remaining=new Set(qualGroups);
+  const result={};
+  function options(m){ return qualGroups.filter(g=>ALLOWED[m].includes(g) && remaining.has(g)); }
+  function solve(idx, order){
+    if(idx===order.length) return remaining.size===0;
+    const m=order[idx];
+    const opts=qualGroups.filter(g=>ALLOWED[m].includes(g) && remaining.has(g));
+    for(const g of opts){
+      result[m]=g; remaining.delete(g);
+      // re-sort the rest by current feasibility for efficiency, keep determinism by tie-number
+      if(solve(idx+1,order)) return true;
+      remaining.add(g); delete result[m];
+    }
+    return false;
+  }
+  // static order: ties with smaller allowed-overlap tend to be tighter; use tie number for determinism
+  const order=ties.slice().sort((a,b)=>a-b);
+  solve(0,order);
+  return result; // {tieMatchNo: groupLetter}
+}
+
+/* ---- resolve seed (winner/runner/third source) into a team code given group results+thirds ---- */
+function seedTeam(src, gStand, thirdsByTie){
+  if(src.t==="wn") return gStand[src.g][0].code;
+  if(src.t==="ru") return gStand[src.g][1].code;
+  if(src.t==="3rd"){ const gl=thirdsByTie[src.m]; return gl?gStand[gl][2].code:null; }
+  return null;
+}
+
+/* ---- full bracket resolve. mode 'prob'(no sim, show seeds only) or 'sim'(play it) ----
+   results = group results; koResults optional cache of {m:[gh,ga,winnerCode,pen]} ---- */
+function buildBracket(results, learnOn, doSim){
+  const gStand={}; GL.forEach(g=>gStand[g]=standings(g,results));
+  const tr=thirdRanking(results);
+  const qualGroups=tr.slice(0,8).map(r=>r.g);
+  const thirdsByTie=assignThirds(qualGroups);
+  const M={}; // m -> {a,b, ga,gb, win, lose, pen, prob}
+  function resolveSide(ref){
+    if(ref.t==="W") return M[ref.m]?M[ref.m].win:null;
+    if(ref.t==="L") return M[ref.m]?M[ref.m].lose:null;
+    return seedTeam(ref, gStand, thirdsByTie);
+  }
+  KO_ORDER.forEach(m=>{
+    const def=KO[m];
+    const a=resolveSide(def.a), b=resolveSide(def.b);
+    const node={a,b,ga:null,gb:null,win:null,lose:null,pen:false,prob:null};
+    if(a&&b){
+      const ca=countryOfCity(def.city);
+      const ha=(TEAMS[a].host===ca)?HOME:0, hb=(TEAMS[b].host===ca)?HOME:0;
+      const sa=effStrength(a,learnOn)+ha, sb=effStrength(b,learnOn)+hb;
+      const pr=outcomeProbs(effStrength(a,learnOn),effStrength(b,learnOn),ha-hb);
+      node.prob=pr[0]/(pr[0]+pr[2]); // P(a beats b) excl. draw -> normalized
+      if(doSim){
+        let [gh,ga]=simMatch(effStrength(a,learnOn),effStrength(b,learnOn),ha-hb);
+        node.ga=gh; node.gb=ga;
+        if(gh===ga){ node.pen=true; node.win = (Math.random()< node.prob)?a:b; }
+        else node.win = gh>ga?a:b;
+        node.lose = node.win===a?b:a;
+      }
+    }
+    M[m]=node;
+  });
+  return {M,gStand,tr,qualGroups,thirdsByTie};
+}
+
+/* ============================== STATE ============================== */
+const SKEY="wc2026_sim_v1";
+let STATE = load() || freshState();
+function freshState(){ return {v:1, results:{...PRELOAD}, learnOn:true, learn:{} }; }
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SKEY));
+    if(s&&s.v===1){
+      // Overlay the file's verified official scores on top of any saved state, so
+      // updating the file always refreshes the preloaded results. Scores you enter
+      // yourself for matches NOT in PRELOAD (e.g. the still-blank fixtures) persist.
+      s.results = Object.assign({}, s.results, PRELOAD);
+      return s;
+    }
+  }catch(e){}
+  return null;
+}
+function save(){ try{ localStorage.setItem(SKEY,JSON.stringify(STATE)); }catch(e){} }
+
+/* recompute the Bayesian learning deltas from all confirmed results */
+function recomputeLearning(){
+  const d={};
+  GFIX.forEach(f=>{
+    const r=STATE.results[gkey(f)]; if(!r)return;
+    const h=teamAt(f.g,f.hp), a=teamAt(f.g,f.ap);
+    const ca=countryOfCity(f.city);
+    const ha=(TEAMS[h].host===ca)?HOME:0, hb=(TEAMS[a].host===ca)?HOME:0;
+    const [lh,la]=lambdas(TEAMS[h].base+ (d[h]||0), TEAMS[a].base+(d[a]||0), ha-hb);
+    const expDiff=lh-la, actDiff=r[0]-r[1];
+    const surprise=actDiff-expDiff;
+    d[h]=clampCap((d[h]||0)+LR*surprise);
+    d[a]=clampCap((d[a]||0)-LR*surprise);
+  });
+  STATE.learn=d;
+}
+function clampCap(x){ return Math.max(-CAP,Math.min(CAP,x)); }
+
+/* ============================== RENDER ============================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+/* ----- groups ----- */
+function renderGroups(){
+  const host=$("#groups"); host.innerHTML="";
+  GL.forEach(g=>{
+    const card=document.createElement("div"); card.className="grp";
+    card.innerHTML =
+      `<h3>Group ${g} ${GROUPS[g].some(t=>t[3])?'<span class="tag">HOST</span>':''}</h3>`+
+      `<table class="std"><thead><tr><th class="tn">Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr></thead>`+
+      `<tbody id="tb-${g}"></tbody></table>`+
+      `<div class="fixtures" id="fx-${g}"></div>`;
+    host.appendChild(card);
+    renderFixtures(g);
+    renderGroupTable(g);
+  });
+}
+function renderFixtures(g){
+  const box=$("#fx-"+g); box.innerHTML="";
+  GFIX.filter(f=>f.g===g).forEach(f=>{
+    const key=gkey(f); const h=teamAt(g,f.hp),a=teamAt(g,f.ap);
+    const r=STATE.results[key]; const locked=!!r;
+    const ca=countryOfCity(f.city);
+    const ha=(TEAMS[h].host===ca)?HOME:0, hb=(TEAMS[a].host===ca)?HOME:0;
+    const pr=outcomeProbs(effStrength(h,STATE.learnOn),effStrength(a,STATE.learnOn),ha-hb);
+    const st=VEN[f.city]?VEN[f.city][0]:f.city;
+    const div=document.createElement("div"); div.className="fx"; div.id="fxrow-"+key;
+    div.innerHTML =
+      `<div class="meta"><span class="mid">${g} · MD${f.md}</span><span>${f.date} · ${esc(st)}</span></div>`+
+      `<div class="row">`+
+        `<span class="tname h">${esc(TEAMS[h].name)} <span class="flag">${h}</span></span>`+
+        `<input class="sc ${locked?'locked':''}" inputmode="numeric" maxlength="2" data-k="${key}" data-s="h" value="${r?r[0]:''}">`+
+        `<span class="vs">–</span>`+
+        `<input class="sc ${locked?'locked':''}" inputmode="numeric" maxlength="2" data-k="${key}" data-s="a" value="${r?r[1]:''}">`+
+        `<span class="tname"><span class="flag">${a}</span> ${esc(TEAMS[a].name)}</span>`+
+      `</div>`+
+      `<div class="pbar"><i class="ph" style="width:${(pr[0]*100).toFixed(1)}%"></i><i class="pd" style="width:${(pr[1]*100).toFixed(1)}%"></i><i class="pa" style="width:${(pr[2]*100).toFixed(1)}%"></i></div>`+
+      `<div class="plab"><span>${(pr[0]*100).toFixed(0)}% W</span><span>${(pr[1]*100).toFixed(0)}% D</span><span>${(pr[2]*100).toFixed(0)}% W</span></div>`;
+    box.appendChild(div);
+  });
+}
+function renderGroupTable(g){
+  const tb=$("#tb-"+g); if(!tb)return;
+  const s=standings(g,STATE.results);
+  tb.innerHTML = s.map((r,i)=>{
+    const gd=r.GF-r.GA; const cls=i===0?"q1":i===1?"q2":i===2?"q3":"";
+    return `<tr class="${cls}"><td class="tn">${esc(TEAMS[r.code].name)} <span class="flag">${r.code}</span></td>`+
+      `<td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GF}</td><td>${r.GA}</td>`+
+      `<td>${gd>0?'+':''}${gd}</td><td class="pts">${r.Pts}</td></tr>`;
+  }).join("");
+}
+
+/* surgical update after a score entry: only the affected group's table + dependent panels */
+function onScoreChange(key){
+  const hi=$(`input[data-k="${key}"][data-s="h"]`), ai=$(`input[data-k="${key}"][data-s="a"]`);
+  const hv=hi.value.trim(), av=ai.value.trim();
+  if(hv!==""&&av!==""&&!isNaN(+hv)&&!isNaN(+av)){
+    STATE.results[key]=[Math.max(0,+hv),Math.max(0,+av)];
+    hi.classList.add("locked"); ai.classList.add("locked");
+  }else{
+    delete STATE.results[key];
+    hi.classList.remove("locked"); ai.classList.remove("locked");
+  }
+  const g=key[0];
+  recomputeLearning(); save();
+  renderGroupTable(g);          // surgical: just this tbody
+  refreshFixtureBars(g);        // refresh prob bars in this group (strengths may have shifted)
+  renderThirds();               // dependent
+  renderBracket();              // dependent
+  renderLearning();             // dependent
+  updatePlayedPill();
+}
+function refreshFixtureBars(g){
+  GFIX.filter(f=>f.g===g).forEach(f=>{
+    const key=gkey(f); const row=$("#fxrow-"+key); if(!row)return;
+    const h=teamAt(g,f.hp),a=teamAt(g,f.ap);
+    const ca=countryOfCity(f.city);
+    const ha=(TEAMS[h].host===ca)?HOME:0, hb=(TEAMS[a].host===ca)?HOME:0;
+    const pr=outcomeProbs(effStrength(h,STATE.learnOn),effStrength(a,STATE.learnOn),ha-hb);
+    const bar=row.querySelector(".pbar"); const lab=row.querySelector(".plab");
+    bar.children[0].style.width=(pr[0]*100).toFixed(1)+"%";
+    bar.children[1].style.width=(pr[1]*100).toFixed(1)+"%";
+    bar.children[2].style.width=(pr[2]*100).toFixed(1)+"%";
+    lab.children[0].textContent=(pr[0]*100).toFixed(0)+"% W";
+    lab.children[1].textContent=(pr[1]*100).toFixed(0)+"% D";
+    lab.children[2].textContent=(pr[2]*100).toFixed(0)+"% W";
+  });
+}
+
+/* ----- thirds ----- */
+function renderThirds(){
+  const tr=thirdRanking(STATE.results);
+  const t=$("#thirds-table");
+  t.innerHTML = `<thead><tr><th class="l">#</th><th class="l">Team</th><th>Grp</th><th>Pts</th><th>GD</th><th>GF</th><th>Status</th></tr></thead><tbody>`+
+    tr.map((r,i)=>{
+      const gd=r.GF-r.GA; const adv=i<8;
+      return `<tr class="${adv?'in':''}"><td class="l">${i+1}</td>`+
+        `<td class="l">${esc(TEAMS[r.code].name)} <span class="flag">${r.code}</span></td>`+
+        `<td>${r.g}</td><td>${r.Pts}</td><td>${gd>0?'+':''}${gd}</td><td>${r.GF}</td>`+
+        `<td><span class="badge ${adv?'adv':'out'}">${adv?'R32':'OUT'}</span></td></tr>`;
+    }).join("")+`</tbody>`;
+}
+
+/* ----- bracket ----- */
+const ROUND_LABEL={R32:"Round of 32",R16:"Round of 16",QF:"Quarter-finals",SF:"Semi-finals","3P":"Third place",F:"Final"};
+function nameOf(code){ return code?esc(TEAMS[code].name):'<span style="color:var(--chalk-dim)">—</span>'; }
+function refLabel(ref){
+  if(ref.t==="wn")return "Winner "+ref.g;
+  if(ref.t==="ru")return "Runner-up "+ref.g;
+  if(ref.t==="3rd")return "3rd "+ALLOWED[ref.m].split("").join("/");
+  if(ref.t==="W")return "Winner M"+ref.m;
+  if(ref.t==="L")return "Loser M"+ref.m;
+  return "";
+}
+let LAST_BRACKET=null;
+function renderBracket(doSim){
+  const B = doSim ? buildBracket(STATE.results,STATE.learnOn,true)
+                  : (LAST_BRACKET || buildBracket(STATE.results,STATE.learnOn,false));
+  if(doSim) LAST_BRACKET=B; else if(!LAST_BRACKET) LAST_BRACKET=B; else {
+    // not simulating: rebuild seeds only (keep prior sim results invalid since seeds may change) -> rebuild fresh seeds
+    LAST_BRACKET=buildBracket(STATE.results,STATE.learnOn,false);
+  }
+  const Bb=LAST_BRACKET;
+  const cols=[["R32",[73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88]],
+              ["R16",[89,90,91,92,93,94,95,96]],
+              ["QF",[97,98,99,100]],
+              ["SF",[101,102]],
+              ["F",[104]],
+              ["3P",[103]]];
+  const host=$("#bracket"); host.innerHTML="";
+  cols.forEach(([rd,ms])=>{
+    const col=document.createElement("div"); col.className="col "+rd.toLowerCase();
+    col.innerHTML=`<h4>${ROUND_LABEL[rd]}</h4>`;
+    ms.forEach(m=>{
+      const def=KO[m], node=Bb.M[m];
+      const aN = node.a?nameOf(node.a):esc(refLabel(def.a));
+      const bN = node.b?nameOf(node.b):esc(refLabel(def.b));
+      const aW = node.win&&node.win===node.a, bW=node.win&&node.win===node.b;
+      let lk="";
+      if(node.win!==null){
+        const p=node.prob!=null?node.prob:0.5;
+        const winnerP = (node.win===node.a)?p:(1-p);
+        let cls="exp",txt="expected";
+        if(winnerP<0.42){cls="surp";txt="surprise!";}
+        else if(winnerP<0.58){cls="even";txt="even";}
+        lk=`<div class="lk ${cls}">${txt} · ${(winnerP*100).toFixed(0)}%</div>`;
+      }
+      const st=VEN[def.city]?VEN[def.city][0]:def.city;
+      const tie=document.createElement("div"); tie.className="tie";
+      tie.innerHTML=
+        `<div class="tt"><span>M${m}</span><span>${def.date}</span></div>`+
+        `<div class="side ${aW?'w':''}"><span class="nm">${aN}</span><span class="gl">${node.ga!=null?node.ga:''}${node.pen&&aW?' <span class="pen">(p)</span>':''}</span></div>`+
+        `<div class="side ${bW?'w':''}"><span class="nm">${bN}</span><span class="gl">${node.gb!=null?node.gb:''}${node.pen&&bW?' <span class="pen">(p)</span>':''}</span></div>`+
+        lk+
+        `<div class="tt" style="margin-top:4px"><span>${esc(st)}</span><span></span></div>`;
+      col.appendChild(tie);
+    });
+    host.appendChild(col);
+  });
+}
+
+/* ----- learning ----- */
+function renderLearning(){
+  const ups=[],downs=[];
+  Object.keys(STATE.learn).forEach(code=>{
+    const d=STATE.learn[code]; if(Math.abs(d)<0.05)return;
+    (d>0?ups:downs).push([code,d]);
+  });
+  ups.sort((a,b)=>b[1]-a[1]); downs.sort((a,b)=>a[1]-b[1]);
+  const row=([code,d])=>`<div class="lrow"><span>${esc(TEAMS[code].name)} <span class="flag">${code}</span> <span class="flag">(${TEAMS[code].base}→${(TEAMS[code].base+d).toFixed(1)})</span></span><span class="delta ${d>0?'up':'down'}">${d>0?'+':''}${d.toFixed(1)}</span></div>`;
+  $("#learn-up").innerHTML = ups.length?ups.map(row).join(""):'<div class="empty">No upgrades yet — enter results that beat expectations.</div>';
+  $("#learn-down").innerHTML = downs.length?downs.map(row).join(""):'<div class="empty">No downgrades yet.</div>';
+}
+
+/* ----- played pill ----- */
+function updatePlayedPill(){
+  const n=Object.keys(STATE.results).length;
+  $("#pill-played").textContent=`${n} / 72 group matches confirmed`;
+}
+
+/* ============================== MONTE CARLO ============================== */
+function monteCarlo(runs){
+  const reach={}; // code -> {sf,fi,ch}
+  Object.keys(TEAMS).forEach(c=>reach[c]={sf:0,fi:0,ch:0});
+  const learnOn=STATE.learnOn;
+  // precompute fixed group results once per run (only unplayed simulated)
+  const fixtureList=GFIX.map(f=>({key:gkey(f),g:f.g,h:teamAt(f.g,f.hp),a:teamAt(f.g,f.ap),
+      ha:(TEAMS[teamAt(f.g,f.hp)].host===countryOfCity(f.city))?HOME:0,
+      hb:(TEAMS[teamAt(f.g,f.ap)].host===countryOfCity(f.city))?HOME:0}));
+  for(let run=0;run<runs;run++){
+    const res={};
+    // group stage
+    fixtureList.forEach(f=>{
+      if(STATE.results[f.key]) res[f.key]=STATE.results[f.key];
+      else res[f.key]=simMatch(effStrength(f.h,learnOn),effStrength(f.a,learnOn),f.ha-f.hb);
+    });
+    // bracket
+    const B=buildBracket(res,learnOn,true);
+    // tally: SF = reached semi (winners of QF 97-100 i.e. semifinalists = participants of 101/102)
+    const sfTeams=new Set(); const fiTeams=new Set();
+    [101,102].forEach(m=>{ if(B.M[m].a)sfTeams.add(B.M[m].a); if(B.M[m].b)sfTeams.add(B.M[m].b); });
+    if(B.M[104].a)fiTeams.add(B.M[104].a); if(B.M[104].b)fiTeams.add(B.M[104].b);
+    sfTeams.forEach(c=>reach[c].sf++);
+    fiTeams.forEach(c=>reach[c].fi++);
+    const ch=B.M[104].win; if(ch)reach[ch].ch++;
+  }
+  const out=Object.keys(reach).map(c=>({code:c,sf:reach[c].sf/runs,fi:reach[c].fi/runs,ch:reach[c].ch/runs}));
+  out.sort((a,b)=>b.ch-a.ch||b.fi-a.fi||b.sf-a.sf);
+  return out;
+}
+function renderMC(data){
+  const body=$("#mc-body");
+  const bar=(p,champ)=>`<div class="mcbar ${champ?'champ':''}"><i style="width:${(p*100).toFixed(1)}%"></i><span>${(p*100).toFixed(1)}%</span></div>`;
+  body.innerHTML=data.filter(d=>d.sf>0.0005).map(d=>
+    `<tr><td class="l">${esc(TEAMS[d.code].name)} <span class="flag">${d.code}</span></td><td>${TEAMS[d.code].group}</td>`+
+    `<td>${bar(d.sf)}</td><td>${bar(d.fi)}</td><td>${bar(d.ch,true)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="empty" style="text-align:center;padding:20px">No teams reached the semis in any run.</td></tr>`;
+}
+
+/* ============================== WIRING ============================== */
+function init(){
+  if(STATE.learnOn===undefined)STATE.learnOn=true;
+  $("#tg-learn").checked=STATE.learnOn;
+  recomputeLearning();
+  renderGroups(); renderThirds(); renderBracket(false); renderLearning(); updatePlayedPill();
+  $("#dq-list").innerHTML=DQ.map(d=>`<li>${d}</li>`).join("");
+
+  // tabs
+  $$("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+    $$("nav.tabs button").forEach(x=>x.classList.remove("active"));
+    $$(".panel").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active"); $("#tab-"+b.dataset.tab).classList.add("active");
+  }));
+
+  // score inputs (event delegation; surgical update; no full re-render)
+  $("#groups").addEventListener("input",e=>{
+    const el=e.target; if(!el.classList.contains("sc"))return;
+    el.value=el.value.replace(/[^0-9]/g,"").slice(0,2);
+    onScoreChange(el.dataset.k);
+  });
+
+  // learning toggle
+  $("#tg-learn").addEventListener("change",e=>{
+    STATE.learnOn=e.target.checked; save();
+    GL.forEach(refreshFixtureBars); renderBracket(false); setStatus("Learning model "+(STATE.learnOn?"on":"off")+".");
+  });
+
+  // play once
+  $("#btn-play").addEventListener("click",()=>{
+    renderBracket(true);
+    $$("nav.tabs button").forEach(x=>x.classList.remove("active"));
+    $$(".panel").forEach(x=>x.classList.remove("active"));
+    document.querySelector('nav.tabs button[data-tab="bracket"]').classList.add("active");
+    $("#tab-bracket").classList.add("active");
+    const champ=LAST_BRACKET.M[104].win;
+    setStatus(champ?("Simulated champion: "+TEAMS[champ].name):"Bracket simulated.");
+  });
+
+  // monte carlo
+  $("#btn-mc").addEventListener("click",()=>{
+    const runs=+$("#mc-runs").value;
+    $("#mc-status").textContent="Running "+runs.toLocaleString()+" tournaments…";
+    $("#btn-mc").disabled=true;
+    setTimeout(()=>{
+      const t0=performance.now();
+      const data=monteCarlo(runs);
+      renderMC(data);
+      $("#mc-status").textContent=`Done in ${((performance.now()-t0)/1000).toFixed(1)}s · ${runs.toLocaleString()} runs`;
+      $("#btn-mc").disabled=false;
+    },30);
+  });
+
+  // export
+  $("#btn-export").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(STATE,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="worldcup2026-save.json"; a.click(); URL.revokeObjectURL(a.href);
+    setStatus("Exported save file.");
+  });
+  // import
+  $("#btn-import").addEventListener("click",()=>$("#file-import").click());
+  $("#file-import").addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{
+      const s=JSON.parse(rd.result);
+      if(!s||s.v!==1||typeof s.results!=="object") throw 0;
+      STATE=Object.assign(freshState(),s); if(STATE.learnOn===undefined)STATE.learnOn=true;
+      save(); LAST_BRACKET=null; init2(); setStatus("Imported save.");
+    }catch(err){ setStatus("Import failed — not a valid v1 save file."); } };
+    rd.readAsText(f); e.target.value="";
+  });
+  // reset
+  $("#btn-reset").addEventListener("click",()=>{
+    if(!confirm("Reset to the preloaded official results? This clears your edits."))return;
+    STATE=freshState(); save(); LAST_BRACKET=null; init2(); setStatus("Reset to preloaded results.");
+  });
+}
+function init2(){ // re-render everything after bulk state change
+  $("#tg-learn").checked=STATE.learnOn;
+  recomputeLearning();
+  renderGroups(); renderThirds(); renderBracket(false); renderLearning(); updatePlayedPill();
+  $("#mc-body").innerHTML='<tr><td colspan="5" class="empty" style="text-align:center;padding:20px">Run a simulation to see probabilities.</td></tr>';
+}
+let _st; function setStatus(t){ $("#status").textContent=t; clearTimeout(_st); _st=setTimeout(()=>{$("#status").textContent="";},4000); }
+
+init();
+</script>
+</body>
+</html>

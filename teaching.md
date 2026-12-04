@@ -13,6 +13,20 @@ This page lists the major courses I have worked on, and I hope you can find some
 
 I'm always interested in new teaching opportunities at Universities. If you're looking for a guest lecturer or adjunct professor, please email me!
 
+## PyTorch for Deep Learning Professional Certificate
+
+PyTorch has become the framework of choice for building modern deep learning models, and in this Professional Certificate (offered with deeplearning.ai) I take you all the way from the fundamentals to deploying real-world AI systems. Across three courses, you'll start with tensors, neural networks, and training pipelines, then apply them to computer vision and natural language processing using TorchVision and Hugging Face, before moving on to advanced architectures like ResNet, DenseNet, and Transformers, and learning to optimize and deploy your models with tools like ONNX, MLflow, pruning, and quantization. By the end, you'll have the practical skills to develop, evaluate, and deploy PyTorch models for a wide range of applications.
+
+The three courses are:
+
+- PyTorch: Fundamentals
+- PyTorch: Techniques and Ecosystem Tools
+- PyTorch: Advanced Architectures and Deployment
+
+<div>{%- include extensions/youtube.html id='_mcC2lG9YDc' -%}</div>
+
+[Find out more here](https://www.coursera.org/professional-certificates/pytorch-for-deep-learning)
+
 ## Generative AI for Software Development
 This skills certificate is 9 courses in how to use generative AI as a software developer. There's a lot of fear, uncertainty, and doubt about how code-generation LLMs might put software developers out of work. I argue the *opposite* -- there has never been a better time to take your programming skills and force multiply them to make you a better developer. So, I will guide you through a comprehensive pathway to understand and apply generative AI technologies in real-world software development.
 

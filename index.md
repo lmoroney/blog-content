@@ -7,7 +7,7 @@ key: page-about
 
 ---
 
-I'm Laurence Moroney:  I am a best-selling AI author, and award winning researcher. I'm freelancing as an advisor on Artificial Intelligence and Machine Learning. Please get in touch if you want to learn more. 
+I'm Laurence Moroney:  I am a best-selling AI author, and award winning researcher. I'm Director of AI at Arm, where I'm focussing on bringing artificial intelligence to every possible device. Please get in touch if you want to learn more. 
 
 I particularly love to speak at events, and you can see more about this on my speaking page, or check out my professional speaking and advisory pages [here](https://writerof.ai)
 

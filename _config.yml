@@ -184,6 +184,7 @@ highlighter : rouge
 permalink   : date
 
 exclude:
+  - _automation
   - CHANGELOG.md
   - HOW_TO_RELEASE.md
   - Gemfile

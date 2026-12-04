@@ -1,3 +1,46 @@
 /* start custom scss snippet */
 
+/* Float images so body text wraps around them.
+   Usage in posts (kramdown attribute lists):
+     ![alt](/assets/pic.jpg){: .align-right}
+     ![alt](/assets/pic.jpg){: .align-left}
+     ![alt](/assets/pic.jpg){: .align-center}
+*/
+.article__content {
+  img.align-right {
+    float: right;
+    max-width: 45%;
+    height: auto;
+    margin: 0.4rem 0 1rem 1.5rem;
+  }
+
+  img.align-left {
+    float: left;
+    max-width: 45%;
+    height: auto;
+    margin: 0.4rem 1.5rem 1rem 0;
+  }
+
+  img.align-center {
+    display: block;
+    margin: 1rem auto;
+  }
+
+  /* Start each new section below any floated image so headings never overlap. */
+  h1, h2, h3 {
+    clear: both;
+  }
+
+  /* On narrow screens, drop the float and let images go full width. */
+  @media screen and (max-width: 768px) {
+    img.align-right,
+    img.align-left {
+      float: none;
+      display: block;
+      max-width: 100%;
+      margin: 1rem auto;
+    }
+  }
+}
+
 /* end custom scss snippet */

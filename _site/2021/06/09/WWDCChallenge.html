@@ -10,7 +10,7 @@
 
 <meta name="theme-color" content="#ffffff">
 <!-- end favicons snippet --><link rel="stylesheet" href="/assets/css/main.css"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.15.1/css/all.css" ><!-- start custom head snippets -->
-<script data-ad-client="ca-pub-1282004902910335" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1282004902910335" crossorigin="anonymous"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script type="text/javascript" src="https://pixel-v0.wl.r.appspot.com/static/pixel.js"></script>
 <script type="text/javascript">
@@ -308,14 +308,14 @@
             <span class="k">if</span> <span class="n">showSetup</span> <span class="p">{</span>
                 <span class="kt">SetupMonitoredSoundsView</span><span class="p">(</span>
                   <span class="nv">querySoundOptions</span><span class="p">:</span> <span class="p">{</span> <span class="k">return</span> <span class="k">try</span> <span class="kt">AppConfiguration</span><span class="o">.</span><span class="nf">listAllValidSoundIdentifiers</span><span class="p">()</span> <span class="p">},</span>
-                  <span class="nv">selectedSounds</span><span class="p">:</span> <span class="err">$</span><span class="n">appConfig</span><span class="o">.</span><span class="n">monitoredSounds</span><span class="p">,</span>
+                  <span class="nv">selectedSounds</span><span class="p">:</span> <span class="n">$appConfig</span><span class="o">.</span><span class="n">monitoredSounds</span><span class="p">,</span>
                   <span class="nv">doneAction</span><span class="p">:</span> <span class="p">{</span>
                     <span class="n">showSetup</span> <span class="o">=</span> <span class="kc">false</span>
                     <span class="n">appState</span><span class="o">.</span><span class="nf">restartDetection</span><span class="p">(</span><span class="nv">config</span><span class="p">:</span> <span class="n">appConfig</span><span class="p">)</span>
                   <span class="p">})</span>
             <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
                 <span class="kt">DetectSoundsView</span><span class="p">(</span><span class="nv">state</span><span class="p">:</span> <span class="n">appState</span><span class="p">,</span>
-                                 <span class="nv">config</span><span class="p">:</span> <span class="err">$</span><span class="n">appConfig</span><span class="p">,</span>
+                                 <span class="nv">config</span><span class="p">:</span> <span class="n">$appConfig</span><span class="p">,</span>
                                  <span class="nv">configureAction</span><span class="p">:</span> <span class="p">{</span> <span class="n">showSetup</span> <span class="o">=</span> <span class="kc">true</span> <span class="p">})</span>
             <span class="p">}</span>
         <span class="p">}</span>
