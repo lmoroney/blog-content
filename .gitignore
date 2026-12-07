@@ -5,3 +5,8 @@
 .env
 
 node_modules/
+
+# Debug logs and stray builds
+firebase-debug*.log
+*-debug.log
+_automation/_site/

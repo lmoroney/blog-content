@@ -185,6 +185,9 @@ permalink   : date
 
 exclude:
   - _automation
+  - "*.log"
+  - .firebase
+  - .env
   - CHANGELOG.md
   - HOW_TO_RELEASE.md
   - Gemfile
