@@ -5,7 +5,7 @@ Read `VOICE.md` and `log.md` first.
 
 ## A. Daily draft run (scheduled)
 
-1. **Pick the area.** Areas: (a) local-ai: small/local AI new model releases, (b) fine-tuning: fine-tuning AI, (c) ai-movies: AI in movie making, (d) scifi-tv: sci-fi and genre TV shows, (e) ai-sports: AI in sports. Take the next area after the last row in `log.md`. If searching turns up nothing genuinely new (last ~5 days) for it, move to the next area and say so.
+1. **Pick the story.** Areas: (a) local-ai: small/local AI new model releases, (b) fine-tuning: fine-tuning AI, (c) ai-movies: AI in movie making, (d) scifi-tv: sci-fi and genre TV shows, (e) ai-sports: AI in sports. Do NOT rotate. Scan news from the last few days across all five areas and pick the single best story: genuinely new, well sourced, interesting to Laurence's readers, and not already covered in `_posts/`. Use `log.md` only to avoid repeating a story, not to pick the area. In the approval ping, say in one line why this story beat the other candidates.
 2. **Research.** Web search for news from the last few days. Fetch and read the primary sources (vendor blogs, model cards, papers, official league/studio announcements, trade press like Variety/Deadline). Check `_posts/` titles and excerpts so you don't repeat a story already covered. Every number and claim in the post must come from a page you fetched in this run. Paraphrase; quotes under 15 words and at most one per source.
 3. **Draft** in Laurence's voice per `VOICE.md`. Save to `_drafts/YYYY-MM-DD-<slug>.md`, where the date is the intended publish date (today).
 4. **Image.** Write a scene prompt that fits the post, then run:

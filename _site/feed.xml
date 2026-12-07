@@ -1,5 +1,224 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-04T07:35:56-08:00</updated><id>/feed.xml</id><title type="html">Laurence Moroney - The AI Guy.</title><subtitle>This is the blog and general web site of Laurence Moroney, AI expert and advisor, speaker, researcher, and author.
-</subtitle><author><name>Laurence Moroney</name></author><entry><title type="html">AI Films Open in Los Angeles and Seoul in the Same Week</title><link href="/2026/12/04/ai-films-la-seoul-week.html" rel="alternate" type="text/html" title="AI Films Open in Los Angeles and Seoul in the Same Week" /><published>2026-12-04T00:00:00-08:00</published><updated>2026-12-04T00:00:00-08:00</updated><id>/2026/12/04/ai-films-la-seoul-week</id><content type="html" xml:base="/2026/12/04/ai-films-la-seoul-week.html">&lt;p&gt;Today an AI-generated feature opens in an American cinema, and this week a Seoul theater is screening 43 AI-made films. I find that pairing really interesting. One is a single film chasing a “first” and an Oscar, and the other is dozens of creators showing what they made over six months. Together they say a lot about where AI filmmaking actually is right now, so I want to walk through both, plus a few craft stories from Korea that I think every creator will enjoy.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-07T11:09:13-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Laurence Moroney - The AI Guy.</title><subtitle>This is the blog and general web site of Laurence Moroney, AI expert and advisor, speaker, researcher, and author.
+</subtitle><author><name>Laurence Moroney</name></author><entry><title type="html">Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes</title><link href="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html" rel="alternate" type="text/html" title="Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes" /><published>2026-12-07T00:00:00-08:00</published><updated>2026-12-07T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning</id><content type="html" xml:base="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html">&lt;p&gt;I love it when an idea we use every day with language models turns up somewhere completely different and works there too. This week Mistral announced Crashtral, its first physics foundation model, which predicts how a car crumples in a frontal crash. The model is impressive on its own, but what really caught my eye is the pattern underneath it: pretrain one broad model, then fine-tune it for a new job with a small amount of data. That is exactly the recipe so many of us use with language models, and here it is saving engineers hours of supercomputer time. Let me walk you through what Mistral announced, what the numbers say, and why I think it is an encouraging sign for anyone who builds with foundation models.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/crashtral-dec-07.jpg&quot; alt=&quot;A glowing blue and amber wireframe mesh of a generic car, its front gently crumpled, floating above a wooden desk at dusk beside a leather notebook, a pencil and a cup of coffee&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-mistral-announced&quot;&gt;What Mistral announced&lt;/h2&gt;
+
+&lt;p&gt;According to &lt;a href=&quot;https://mistral.ai/news/mistral-crash-dynamics/&quot;&gt;Mistral’s announcement&lt;/a&gt;, Crashtral (officially Mistral Crash Dynamics) is an early preview of a model that predicts full-vehicle crash behavior in frontal impacts. It joins Mistral’s “Forged” family, the same family as the Timestral forecasting models I wrote about in &lt;a href=&quot;/2026/10/16/timestral-time-series-foundation-models.html&quot;&gt;October&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;It comes in three sizes: &lt;strong&gt;29M, 358M and 1.5B parameters&lt;/strong&gt;. Mistral says it was pretrained on more than &lt;strong&gt;40,000 full-vehicle crash simulations&lt;/strong&gt; across eight vehicle designs. The &lt;a href=&quot;https://arxiv.org/abs/2612.04257&quot;&gt;research paper&lt;/a&gt;, submitted December 2, says the team used 55,000 simulations in total, 40,000 of them for pretraining.&lt;/p&gt;
+
+&lt;p&gt;The output is rich. For each moment of the crash, at a 5 millisecond stride, it predicts how every node in the vehicle mesh moves, plus stress and plastic strain on the deformable shell elements. Mistral describes the accuracy as millimeter-scale on displacement.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-that-matters-to-engineers&quot;&gt;Why that matters to engineers&lt;/h2&gt;
+
+&lt;p&gt;Crash simulation is expensive. Mistral says a single full-vehicle finite element run takes hours on hundreds or thousands of CPU cores, and up to 24 hours for the most detailed models. Crashtral produces its prediction in seconds.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://www.techrepublic.com/article/mistrals-crashtral-ai-aims-to-speed-up-frontal-crash-simulations/&quot;&gt;TechRepublic’s coverage&lt;/a&gt; frames it well, as a screening tool rather than a replacement for physical testing or engineering sign-off. Mistral says the same: physical tests and conventional simulation remain the basis for validation and certification. I think that is the right way to picture it. Engineers can explore many more design ideas quickly, then spend the expensive simulations on the most promising ones.&lt;/p&gt;
+
+&lt;p&gt;Mistral also says Stellantis is evaluating Crashtral against its own crash reference data, and Tata Consultancy Services is exploring a collaboration through feasibility studies. As Stellantis’s Guglielmo Caviasso put it, “trust in AI is built through rigorous validation by engineers.”&lt;/p&gt;
+
+&lt;h2 id=&quot;the-fine-tuning-story&quot;&gt;The fine-tuning story&lt;/h2&gt;
+
+&lt;p&gt;This is the part I want every builder to read. Mistral tested how quickly the pretrained model adapts to something it has never seen.&lt;/p&gt;
+
+&lt;p&gt;On an &lt;strong&gt;unseen truck&lt;/strong&gt;, Crashtral needed &lt;strong&gt;44 simulations&lt;/strong&gt; to reach target accuracy, against 108 for the best model pretrained on a single vehicle. On meshes about five times finer than its pretraining data, which is closer to what industry actually uses, the paper reports that fine-tuning reached 3% relative error with &lt;strong&gt;18 times fewer simulations&lt;/strong&gt; than training from scratch. Mistral adds that fine-tuning brought one occupant safety measure within 1 g of the reference with nearly 19 times fewer simulations.&lt;/p&gt;
+
+&lt;p&gt;The paper also argues that the more vehicle designs go into pretraining, the more data-efficient fine-tuning becomes. If that sounds familiar, it should. It is the same reason a broad language model can learn your narrow task from a few hundred good examples. The broad pretraining does the heavy lifting, and fine-tuning teaches the specifics. That journey from a general model to an expert one that you own is what my book, &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt;, is all about, and it is lovely to see the same idea work in physics.&lt;/p&gt;
+
+&lt;p&gt;There is a hardware note too. Mistral says a single NVIDIA H200 can fine-tune on a 30 million node mesh, and four H200s can handle 60 million nodes.&lt;/p&gt;
+
+&lt;h2 id=&quot;one-model-beats-eight-specialists&quot;&gt;One model beats eight specialists&lt;/h2&gt;
+
+&lt;p&gt;There is another result I find really interesting. Mistral compared one 1.5B model trained on all eight vehicles against eight specialist models, each trained on one vehicle with the same total compute. The single generalist came out &lt;strong&gt;2.7% better on displacement&lt;/strong&gt; and 4.8% better on plastic strain, and matched the specialists on stress.&lt;/p&gt;
+
+&lt;p&gt;The paper says generalization emerges as the model grows, and Mistral describes accuracy rising predictably with data, compute and model size, much like the scaling trends we know from language models. Mistral is also clear that its smaller Crashtral models trail the specialists, because one small model has to cover every vehicle. Size matters for the generalist to win.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-i-would-check-first&quot;&gt;What I would check first&lt;/h2&gt;
+
+&lt;p&gt;A few honest caveats:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Almost every number here comes from Mistral’s own paper and evaluations. TechRepublic notes that it cites no independent benchmarks.&lt;/li&gt;
+  &lt;li&gt;The preview covers full frontal impacts only. Side, rear and other crash types are planned for a future, larger model.&lt;/li&gt;
+  &lt;li&gt;It is an early preview for customers and partners. Open weights are planned for Hugging Face in &lt;strong&gt;January 2027&lt;/strong&gt;, and fine-tuning through Mistral Forge comes later. No license is stated yet.&lt;/li&gt;
+  &lt;li&gt;TechRepublic suggests a smart practical test: does Crashtral flag the same designs for further review as conventional simulation? That is the question I would want answered before trusting it.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
+
+&lt;p&gt;For a long time, AI in engineering meant building a narrow model for every new problem, from scratch, with a mountain of expensive data. Crashtral shows the foundation model approach crossing over. Pretrain broadly, then fine-tune with a few dozen examples instead of a few hundred.&lt;/p&gt;
+
+&lt;p&gt;If you work with language models, take that lesson back to your own projects this week. Before collecting a huge dataset, try fine-tuning a good pretrained model on a small, carefully chosen set and measure how far it gets you. And if you work in engineering or simulation, keep an eye on January. Open weights for a model like this could open up a lot of creative experiments, and I would love to hear what you build.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Mistral&apos;s Crashtral is a physics foundation model, up to 1.5B parameters, pretrained on 40,000 full-vehicle crash simulations. Mistral says it predicts frontal-impact deformation in seconds, and adapts to an unseen truck with 44 simulations instead of 108. Open weights are planned for January 2027.</summary></entry><entry><title type="html">A $44 Adapter Helps a 552B Model Think Better on a Mac</title><link href="http://localhost:4000/2026/12/06/looped-deepseek-mac.html" rel="alternate" type="text/html" title="A $44 Adapter Helps a 552B Model Think Better on a Mac" /><published>2026-12-06T00:00:00-08:00</published><updated>2026-12-06T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/06/looped-deepseek-mac</id><content type="html" xml:base="http://localhost:4000/2026/12/06/looped-deepseek-mac.html">&lt;p&gt;This week I read a project write-up that made me grin, because it brings together the two things I care about most right now: running big models locally, and making them your own with a little fine-tuning. Developer Jason Titus took DeepSeek-V4.1-Flash, a 552 billion parameter model, left every one of its weights untouched, and trained a tiny adapter that lets a slice of the model think twice. The training cost him about $44 on a single GPU. On his coding tests, it pulls a heavily compressed version of the model running on a Mac back up to the level of the full-precision original. Let me walk you through what he built, what the numbers say, and what I would check before getting too excited.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/looped-deepseek-dec-06.jpg&quot; alt=&quot;A laptop on a wooden desk in warm evening light, with a stack of glowing glass layers floating above it and an amber ribbon of light looping through the middle of the stack, beside a notebook and a cup of tea&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-titus-built&quot;&gt;What Titus built&lt;/h2&gt;
+
+&lt;p&gt;The full story is in his post, &lt;a href=&quot;https://blog.tiltastech.com/projects/looped-deepseek-v41-recurrent-depth/&quot;&gt;Looped DeepSeek-V4.1&lt;/a&gt;, published December 1 and updated with a v4.1 release on December 4. The base is DeepSeek-V4.1-Flash-1017, a mixture-of-experts model. All of the base weights stay frozen.&lt;/p&gt;
+
+&lt;p&gt;What he adds is a small recurrent loop adapter of roughly &lt;strong&gt;35 million parameters&lt;/strong&gt;, about 0.006% of the model. &lt;a href=&quot;https://pasqualepillitteri.it/en/news/38443/looped-deepseek-v41-552b-model-runs-on-a-mac&quot;&gt;Pasquale Pillitteri’s summary&lt;/a&gt; puts it at about 71 MB in BF16. The model’s first 24 layers run once, as normal. Layers 24 to 35 then become a loop that the model can pass through two or three times, and layers 36 to 39 run once at the end to produce the answer.&lt;/p&gt;
+
+&lt;p&gt;If you read my post on &lt;a href=&quot;/2026/10/19/looped-model-depth-dial.html&quot;&gt;NVIDIA’s looped Dory model&lt;/a&gt;, the idea will feel familiar: give the model another pass over the same material, like reading a hard paragraph twice. The difference here is that nobody pretrained this model to loop. Titus taught an existing frontier model to do it with a small add-on.&lt;/p&gt;
+
+&lt;p&gt;My favorite design choice is a safety net. On the first pass the adapter contributes nothing, so with one pass the output is, in his words, “bit-for-bit identical to stock DeepSeek-V4.1.” You can always turn it back into the original model.&lt;/p&gt;
+
+&lt;h2 id=&quot;fine-tuning-on-a-budget&quot;&gt;Fine-tuning on a budget&lt;/h2&gt;
+
+&lt;p&gt;This is the part I want every builder to notice. Titus trained the adapter with supervised fine-tuning on a single GPU. His post puts the cost at about &lt;strong&gt;$44&lt;/strong&gt; for 300 training steps, plus about $22 for 60 more steps for the v4.1 release, so well under $50 for each run.&lt;/p&gt;
+
+&lt;p&gt;That is what I love about fine-tuning right now. You do not need to retrain a giant model to change how it behaves. A focused adapter, a clear goal and a few hours of one GPU can do surprising things. That idea is at the heart of my book, &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt;, which walks through PEFT, LoRA and adapters on your own data, and this project is a lovely real-world example of the approach.&lt;/p&gt;
+
+&lt;p&gt;There is also a decoding trick in the mix called LoopCD, from the paper &lt;a href=&quot;https://arxiv.org/abs/2610.02185&quot;&gt;Decoding Looped Transformers Better for (Almost) Free&lt;/a&gt;. It needs no training. Because earlier passes through the loop make weaker guesses than the final pass, LoopCD compares the two and uses the difference to choose better tokens. Titus uses it in his strongest configurations.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-the-numbers-say&quot;&gt;What the numbers say&lt;/h2&gt;
+
+&lt;p&gt;All of these are Titus’s own results on LiveCodeBench v6 coding problems, so treat them as one careful developer’s measurements.&lt;/p&gt;
+
+&lt;p&gt;On a 53-problem set run on the same engine for both models, three loops plus LoopCD scored &lt;strong&gt;90.6%&lt;/strong&gt; against 88.7% for stock with a 64k token budget, and 84.9% against 79.2% with a 32k budget. On 20 brand-new hard problems it scored 90% against 80%. He also reports that median thinking tokens fell by &lt;strong&gt;37.4%&lt;/strong&gt;, so the looped model reached its answers with less written-out reasoning.&lt;/p&gt;
+
+&lt;p&gt;The headline for Mac users is the compressed build. At 1.75 bits per weight, stock DeepSeek scored 57.6% (19 of 33) on his test set, against 75.8% at full precision. With the adapter and LoopCD, the 1.75-bit build scored &lt;strong&gt;75.8%&lt;/strong&gt; (25 of 33), matching full-precision stock. On four long-chain proof problems, the stock 1.75-bit build solved one and the looped version solved all four. That is why his post subtitle is “Rescuing 1.75-Bit Local Macs.”&lt;/p&gt;
+
+&lt;p&gt;He is also refreshingly clear about where it does not shine. On a 19-task multi-turn bug-fixing test, the v4.1 release scored 26.3% against 15.8% for stock, but his earlier adapter scored 52.6%, so agent results are mixed. Looping also costs speed: on NVIDIA GPUs with vLLM, two loops run at about 0.67 times stock speed, and three loops with LoopCD at about 0.50 times.&lt;/p&gt;
+
+&lt;h2 id=&quot;running-it-on-your-own-mac&quot;&gt;Running it on your own Mac&lt;/h2&gt;
+
+&lt;p&gt;Here is what you need, from his post and the &lt;a href=&quot;https://github.com/jasontitus/dsv41-loop-eval&quot;&gt;eval kit on GitHub&lt;/a&gt;: a Mac with &lt;strong&gt;64 GB&lt;/strong&gt; or more of memory (he calls 48 GB “adventurous”), macOS 26.2 or later, and about 330 GiB of free SSD space for the 1.75-bit pack. Titus reports about &lt;strong&gt;24 tokens per second&lt;/strong&gt; on an M5 Max MacBook Pro. There is also a CUDA path, but it needs four GPUs with at least 94 GB each or eight 80 GB cards.&lt;/p&gt;
+
+&lt;p&gt;The installer is a one-liner:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;curl &lt;span class=&quot;nt&quot;&gt;-fsSL&lt;/span&gt; https://raw.githubusercontent.com/jasontitus/dsv41-loop-eval/main/install_mac.sh | bash
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;My advice: download the script and read it before you run it, which is a good habit with any &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;curl | bash&lt;/code&gt;. Once it is up, it serves an OpenAI-compatible endpoint at &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;http://127.0.0.1:11434/v1&lt;/code&gt;, so tools like Cline or OpenCode can point at it, and the post shows how to connect Claude Code too.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-i-would-check-first&quot;&gt;What I would check first&lt;/h2&gt;
+
+&lt;p&gt;A few honest caveats before anyone builds on this:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;The test sets are small, 53 and 20 problems for the main results and 33 for the Mac comparison, and they are single runs at a fixed seed. Interesting, not proven.&lt;/li&gt;
+  &lt;li&gt;The gains are measured on coding only. Titus lists GPQA Diamond and AIME as next steps.&lt;/li&gt;
+  &lt;li&gt;His first 33-problem table compared engines that were not the same. He reran the main comparison on one stack, which I appreciate, but it is worth knowing.&lt;/li&gt;
+  &lt;li&gt;The GitHub repo does not show a license, so check with the author before using the adapter in anything commercial.&lt;/li&gt;
+  &lt;li&gt;This is a two-star repo from one developer. That is not a criticism. It is just a reminder that independent reproductions will tell us much more.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
+
+&lt;p&gt;For years the story has been that better models need bigger budgets. This project tells a different, more encouraging story. One person, one GPU and under $50 of training produced an adapter that helps a 552B model reason more efficiently, and that brings a squeezed-down version on a laptop back up to the level of the full model on his tests.&lt;/p&gt;
+
+&lt;p&gt;If you have a big Mac, try it on a few problems from your own work and compare one pass against three. If you do not, the lesson still travels. Pick a small open model you already run, think about one behavior you would like to improve, and try a small adapter. You may be surprised how far a little fine-tuning can take you. And if you try either, I would love to hear how it goes.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Developer Jason Titus trained a 35M-parameter loop adapter for DeepSeek-V4.1-Flash on a single GPU for under $50. On his coding tests it lifts the 1.75-bit Mac build from 57.6% to 75.8%, matching full-precision stock, and runs at about 24 tokens per second on an M5 Max.</summary></entry><entry><title type="html">Qwen4-35B-A3B Is Here, and It Runs on a 24 GB Machine</title><link href="http://localhost:4000/2026/12/05/qwen4-35b-a3b-local.html" rel="alternate" type="text/html" title="Qwen4-35B-A3B Is Here, and It Runs on a 24 GB Machine" /><published>2026-12-05T00:00:00-08:00</published><updated>2026-12-05T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/05/qwen4-35b-a3b-local</id><content type="html" xml:base="http://localhost:4000/2026/12/05/qwen4-35b-a3b-local.html">&lt;p&gt;Every so often a release lands that I know a lot of you will want to try on your own machine the same day. This week it was Qwen4-35B-A3B, the first open-weight model in Alibaba’s new Qwen4 family. It is a mixture-of-experts model that wakes up only about 3 billion of its parameters for each token, it understands images and video as well as text, and it ships under Apache 2.0. Even better, the tools many of us use every day were ready for it on day one. Let me walk you through what it is, what the independent numbers say, and how to run it. And if a model like this has you thinking about making it your own, that is exactly what my book, &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt;, is about: moving from prompt engineering to owning expert models that run locally and privately, with practical chapters on data prep, PEFT and LoRA, and quantizing and serving your models.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/qwen4-local-dec-05.jpg&quot; alt=&quot;A desktop computer on a warm wooden desk at dusk, its screen showing a network of dim nodes where only a few are lit, with a notebook, a desk lamp and a cup of coffee beside it&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-qwen-released&quot;&gt;What Qwen released&lt;/h2&gt;
+
+&lt;p&gt;The &lt;a href=&quot;https://huggingface.co/Qwen/Qwen4-35B-A3B&quot;&gt;official model card on Hugging Face&lt;/a&gt; describes a model with &lt;strong&gt;35B total parameters and 3B activated&lt;/strong&gt; per token. Under the hood there are 256 experts, with 8 routed experts and 1 shared expert active for each token, across 40 layers that alternate two kinds of attention. There is a vision encoder, so it takes images and video as input, and the native context length is &lt;strong&gt;1,048,576 tokens&lt;/strong&gt;. The license is Apache 2.0, so you can build commercial products on it.&lt;/p&gt;
+
+&lt;p&gt;One detail is worth understanding before you download. The card lists an extra 20B of n-gram embeddings and a 2B multi-token prediction layer on top of the 35B, which is why Hugging Face shows the model as 57B parameters. That sounds scary, but those embedding tables are lookups, not compute. &lt;a href=&quot;https://unsloth.ai/docs/models/qwen4&quot;&gt;Unsloth’s guide&lt;/a&gt; explains that this part can sit on your SSD instead of in memory, and that is a big reason the model fits on modest hardware.&lt;/p&gt;
+
+&lt;p&gt;There is also a nice dial for reasoning. The card lists effort levels of &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;xhigh&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;high&lt;/code&gt; (the default), &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;low&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;off&lt;/code&gt;, so you can trade thinking time for speed depending on the job.&lt;/p&gt;
+
+&lt;h2 id=&quot;how-good-is-it-really&quot;&gt;How good is it, really?&lt;/h2&gt;
+
+&lt;p&gt;Qwen’s own model card reports scores such as &lt;strong&gt;61.8 on DeepSWE&lt;/strong&gt; and &lt;strong&gt;86.9 on GPQA Diamond&lt;/strong&gt;. These are vendor numbers, so I treat them as a starting point.&lt;/p&gt;
+
+&lt;p&gt;The independent picture is encouraging, with an honest caveat. &lt;a href=&quot;https://www.trendingtopics.eu/qwen4-35b-alibaba-open-weight-artificial-analysis-en/&quot;&gt;Trending Topics reports&lt;/a&gt; that Artificial Analysis gave it &lt;strong&gt;25 points&lt;/strong&gt; on its Intelligence Index, against a median of 9 for open models between 40B and 150B parameters, and called it the most intelligent model under 150 billion parameters. The same report notes Artificial Analysis found it “notably slow per task and very verbose,” averaging 14.3 minutes per index task against a class median of 5.3. &lt;a href=&quot;https://enjoy.dev/blog/qwen4-35b-a3b/&quot;&gt;Enjoy.dev’s write-up&lt;/a&gt; adds useful context from Qwen’s own table: it beats Qwen3.8-Flash-Next on DeepSWE (61.8 versus 58.7) but trails it on GPQA (86.9 versus 91.7).&lt;/p&gt;
+
+&lt;p&gt;So my read is this. It is very capable for its size, and it likes to think out loud. If you use it for agents or coding, the reasoning effort dial matters, and I would test &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;low&lt;/code&gt; and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;high&lt;/code&gt; on your own tasks before deciding.&lt;/p&gt;
+
+&lt;h2 id=&quot;running-it-on-your-own-machine&quot;&gt;Running it on your own machine&lt;/h2&gt;
+
+&lt;p&gt;This is the part I love. The model card lists support in llama.cpp, Ollama, Unsloth, mlx-vlm, LiteRT-LM and Transformers, plus vLLM and SGLang for serving.&lt;/p&gt;
+
+&lt;p&gt;The easiest path is &lt;a href=&quot;https://ollama.com/library/qwen4&quot;&gt;Ollama&lt;/a&gt;, where the default 4-bit build is about 36 to 37 GB to download and supports vision, tools and thinking:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama run qwen4
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;If you want to squeeze it onto a smaller machine, Unsloth’s guide has the memory table you need. A &lt;strong&gt;4-bit build needs about 21 to 25 GB&lt;/strong&gt; of combined RAM and VRAM (or unified memory on a Mac), a 3-bit build about 17 to 19 GB, and even 2-bit builds about 12 to 16 GB. For a 24 GB Mac or a GPU like an RTX 4090, Unsloth suggests starting with its &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;UD-IQ4_XS&lt;/code&gt; quant. Unsloth’s example llama.cpp command uses its larger &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;UD-Q4_K_XL&lt;/code&gt; build, so swap in &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;UD-IQ4_XS&lt;/code&gt; if you are on 24 GB:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;./llama.cpp/llama-server &lt;span class=&quot;se&quot;&gt;\&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;-hf&lt;/span&gt; unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL &lt;span class=&quot;se&quot;&gt;\&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;--load-mode&lt;/span&gt; mmap &lt;span class=&quot;nt&quot;&gt;--lazy-mode&lt;/span&gt; on &lt;span class=&quot;nt&quot;&gt;-ot&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;per_layer_token_embd&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;CPU &lt;span class=&quot;se&quot;&gt;\&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;--temp&lt;/span&gt; 1.0 &lt;span class=&quot;nt&quot;&gt;--top-p&lt;/span&gt; 0.95 &lt;span class=&quot;nt&quot;&gt;--top-k&lt;/span&gt; 20 &lt;span class=&quot;nt&quot;&gt;--min-p&lt;/span&gt; 0.0
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;That &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-ot per_layer_token_embd=CPU&lt;/code&gt; flag is what keeps those big embedding tables off your GPU.&lt;/p&gt;
+
+&lt;p&gt;Does compression hurt? Unsloth’s own tests say not much at 4-bit: its &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;UD-Q4_K_XL&lt;/code&gt; build scored &lt;strong&gt;95.0%&lt;/strong&gt; across GSM8K, MATH-500, CRUXEval-O and MMLU-Pro, against 95.3% for full BF16. It also reports about 91 tokens per second on a Mac M5 Max, rising to about 118 with multi-token prediction turned on. These are Unsloth’s measurements on its own harness, so your numbers will vary, but they are a helpful guide.&lt;/p&gt;
+
+&lt;p&gt;Two practical tips from the guide. The smallest 1-bit and 2-bit quants can sometimes loop, and Unsloth recommends &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;min_p=0.01&lt;/code&gt; with a presence penalty of 1.5 for those. And the MLX build for Macs is text-only for now, so use llama.cpp or Ollama if you want vision.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-about-fine-tuning&quot;&gt;What about fine-tuning?&lt;/h2&gt;
+
+&lt;p&gt;Unsloth’s guide says you can train Qwen4 through Unsloth Desktop. It does not yet publish Qwen4-specific LoRA memory numbers or notebooks, so I would wait for those before planning a serious run. Still, Apache 2.0 weights plus a tool that already supports the model is a great starting point. A small active parameter count also makes this the kind of model where a careful LoRA on your own data could pay off.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
+
+&lt;p&gt;A model with a million-token context, vision, and tool calling, under a permissive license, that runs in about 24 GB of memory. A year or two ago that list would have sounded like a wish. Now it is a single &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ollama run&lt;/code&gt; away.&lt;/p&gt;
+
+&lt;p&gt;Here is what I would try this week. Pull the 4-bit build, give it a real task from your own work, and run it once with reasoning on &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;low&lt;/code&gt; and once on &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;high&lt;/code&gt;. Watch both the quality and the time it takes. That simple test will tell you more about whether it fits your workflow than any leaderboard. And if you build something fun with it, I would love to hear about it.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Alibaba&apos;s Qwen team has released Qwen4-35B-A3B, the first open-weight Qwen4 model, under Apache 2.0. It activates about 3B of its 35B parameters per token, takes text, images and video, has a 1M-token context, and Unsloth says a 4-bit build fits in 21 to 25 GB.</summary></entry><entry><title type="html">About 50 Examples: When Fine-Tuning Overtakes Prompting</title><link href="http://localhost:4000/2026/12/05/fine-tuning-50-examples.html" rel="alternate" type="text/html" title="About 50 Examples: When Fine-Tuning Overtakes Prompting" /><published>2026-12-05T00:00:00-08:00</published><updated>2026-12-05T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/05/fine-tuning-50-examples</id><content type="html" xml:base="http://localhost:4000/2026/12/05/fine-tuning-50-examples.html">&lt;p&gt;One of the questions I get asked most is a simple one: “Should I keep improving my prompt, or should I fine-tune?” Until now, my honest answer has usually started with “it depends.” This week a new paper gave that question a number, and I love it. Testing small models on narrow tasks, the researchers found that on average you need only about &lt;strong&gt;50 labeled examples&lt;/strong&gt; before fine-tuning beats every prompting strategy they tried. That’s a number almost anyone can reach. It’s also exactly what my book, &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt;, is about: moving from the fragility of prompt engineering to owning expert models that run locally and privately, with hands-on chapters on preparing your data, PEFT and LoRA, and optimizing and serving the result. So I want to walk you through what the study found, where the answer changes, and a recipe you can try on your own task.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/fine-tune-crossover-dec-05.jpg&quot; alt=&quot;A wooden desk with two neat stacks of index cards, one short and one tall, beside a laptop showing a softly glowing line chart that rises steadily, warm morning light&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-the-researchers-tested&quot;&gt;What the researchers tested&lt;/h2&gt;
+
+&lt;p&gt;The paper is &lt;a href=&quot;https://arxiv.org/abs/2612.05231&quot;&gt;“When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks”&lt;/a&gt;, by Urs Spiegelhalter, Jörg K.H. Franke and Frank Hutter, from the University of Freiburg, the Open-Sci Collective, LAION, the ELLIS Institute Tübingen and Prior Labs. It is a NeurIPS 2026 workshop paper, and the authors have published their &lt;a href=&quot;https://github.com/automl/prompting-vs-finetuning-slm&quot;&gt;code, prompts, datasets and per-task results&lt;/a&gt;, which I really appreciate.&lt;/p&gt;
+
+&lt;p&gt;They define a narrow task as one where every input asks the model to do the same kind of thing, such as pulling dates out of invoices or turning a request into a structured API call. Their suite has &lt;strong&gt;17 tasks in seven categories&lt;/strong&gt;: function calling, classification, text extraction, format following, text modification, code, and PII redaction. They ran three Qwen3 models (0.6B, 1.7B and the 4B Instruct model) with data budgets of 5, 10, 25, 50, 100 and 200 labeled samples, always scoring on the same held-out set of 300 test samples.&lt;/p&gt;
+
+&lt;p&gt;The contenders were:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;In-context learning&lt;/strong&gt;, with three ways of choosing the examples: put them all in the prompt, pick the best subset with cross-validation, or retrieve the 10 most similar examples for each query.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;LoRA fine-tuning&lt;/strong&gt; with Unsloth at rank 64, searching 27 combinations of learning rate, batch size and epochs for each task.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;GEPA&lt;/strong&gt;, an automatic prompt optimizer that rewrites the instructions.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;what-they-found&quot;&gt;What they found&lt;/h2&gt;
+
+&lt;p&gt;&lt;strong&gt;Prompting levels off early.&lt;/strong&gt; Whichever way they picked examples, in-context learning largely flattened out by &lt;strong&gt;25 to 50 examples&lt;/strong&gt;. Putting every example in the prompt actually got worse with more data on the 0.6B and 1.7B models, as the context filled up. And on the 4B model, carefully choosing the best examples from a pool of 200 barely beat a random set of 10.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Fine-tuning keeps climbing.&lt;/strong&gt; LoRA improved across the whole range on every model size. Averaged over the suite, by &lt;strong&gt;50 labeled samples&lt;/strong&gt; it beat the best prompting strategy on every model size, and the crossover came earlier on the 0.6B and 1.7B models. Under LoRA, each model approached a ceiling of roughly 0.87 accuracy for 0.6B, 0.91 for 1.7B and 0.94 for 4B, and two to four times more training data could make up for stepping down one model size. As the authors put it, under LoRA “data availability dominates over model size.”&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;The cost story is about data, not traffic.&lt;/strong&gt; The authors priced everything on a single NVIDIA A6000 GPU at $1.09 an hour, assuming one task served with the LoRA adapter merged into the model. Allowing a 2-point accuracy tolerance, once about 50 labeled samples were available, LoRA became the cost-optimal choice whether the deployment handled 1,000 queries or 100,000. At high volume, a fine-tuned &lt;strong&gt;1.7B model matched or beat the 4B model with all its examples in the prompt, at roughly a third of the cost&lt;/strong&gt;. Small, specialized and cheap: that’s the future I keep hoping for.&lt;/p&gt;
+
+&lt;p&gt;GEPA was not competitive overall in their configuration. And on the two smaller models, stacking GEPA on top of a LoRA model made things worse, cutting accuracy by 7.5 to 21.3 points.&lt;/p&gt;
+
+&lt;h2 id=&quot;where-the-answer-changes&quot;&gt;Where the answer changes&lt;/h2&gt;
+
+&lt;p&gt;This is the part I find most useful, because the 50-sample line is an average and the authors are clear that task type can move it or even reverse it:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Fine-tuning is essential for text modification and PII redaction.&lt;/strong&gt; On text modification at 200 samples, LoRA led the best non-LoRA method by &lt;strong&gt;66.6 points&lt;/strong&gt; on the 0.6B model.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Format following favors prompting.&lt;/strong&gt; On the 1.7B model the best prompting strategy stayed ahead of LoRA at every budget, and on 4B GEPA matched or beat LoRA from 10 samples onward.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Classification and code are closer.&lt;/strong&gt; GEPA beat the example-based prompting strategies there on the smaller models. On classification LoRA still reached the highest accuracies, while on code the methods stayed comparable.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;On the 4B model, be patient.&lt;/strong&gt; The authors’ statistics show LoRA’s lead over the best prompting strategy is only reliably above zero from 100 samples on 4B. At 50 samples, it was ahead on 11 of the 17 tasks.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;They are also honest about the limits. It is one model family, 14 of the 17 tasks use template-like synthetic data that may favor fine-tuning, and they did not measure whether fine-tuning costs the model general capability. They also stress that their synthetic PII task does not show any method is ready for real sensitive data.&lt;/p&gt;
+
+&lt;h2 id=&quot;a-recipe-you-can-try-this-week&quot;&gt;A recipe you can try this week&lt;/h2&gt;
+
+&lt;p&gt;Here is what I love most: the paper hands you a sensible starting point. Tuning hyperparameters per task helps most when data is scarce, but at 50 or more samples a &lt;strong&gt;single fixed setting of 8 epochs, a learning rate of 1e-4 and a batch size of 2&lt;/strong&gt; landed within 1 to 4 points of the best per-task setting. So if you have a narrow task, try this:&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;Collect and label around 100 to 200 examples&lt;/strong&gt;, and keep a separate test set that neither approach ever sees.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Build your best prompt&lt;/strong&gt; with 10, 25 and 50 examples in context, and score each on the test set.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Train a LoRA adapter&lt;/strong&gt; on a small model with 25, 50, 100 and 200 examples, starting from that fixed setting, and score on the same test set.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Plot both lines&lt;/strong&gt; and see where they cross for your task.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;If you are working on format-heavy outputs, give prompting a fair chance. If you are rewriting text or redacting fields, I would expect fine-tuning to pull ahead quickly.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
+
+&lt;p&gt;For a long time, fine-tuning has felt like something reserved for big teams with big datasets. This paper points in a much friendlier direction. Fifty good examples is an afternoon of careful labeling. A 0.6B or 1.7B model is something you can train and run on hardware you already own. Put those together and you get a specialist model that is yours, runs privately, and can beat a cleverly engineered prompt on the job you actually care about, often for less money.&lt;/p&gt;
+
+&lt;p&gt;If you want a guide for that journey, from preparing your first dataset to LoRA, quantization and serving your model in production, that is exactly why I wrote &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt;. And whether or not you pick it up, I hope you run the crossover test on one of your own tasks. I would love to hear where your lines cross.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">A new paper from the University of Freiburg and colleagues tested 17 narrow tasks on three small Qwen3 models. Prompting with examples levelled off at around 25 to 50 of them, while LoRA fine-tuning kept improving and, on average, overtook every prompting strategy at about 50 labeled samples.</summary></entry><entry><title type="html">AI Films Open in Los Angeles and Seoul in the Same Week</title><link href="http://localhost:4000/2026/12/04/ai-films-la-seoul-week.html" rel="alternate" type="text/html" title="AI Films Open in Los Angeles and Seoul in the Same Week" /><published>2026-12-04T00:00:00-08:00</published><updated>2026-12-04T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/04/ai-films-la-seoul-week</id><content type="html" xml:base="http://localhost:4000/2026/12/04/ai-films-la-seoul-week.html">&lt;p&gt;Today an AI-generated feature opens in an American cinema, and this week a Seoul theater is screening 43 AI-made films. I find that pairing really interesting. One is a single film chasing a “first” and an Oscar, and the other is dozens of creators showing what they made over six months. Together they say a lot about where AI filmmaking actually is right now, so I want to walk through both, plus a few craft stories from Korea that I think every creator will enjoy.&lt;/p&gt;
 
 &lt;p&gt;This one is close to home for me, because I have been making AI films too. My first attempt at an AI-generated comedy is called &lt;a href=&quot;https://youtu.be/aaNynCclJS8&quot;&gt;On Location&lt;/a&gt;, made primarily with Google’s Gemini model, and it is about everything that can go wrong when you make a movie in the real world. I would love for you to give it a watch and tell me what you think.&lt;/p&gt;
 
@@ -62,58 +281,7 @@
   &lt;li&gt;&lt;strong&gt;No Film School:&lt;/strong&gt; &lt;a href=&quot;https://nofilmschool.com/academy-disqualifies-animated-feature&quot;&gt;Academy disqualifies Apollo 10 ½&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;SBS:&lt;/strong&gt; &lt;a href=&quot;https://news.sbs.co.kr/english/article.do?news_id=N1008874697&quot;&gt;43 Generative AI-Made Films to Premiere in Theaters at KAIX 2026&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;The Korea Times:&lt;/strong&gt; &lt;a href=&quot;https://www.koreatimes.co.kr/business/20261202/ai-opens-new-creative-possibilities-for-filmmakers&quot;&gt;AI opens new creative possibilities for filmmakers&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">Gods Don&apos;t Give Gifts, the R-rated AI feature from Fable and director Zack London, opens a limited U.S. run today, missing from the Academy&apos;s record list of 38 animated contenders. In Seoul, KAIX 2026 is screening 43 AI-made films this week.</summary></entry><entry><title type="html">Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma</title><link href="/2026/12/03/flint-cellgemma-small-models.html" rel="alternate" type="text/html" title="Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma" /><published>2026-12-03T00:00:00-08:00</published><updated>2026-12-03T00:00:00-08:00</updated><id>/2026/12/03/flint-cellgemma-small-models</id><content type="html" xml:base="/2026/12/03/flint-cellgemma-small-models.html">&lt;p&gt;Some weeks the most exciting releases are the giant ones. This week, the two that made me smile were small. On December 1, Google DeepMind released CellGemma, an open model that predicts how human cells respond to treatments, built to run on one workstation GPU. A day later, Recursive shipped Flint 1.1, an update to its open coding-agent model that you can pull straight into Ollama. One is for code and one is for cells, but they tell the same encouraging story: serious work is moving onto hardware you can actually own.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/flint-cellgemma-dec-03.jpg&quot; alt=&quot;A compact workstation on a warm desk with a glowing code window on one side and a softly lit cell diagram on the other&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;flint-11-a-coding-agent-that-calls-tools-more-reliably&quot;&gt;Flint 1.1: a coding agent that calls tools more reliably&lt;/h2&gt;
-
-&lt;p&gt;Flint is Recursive’s mixture-of-experts model for coding agents. The &lt;a href=&quot;https://huggingface.co/RecursiveSI/flint-v1.1&quot;&gt;Hugging Face model card&lt;/a&gt; describes it as 39.8 billion parameters in total, with about &lt;strong&gt;2.5 billion active per token&lt;/strong&gt;. That active count is what makes it feel light when it runs. It has a 262,144-token context window and ships under Apache 2.0.&lt;/p&gt;
-
-&lt;p&gt;Version 1.1 uses the same pretrained base as the first Flint, with new post-training. The focus is tool calling, which is exactly where small agent models tend to stumble. Recursive says tool-call errors dropped sharply across six coding harnesses, with solve rates between 91.0% and 93.5% and unexecutable tool calls at or below 0.4%.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;https://ollama.com/library/flint-1.1&quot;&gt;Ollama library page&lt;/a&gt; lays out the before and after from Recursive’s own evaluations:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Terminal-Bench 2.1:&lt;/strong&gt; 54.9 to 64.5&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;SWE-bench Verified:&lt;/strong&gt; 74.2 to 76.6&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;MCP-Atlas (filtered):&lt;/strong&gt; 44.2 to 66.8&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Claude Code task completion:&lt;/strong&gt; 67% to 93.5%&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;These are vendor numbers, measured on Recursive’s harnesses and settings, so treat them as a strong hint and run your own repo tasks before you trust them. The MCP-Atlas figure also uses a filtered subset of 407 of 500 tasks, which is worth knowing when you compare it with other models.&lt;/p&gt;
-
-&lt;p&gt;The part I like most is the quantization result. Recursive reports that at 4 bits the solve rate drops only &lt;strong&gt;1.2 points&lt;/strong&gt;, compared with 3.4 points for Flint 1.0. That matters for local work, because the 4-bit download is the one most of us will actually run.&lt;/p&gt;
-
-&lt;h2 id=&quot;running-flint-on-your-own-machine&quot;&gt;Running Flint on your own machine&lt;/h2&gt;
-
-&lt;p&gt;The Ollama tags make this easy. The default and 4-bit tags are about 24 GB, and the full-precision BF16 tags are about 80 GB. There is also an NVFP4 tag for MLX on Apple Silicon.&lt;/p&gt;
-
-&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama run flint-1.1
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;If you want to try it as the brain behind Claude Code, Ollama lists a launcher for that too:&lt;/p&gt;
-
-&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama launch claude &lt;span class=&quot;nt&quot;&gt;--model&lt;/span&gt; flint-1.1
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;Recursive recommends temperature 1.0, top-p 0.95, top-k 20, and an output budget of at least 32K tokens for hard problems, because the model decides for itself when to reason. Its card is also honest about the limits. Long reasoning can add latency, a big context window is not a promise of even accuracy across it, and a tidy tool-call format does not stop a model from choosing a bad action. Give your agent sensible permissions, and review what it changes.&lt;/p&gt;
-
-&lt;h2 id=&quot;cellgemma-a-biology-model-on-one-gpu&quot;&gt;CellGemma: a biology model on one GPU&lt;/h2&gt;
-
-&lt;p&gt;CellGemma comes from a very different world, and I think it deserves attention from developers anyway. Google DeepMind’s &lt;a href=&quot;https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/&quot;&gt;announcement&lt;/a&gt; describes an open foundation model that predicts how human cells respond to small-molecule drugs, cytokines, CRISPR gene edits, and treatments seen in patient tumor data. It is built on the Gemma 4 E4B architecture and is about one-sixth the size of Google’s 27B cell model from last year.&lt;/p&gt;
-
-&lt;p&gt;Google says CellGemma was trained on more than &lt;strong&gt;564 million cell states&lt;/strong&gt;, and that each of nearly 20,000 human genes gets its own token. On Google’s benchmark suite, it is described as the only model in the study to beat a simple population average across all 32 evaluations, capturing nearly 50% more true biological signal than that average. The comparison models are not named in the post, so I would read the paper before leaning on that claim.&lt;/p&gt;
-
-&lt;p&gt;The lab story is the inspiring part. Researchers ran over a million simulations, screening nearly 20,000 genes and 15,000 drugs, looking for ways to make thyroid cancer cells show more of a target called GPNMB. Several of the drugs it flagged did increase GPNMB in the lab, and CAR T cells then cleared tumor cells they could not clear alone. Google calls this a laboratory proof of concept, and that is the right framing. It is one target in one cell context, and a long way from a clinic.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;https://huggingface.co/google/cellgemma-e4b&quot;&gt;weights are on Hugging Face&lt;/a&gt; under Apache 2.0, with demos in Colab and Google AI Studio.&lt;/p&gt;
-
-&lt;h2 id=&quot;why-small-matters&quot;&gt;Why small matters&lt;/h2&gt;
-
-&lt;p&gt;Put these two side by side and the pattern is hard to miss. A coding agent with 2.5 billion active parameters that keeps its accuracy at 4 bits. A cell-response model small enough that a lab can run virtual screens on one workstation instead of renting a cluster. In both cases the work gets cheaper, more private, and easier to experiment with.&lt;/p&gt;
-
-&lt;p&gt;That is the part I want you to take away. You do not need a data center to build something meaningful this week. Pull Flint and point it at a small repo you know well, then watch how it handles your tests. If you are anywhere near biology, open the CellGemma Colab and see what a virtual screen looks like. And if you are just curious about how these models are built, both cards are well worth a read. Small models keep getting more capable, and they are ready for you to try.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Recursive&apos;s Flint 1.1 brings a 40B mixture-of-experts coding agent with about 2.5B active parameters to Ollama, and Google DeepMind&apos;s CellGemma puts a cell-response model on a single workstation GPU. Both are Apache 2.0.</summary></entry><entry><title type="html">OpenAI’s Fine-Tuning Window Closes December 15. Here Is the Open Path.</title><link href="/2026/12/03/fine-tuning-open-path.html" rel="alternate" type="text/html" title="OpenAI’s Fine-Tuning Window Closes December 15. Here Is the Open Path." /><published>2026-12-03T00:00:00-08:00</published><updated>2026-12-03T00:00:00-08:00</updated><id>/2026/12/03/fine-tuning-open-path</id><content type="html" xml:base="/2026/12/03/fine-tuning-open-path.html">&lt;p&gt;If you have built anything on OpenAI’s fine-tuning API, there is a date you need on your calendar. OpenAI has moved its cutoff for new self-serve fine-tuning jobs up to December 15, 2026. That could easily read like the end of an era for fine-tuning. I see it differently, because in the very same week LangChain published one of the clearest real-world fine-tuning write-ups I have read, and it was done on an open model. Let me walk through both, and why I think this is an encouraging moment for anyone who wants to customize models.&lt;/p&gt;
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">Gods Don&apos;t Give Gifts, the R-rated AI feature from Fable and director Zack London, opens a limited U.S. run today, missing from the Academy&apos;s record list of 38 animated contenders. In Seoul, KAIX 2026 is screening 43 AI-made films this week.</summary></entry><entry><title type="html">OpenAI’s Fine-Tuning Window Closes December 15. Here Is the Open Path.</title><link href="http://localhost:4000/2026/12/03/fine-tuning-open-path.html" rel="alternate" type="text/html" title="OpenAI’s Fine-Tuning Window Closes December 15. Here Is the Open Path." /><published>2026-12-03T00:00:00-08:00</published><updated>2026-12-03T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/03/fine-tuning-open-path</id><content type="html" xml:base="http://localhost:4000/2026/12/03/fine-tuning-open-path.html">&lt;p&gt;If you have built anything on OpenAI’s fine-tuning API, there is a date you need on your calendar. OpenAI has moved its cutoff for new self-serve fine-tuning jobs up to December 15, 2026. That could easily read like the end of an era for fine-tuning. I see it differently, because in the very same week LangChain published one of the clearest real-world fine-tuning write-ups I have read, and it was done on an open model. Let me walk through both, and why I think this is an encouraging moment for anyone who wants to customize models.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;/assets/fine-tuning-open-path-dec-03.jpg&quot; alt=&quot;A warm workbench with a small glowing model core being carefully tuned with fine instruments, beside a closing door and an open path of light&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
 
@@ -167,7 +335,98 @@
 
 &lt;h2 id=&quot;want-to-go-deeper&quot;&gt;Want to go deeper?&lt;/h2&gt;
 
-&lt;p&gt;This is exactly what my book, &lt;em&gt;Fine-Tuning AI&lt;/em&gt;, is about. It’s a practical guide to moving from the fragility of prompt engineering to owning expert models that run locally and privately, on your laptop, your phone or your data center. It walks through preparing your data, building fine-tuning workflows, using techniques like PEFT and LoRA, going multimodal, and then optimizing, quantizing and serving your models in production. If December 15 has you thinking about owning your fine-tunes, I’d love for you to &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;check it out here&lt;/a&gt;.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">OpenAI stops accepting new self-serve fine-tuning jobs on December 15. The same week, LangChain showed a fine-tuned open model nearly matching GPT-6.1 Sol on its docs benchmark at 83% lower cost. Fine-tuning is alive and well, and the open route is ready.</summary></entry><entry><title type="html">The thirsty data center</title><link href="/2026/10/27/data-center-water.html" rel="alternate" type="text/html" title="The thirsty data center" /><published>2026-10-27T00:00:00-07:00</published><updated>2026-10-27T00:00:00-07:00</updated><id>/2026/10/27/data-center-water</id><content type="html" xml:base="/2026/10/27/data-center-water.html">&lt;p&gt;There’s been a lot of debate, and strong political narrative about data centers recently. And often the issue comes down to their environmental impact. I have heard massive concerns about how they use up water that should be used by people.&lt;/p&gt;
+&lt;p&gt;This is exactly what my book, &lt;em&gt;Fine-Tuning AI&lt;/em&gt;, is about. It’s a practical guide to moving from the fragility of prompt engineering to owning expert models that run locally and privately, on your laptop, your phone or your data center. It walks through preparing your data, building fine-tuning workflows, using techniques like PEFT and LoRA, going multimodal, and then optimizing, quantizing and serving your models in production. If December 15 has you thinking about owning your fine-tunes, I’d love for you to &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;check it out here&lt;/a&gt;.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">OpenAI stops accepting new self-serve fine-tuning jobs on December 15. The same week, LangChain showed a fine-tuned open model nearly matching GPT-6.1 Sol on its docs benchmark at 83% lower cost. Fine-tuning is alive and well, and the open route is ready.</summary></entry><entry><title type="html">Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma</title><link href="http://localhost:4000/2026/12/03/flint-cellgemma-small-models.html" rel="alternate" type="text/html" title="Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma" /><published>2026-12-03T00:00:00-08:00</published><updated>2026-12-03T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/03/flint-cellgemma-small-models</id><content type="html" xml:base="http://localhost:4000/2026/12/03/flint-cellgemma-small-models.html">&lt;p&gt;Some weeks the most exciting releases are the giant ones. This week, the two that made me smile were small. On December 1, Google DeepMind released CellGemma, an open model that predicts how human cells respond to treatments, built to run on one workstation GPU. A day later, Recursive shipped Flint 1.1, an update to its open coding-agent model that you can pull straight into Ollama. One is for code and one is for cells, but they tell the same encouraging story: serious work is moving onto hardware you can actually own.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/flint-cellgemma-dec-03.jpg&quot; alt=&quot;A compact workstation on a warm desk with a glowing code window on one side and a softly lit cell diagram on the other&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;flint-11-a-coding-agent-that-calls-tools-more-reliably&quot;&gt;Flint 1.1: a coding agent that calls tools more reliably&lt;/h2&gt;
+
+&lt;p&gt;Flint is Recursive’s mixture-of-experts model for coding agents. The &lt;a href=&quot;https://huggingface.co/RecursiveSI/flint-v1.1&quot;&gt;Hugging Face model card&lt;/a&gt; describes it as 39.8 billion parameters in total, with about &lt;strong&gt;2.5 billion active per token&lt;/strong&gt;. That active count is what makes it feel light when it runs. It has a 262,144-token context window and ships under Apache 2.0.&lt;/p&gt;
+
+&lt;p&gt;Version 1.1 uses the same pretrained base as the first Flint, with new post-training. The focus is tool calling, which is exactly where small agent models tend to stumble. Recursive says tool-call errors dropped sharply across six coding harnesses, with solve rates between 91.0% and 93.5% and unexecutable tool calls at or below 0.4%.&lt;/p&gt;
+
+&lt;p&gt;The &lt;a href=&quot;https://ollama.com/library/flint-1.1&quot;&gt;Ollama library page&lt;/a&gt; lays out the before and after from Recursive’s own evaluations:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Terminal-Bench 2.1:&lt;/strong&gt; 54.9 to 64.5&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;SWE-bench Verified:&lt;/strong&gt; 74.2 to 76.6&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;MCP-Atlas (filtered):&lt;/strong&gt; 44.2 to 66.8&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Claude Code task completion:&lt;/strong&gt; 67% to 93.5%&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;These are vendor numbers, measured on Recursive’s harnesses and settings, so treat them as a strong hint and run your own repo tasks before you trust them. The MCP-Atlas figure also uses a filtered subset of 407 of 500 tasks, which is worth knowing when you compare it with other models.&lt;/p&gt;
+
+&lt;p&gt;The part I like most is the quantization result. Recursive reports that at 4 bits the solve rate drops only &lt;strong&gt;1.2 points&lt;/strong&gt;, compared with 3.4 points for Flint 1.0. That matters for local work, because the 4-bit download is the one most of us will actually run.&lt;/p&gt;
+
+&lt;h2 id=&quot;running-flint-on-your-own-machine&quot;&gt;Running Flint on your own machine&lt;/h2&gt;
+
+&lt;p&gt;The Ollama tags make this easy. The default and 4-bit tags are about 24 GB, and the full-precision BF16 tags are about 80 GB. There is also an NVFP4 tag for MLX on Apple Silicon.&lt;/p&gt;
+
+&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama run flint-1.1
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;If you want to try it as the brain behind Claude Code, Ollama lists a launcher for that too:&lt;/p&gt;
+
+&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama launch claude &lt;span class=&quot;nt&quot;&gt;--model&lt;/span&gt; flint-1.1
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;Recursive recommends temperature 1.0, top-p 0.95, top-k 20, and an output budget of at least 32K tokens for hard problems, because the model decides for itself when to reason. Its card is also honest about the limits. Long reasoning can add latency, a big context window is not a promise of even accuracy across it, and a tidy tool-call format does not stop a model from choosing a bad action. Give your agent sensible permissions, and review what it changes.&lt;/p&gt;
+
+&lt;h2 id=&quot;cellgemma-a-biology-model-on-one-gpu&quot;&gt;CellGemma: a biology model on one GPU&lt;/h2&gt;
+
+&lt;p&gt;CellGemma comes from a very different world, and I think it deserves attention from developers anyway. Google DeepMind’s &lt;a href=&quot;https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/&quot;&gt;announcement&lt;/a&gt; describes an open foundation model that predicts how human cells respond to small-molecule drugs, cytokines, CRISPR gene edits, and treatments seen in patient tumor data. It is built on the Gemma 4 E4B architecture and is about one-sixth the size of Google’s 27B cell model from last year.&lt;/p&gt;
+
+&lt;p&gt;Google says CellGemma was trained on more than &lt;strong&gt;564 million cell states&lt;/strong&gt;, and that each of nearly 20,000 human genes gets its own token. On Google’s benchmark suite, it is described as the only model in the study to beat a simple population average across all 32 evaluations, capturing nearly 50% more true biological signal than that average. The comparison models are not named in the post, so I would read the paper before leaning on that claim.&lt;/p&gt;
+
+&lt;p&gt;The lab story is the inspiring part. Researchers ran over a million simulations, screening nearly 20,000 genes and 15,000 drugs, looking for ways to make thyroid cancer cells show more of a target called GPNMB. Several of the drugs it flagged did increase GPNMB in the lab, and CAR T cells then cleared tumor cells they could not clear alone. Google calls this a laboratory proof of concept, and that is the right framing. It is one target in one cell context, and a long way from a clinic.&lt;/p&gt;
+
+&lt;p&gt;The &lt;a href=&quot;https://huggingface.co/google/cellgemma-e4b&quot;&gt;weights are on Hugging Face&lt;/a&gt; under Apache 2.0, with demos in Colab and Google AI Studio.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-small-matters&quot;&gt;Why small matters&lt;/h2&gt;
+
+&lt;p&gt;Put these two side by side and the pattern is hard to miss. A coding agent with 2.5 billion active parameters that keeps its accuracy at 4 bits. A cell-response model small enough that a lab can run virtual screens on one workstation instead of renting a cluster. In both cases the work gets cheaper, more private, and easier to experiment with.&lt;/p&gt;
+
+&lt;p&gt;That is the part I want you to take away. You do not need a data center to build something meaningful this week. Pull Flint and point it at a small repo you know well, then watch how it handles your tests. If you are anywhere near biology, open the CellGemma Colab and see what a virtual screen looks like. And if you are just curious about how these models are built, both cards are well worth a read. Small models keep getting more capable, and they are ready for you to try.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Recursive&apos;s Flint 1.1 brings a 40B mixture-of-experts coding agent with about 2.5B active parameters to Ollama, and Google DeepMind&apos;s CellGemma puts a cell-response model on a single workstation GPU. Both are Apache 2.0.</summary></entry><entry><title type="html">AI Features Meet Tickets, Trailers, and Critics</title><link href="http://localhost:4000/2026/10/27/ai-features-tickets-trailers.html" rel="alternate" type="text/html" title="AI Features Meet Tickets, Trailers, and Critics" /><published>2026-10-27T00:00:00-07:00</published><updated>2026-10-27T00:00:00-07:00</updated><id>http://localhost:4000/2026/10/27/ai-features-tickets-trailers</id><content type="html" xml:base="http://localhost:4000/2026/10/27/ai-features-tickets-trailers.html">&lt;p&gt;A week can rearrange the AI film conversation. China’s first permitted fully AI feature opened in theaters and found almost nobody in the seats. At the same time, Hollywood sellers are taking the next AI-assisted features into AFM, and critics are unloading on a seven-minute AI Odyssey. I want to sit with those three stories together, because each one answers a different question: will people buy a ticket, will buyers buy a package, and will critics buy the craft.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/ai-movies-box-office-oct-27.jpg&quot; alt=&quot;Ticket stub, film strip, and glowing storyboard tablet on a warm evening desk&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;a-permitted-feature-empty-seats&quot;&gt;A permitted feature, empty seats&lt;/h2&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://www.cartoonbrew.com/box-office-report/chinese-ai-film-sanxingdui-future-past-box-office-flop-268426.html&quot;&gt;Cartoon Brew&lt;/a&gt; and &lt;a href=&quot;https://www.citynewsservice.cn/articles/shanghaidaily/news/chinas-first-fully-ai-made-cinema-feature-draws-sparse-audiences-png9rd8m&quot;&gt;Shine&lt;/a&gt; both put hard numbers on Bona Film Group’s &lt;em&gt;Sanxingdui: Future Past&lt;/em&gt;. After its October 23 open, the film had taken about RMB1.2 million, roughly $180,000, in its first four days. Bona has said the production cost more than RMB10 million, about $1.5 million, with nearly 100 people working for more than two years. Opening day gave it thousands of screenings and about &lt;strong&gt;1.1% occupancy&lt;/strong&gt;, roughly one viewer per screening.&lt;/p&gt;
+
+&lt;p&gt;Investors had already priced in the “first” story. Shine reports that Bona shares hit their daily upper trading limit three times after the release date was announced, then limit-down on October 26 once the early box office landed. Some Douban reviewers praised visuals and music, and criticized inconsistent characters, lip sync, and storytelling. Shine also notes that Bona already has a second AI film in production.&lt;/p&gt;
+
+&lt;p&gt;I am careful with four-day numbers. Overseas dates and the final tally can still move. Even so, a soft open after a loud buildup is a useful signal. Distribution got the film onto screens, and demand did not match that access.&lt;/p&gt;
+
+&lt;h2 id=&quot;hollywood-starts-selling-the-next-ones&quot;&gt;Hollywood starts selling the next ones&lt;/h2&gt;
+
+&lt;p&gt;While Chinese audiences stayed home, the American Film Market side of the business kept moving. &lt;a href=&quot;https://variety.com/2026/film/news/gossip-goblin-gods-dont-give-gifts-agc-1236921685/&quot;&gt;Variety reports&lt;/a&gt; that AGC Intl. picked up Zack London’s AI-assisted animated feature &lt;em&gt;Gods Don’t Give Gifts&lt;/em&gt; for international sales ahead of AFM. WME Independent handled the U.S. side, with a domestic release set for December 4. AGC is calling it “the first AI film to have a traditional theatrical rollout and awards campaign.” The trailer has passed &lt;strong&gt;15 million&lt;/strong&gt; views.&lt;/p&gt;
+
+&lt;p&gt;London’s own framing matters to me. He describes AI as a tool used alongside a full creative team of writers, artists, animators, voice actors, musicians, and a traditional post-production crew. That is closer to how serious production already works than the myth of a lone prompt. AFM will tell us whether buyers treat that package as a real slate item or as a curiosity with a viral trailer.&lt;/p&gt;
+
+&lt;p&gt;Views and sales meetings measure attention, while paying for a seat measures demand, and Sanxingdui just put that difference on the board.&lt;/p&gt;
+
+&lt;h2 id=&quot;critics-meet-a-seven-minute-odyssey&quot;&gt;Critics meet a seven-minute Odyssey&lt;/h2&gt;
+
+&lt;p&gt;Then there is the loudest cultural object of the week. On October 23, Grok Imagine posted Episode 1 of an AI &lt;em&gt;Odyssey&lt;/em&gt;, a seven-minute piece credited to Wonder Studios and director Dev Walker. &lt;a href=&quot;https://variety.com/2026/film/news/elon-musks-grok-ai-generated-odyssey-1236930662/&quot;&gt;Variety&lt;/a&gt; covered the release against Elon Musk’s earlier promise of a historically accurate full-length film. &lt;a href=&quot;https://www.theguardian.com/technology/2026/oct/27/reviewers-slate-musk-ai-grok-odyssey-film-nolan&quot;&gt;The Guardian&lt;/a&gt; reports that the first episode was made in less than two weeks by a creative team of three, at a cost understood to be in the tens of thousands of dollars. Peter Bradshaw gave it one star. The Telegraph called out “sloppy gruesomeness.” Wonder says Episode 2 is meant to improve on the first.&lt;/p&gt;
+
+&lt;p&gt;I am less interested in the feud around casting than in the craft question. Can a tiny team ship something watchable at speed, and does watchable survive a critic’s eye or a paying audience? Early reviews say the episode fails the first test. Episode 2 will show whether the team can close the gap they already admit is there.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-i-am-watching-next&quot;&gt;What I am watching next&lt;/h2&gt;
+
+&lt;p&gt;Stallone, talking on &lt;em&gt;The Overlap&lt;/em&gt; and quoted by Variety, put the longer career worry in plain words: AI is here to stay, and young performers will find the profession harder. That anxiety sits next to Midjourney’s Rule 12(c) hearing on October 26, with no public ruling yet, and the SAG-AFTRA TV Animation vote closing October 29 at 5 PM PT. Adobe MAX lands November 10 through 12. Those dates will shape the labor and tool rules around the next round of features.&lt;/p&gt;
+
+&lt;p&gt;For now I am holding three numbers close: about &lt;strong&gt;$180,000&lt;/strong&gt; in four days for a permitted Chinese AI feature, &lt;strong&gt;15 million&lt;/strong&gt; trailer views for a film Hollywood is now selling into AFM, and a &lt;strong&gt;seven-minute&lt;/strong&gt; Odyssey that critics refused to flatter. Ticket demand, buyer appetite, and critical patience are different meters. Keep reading the primary reports, and keep asking which meter a headline is actually measuring.&lt;/p&gt;
+
+&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Cartoon Brew:&lt;/strong&gt; &lt;a href=&quot;https://www.cartoonbrew.com/box-office-report/chinese-ai-film-sanxingdui-future-past-box-office-flop-268426.html&quot;&gt;China’s first AI feature flops at the Chinese box office&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Shine / Shanghai Daily:&lt;/strong&gt; &lt;a href=&quot;https://www.citynewsservice.cn/articles/shanghaidaily/news/chinas-first-fully-ai-made-cinema-feature-draws-sparse-audiences-png9rd8m&quot;&gt;China’s first fully AI-made cinema feature draws sparse audiences&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Variety:&lt;/strong&gt; &lt;a href=&quot;https://variety.com/2026/film/news/gossip-goblin-gods-dont-give-gifts-agc-1236921685/&quot;&gt;Gossip Goblin’s &lt;em&gt;Gods Don’t Give Gifts&lt;/em&gt; picked up by AGC Intl.&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Variety:&lt;/strong&gt; &lt;a href=&quot;https://variety.com/2026/film/news/elon-musks-grok-ai-generated-odyssey-1236930662/&quot;&gt;Elon Musk’s Grok releases first AI-generated &lt;em&gt;Odyssey&lt;/em&gt; episode&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The Guardian:&lt;/strong&gt; &lt;a href=&quot;https://www.theguardian.com/technology/2026/oct/27/reviewers-slate-musk-ai-grok-odyssey-film-nolan&quot;&gt;Reviewers slate Musk’s AI-made Odyssey film&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">China&apos;s first permitted fully AI feature opened soft. Hollywood is already selling the next ones into AFM. Critics are shredding a seven-minute AI Odyssey. Paying audiences get the final vote.</summary></entry><entry><title type="html">The thirsty data center</title><link href="http://localhost:4000/2026/10/27/data-center-water.html" rel="alternate" type="text/html" title="The thirsty data center" /><published>2026-10-27T00:00:00-07:00</published><updated>2026-10-27T00:00:00-07:00</updated><id>http://localhost:4000/2026/10/27/data-center-water</id><content type="html" xml:base="http://localhost:4000/2026/10/27/data-center-water.html">&lt;p&gt;There’s been a lot of debate, and strong political narrative about data centers recently. And often the issue comes down to their environmental impact. I have heard massive concerns about how they use up water that should be used by people.&lt;/p&gt;
 
 &lt;p&gt;And they are valid concerns.&lt;/p&gt;
 
@@ -250,47 +509,7 @@
   &lt;li&gt;&lt;a href=&quot;https://thewanderinggolfers.com/?p=7440&quot;&gt;The Wandering Golfers: Las Vegas golf courses&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;https://tr.hotels.com/go/usa/best-golf-courses-las-vegas&quot;&gt;Hotels.com: Best golf courses Las Vegas&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;https://stymie.golf/golf-courses/nevada/clark-county-county&quot;&gt;Stymie: Clark County golf courses&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">An average U.S. golf facility uses about 100,000 gallons of water a day. Spread national data-center water across the mapped sites and you get about 16,000. Desert courses rewrite the local math.</summary></entry><entry><title type="html">AI Features Meet Tickets, Trailers, and Critics</title><link href="/2026/10/27/ai-features-tickets-trailers.html" rel="alternate" type="text/html" title="AI Features Meet Tickets, Trailers, and Critics" /><published>2026-10-27T00:00:00-07:00</published><updated>2026-10-27T00:00:00-07:00</updated><id>/2026/10/27/ai-features-tickets-trailers</id><content type="html" xml:base="/2026/10/27/ai-features-tickets-trailers.html">&lt;p&gt;A week can rearrange the AI film conversation. China’s first permitted fully AI feature opened in theaters and found almost nobody in the seats. At the same time, Hollywood sellers are taking the next AI-assisted features into AFM, and critics are unloading on a seven-minute AI Odyssey. I want to sit with those three stories together, because each one answers a different question: will people buy a ticket, will buyers buy a package, and will critics buy the craft.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/ai-movies-box-office-oct-27.jpg&quot; alt=&quot;Ticket stub, film strip, and glowing storyboard tablet on a warm evening desk&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-permitted-feature-empty-seats&quot;&gt;A permitted feature, empty seats&lt;/h2&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://www.cartoonbrew.com/box-office-report/chinese-ai-film-sanxingdui-future-past-box-office-flop-268426.html&quot;&gt;Cartoon Brew&lt;/a&gt; and &lt;a href=&quot;https://www.citynewsservice.cn/articles/shanghaidaily/news/chinas-first-fully-ai-made-cinema-feature-draws-sparse-audiences-png9rd8m&quot;&gt;Shine&lt;/a&gt; both put hard numbers on Bona Film Group’s &lt;em&gt;Sanxingdui: Future Past&lt;/em&gt;. After its October 23 open, the film had taken about RMB1.2 million, roughly $180,000, in its first four days. Bona has said the production cost more than RMB10 million, about $1.5 million, with nearly 100 people working for more than two years. Opening day gave it thousands of screenings and about &lt;strong&gt;1.1% occupancy&lt;/strong&gt;, roughly one viewer per screening.&lt;/p&gt;
-
-&lt;p&gt;Investors had already priced in the “first” story. Shine reports that Bona shares hit their daily upper trading limit three times after the release date was announced, then limit-down on October 26 once the early box office landed. Some Douban reviewers praised visuals and music, and criticized inconsistent characters, lip sync, and storytelling. Shine also notes that Bona already has a second AI film in production.&lt;/p&gt;
-
-&lt;p&gt;I am careful with four-day numbers. Overseas dates and the final tally can still move. Even so, a soft open after a loud buildup is a useful signal. Distribution got the film onto screens, and demand did not match that access.&lt;/p&gt;
-
-&lt;h2 id=&quot;hollywood-starts-selling-the-next-ones&quot;&gt;Hollywood starts selling the next ones&lt;/h2&gt;
-
-&lt;p&gt;While Chinese audiences stayed home, the American Film Market side of the business kept moving. &lt;a href=&quot;https://variety.com/2026/film/news/gossip-goblin-gods-dont-give-gifts-agc-1236921685/&quot;&gt;Variety reports&lt;/a&gt; that AGC Intl. picked up Zack London’s AI-assisted animated feature &lt;em&gt;Gods Don’t Give Gifts&lt;/em&gt; for international sales ahead of AFM. WME Independent handled the U.S. side, with a domestic release set for December 4. AGC is calling it “the first AI film to have a traditional theatrical rollout and awards campaign.” The trailer has passed &lt;strong&gt;15 million&lt;/strong&gt; views.&lt;/p&gt;
-
-&lt;p&gt;London’s own framing matters to me. He describes AI as a tool used alongside a full creative team of writers, artists, animators, voice actors, musicians, and a traditional post-production crew. That is closer to how serious production already works than the myth of a lone prompt. AFM will tell us whether buyers treat that package as a real slate item or as a curiosity with a viral trailer.&lt;/p&gt;
-
-&lt;p&gt;Views and sales meetings measure attention, while paying for a seat measures demand, and Sanxingdui just put that difference on the board.&lt;/p&gt;
-
-&lt;h2 id=&quot;critics-meet-a-seven-minute-odyssey&quot;&gt;Critics meet a seven-minute Odyssey&lt;/h2&gt;
-
-&lt;p&gt;Then there is the loudest cultural object of the week. On October 23, Grok Imagine posted Episode 1 of an AI &lt;em&gt;Odyssey&lt;/em&gt;, a seven-minute piece credited to Wonder Studios and director Dev Walker. &lt;a href=&quot;https://variety.com/2026/film/news/elon-musks-grok-ai-generated-odyssey-1236930662/&quot;&gt;Variety&lt;/a&gt; covered the release against Elon Musk’s earlier promise of a historically accurate full-length film. &lt;a href=&quot;https://www.theguardian.com/technology/2026/oct/27/reviewers-slate-musk-ai-grok-odyssey-film-nolan&quot;&gt;The Guardian&lt;/a&gt; reports that the first episode was made in less than two weeks by a creative team of three, at a cost understood to be in the tens of thousands of dollars. Peter Bradshaw gave it one star. The Telegraph called out “sloppy gruesomeness.” Wonder says Episode 2 is meant to improve on the first.&lt;/p&gt;
-
-&lt;p&gt;I am less interested in the feud around casting than in the craft question. Can a tiny team ship something watchable at speed, and does watchable survive a critic’s eye or a paying audience? Early reviews say the episode fails the first test. Episode 2 will show whether the team can close the gap they already admit is there.&lt;/p&gt;
-
-&lt;h2 id=&quot;what-i-am-watching-next&quot;&gt;What I am watching next&lt;/h2&gt;
-
-&lt;p&gt;Stallone, talking on &lt;em&gt;The Overlap&lt;/em&gt; and quoted by Variety, put the longer career worry in plain words: AI is here to stay, and young performers will find the profession harder. That anxiety sits next to Midjourney’s Rule 12(c) hearing on October 26, with no public ruling yet, and the SAG-AFTRA TV Animation vote closing October 29 at 5 PM PT. Adobe MAX lands November 10 through 12. Those dates will shape the labor and tool rules around the next round of features.&lt;/p&gt;
-
-&lt;p&gt;For now I am holding three numbers close: about &lt;strong&gt;$180,000&lt;/strong&gt; in four days for a permitted Chinese AI feature, &lt;strong&gt;15 million&lt;/strong&gt; trailer views for a film Hollywood is now selling into AFM, and a &lt;strong&gt;seven-minute&lt;/strong&gt; Odyssey that critics refused to flatter. Ticket demand, buyer appetite, and critical patience are different meters. Keep reading the primary reports, and keep asking which meter a headline is actually measuring.&lt;/p&gt;
-
-&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Cartoon Brew:&lt;/strong&gt; &lt;a href=&quot;https://www.cartoonbrew.com/box-office-report/chinese-ai-film-sanxingdui-future-past-box-office-flop-268426.html&quot;&gt;China’s first AI feature flops at the Chinese box office&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Shine / Shanghai Daily:&lt;/strong&gt; &lt;a href=&quot;https://www.citynewsservice.cn/articles/shanghaidaily/news/chinas-first-fully-ai-made-cinema-feature-draws-sparse-audiences-png9rd8m&quot;&gt;China’s first fully AI-made cinema feature draws sparse audiences&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Variety:&lt;/strong&gt; &lt;a href=&quot;https://variety.com/2026/film/news/gossip-goblin-gods-dont-give-gifts-agc-1236921685/&quot;&gt;Gossip Goblin’s &lt;em&gt;Gods Don’t Give Gifts&lt;/em&gt; picked up by AGC Intl.&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Variety:&lt;/strong&gt; &lt;a href=&quot;https://variety.com/2026/film/news/elon-musks-grok-ai-generated-odyssey-1236930662/&quot;&gt;Elon Musk’s Grok releases first AI-generated &lt;em&gt;Odyssey&lt;/em&gt; episode&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;The Guardian:&lt;/strong&gt; &lt;a href=&quot;https://www.theguardian.com/technology/2026/oct/27/reviewers-slate-musk-ai-grok-odyssey-film-nolan&quot;&gt;Reviewers slate Musk’s AI-made Odyssey film&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">China&apos;s first permitted fully AI feature opened soft. Hollywood is already selling the next ones into AFM. Critics are shredding a seven-minute AI Odyssey. Paying audiences get the final vote.</summary></entry><entry><title type="html">A Local Agent Loop with a Brain, a Voice, and Eyes</title><link href="/2026/10/26/local-agent-brain-voice-eyes.html" rel="alternate" type="text/html" title="A Local Agent Loop with a Brain, a Voice, and Eyes" /><published>2026-10-26T00:00:00-07:00</published><updated>2026-10-26T00:00:00-07:00</updated><id>/2026/10/26/local-agent-brain-voice-eyes</id><content type="html" xml:base="/2026/10/26/local-agent-brain-voice-eyes.html">&lt;p&gt;I love the moment when a stack of open models suddenly fits on one desk. Between October 22 and 24, three releases gave me a sketch I keep coming back to: a laptop or Jetson that chats with a small agent brain, speaks through a local voice model on Apple Silicon, and grounds camera crops with a perception model that draws boxes and masks.&lt;/p&gt;
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">An average U.S. golf facility uses about 100,000 gallons of water a day. Spread national data-center water across the mapped sites and you get about 16,000. Desert courses rewrite the local math.</summary></entry><entry><title type="html">A Local Agent Loop with a Brain, a Voice, and Eyes</title><link href="http://localhost:4000/2026/10/26/local-agent-brain-voice-eyes.html" rel="alternate" type="text/html" title="A Local Agent Loop with a Brain, a Voice, and Eyes" /><published>2026-10-26T00:00:00-07:00</published><updated>2026-10-26T00:00:00-07:00</updated><id>http://localhost:4000/2026/10/26/local-agent-brain-voice-eyes</id><content type="html" xml:base="http://localhost:4000/2026/10/26/local-agent-brain-voice-eyes.html">&lt;p&gt;I love the moment when a stack of open models suddenly fits on one desk. Between October 22 and 24, three releases gave me a sketch I keep coming back to: a laptop or Jetson that chats with a small agent brain, speaks through a local voice model on Apple Silicon, and grounds camera crops with a perception model that draws boxes and masks.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;/assets/local-agent-loop-oct-26.jpg&quot; alt=&quot;A slim laptop and a small Jetson-style board on a warm desk, with glowing threads linking a speech wave, a camera crop, and a compact neural core&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
 
@@ -352,250 +571,4 @@
   &lt;li&gt;&lt;strong&gt;arXiv:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/abs/2610.31329&quot;&gt;WeVisOne-VL: Unified Visual Perception from Objects to Pixels&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;Recursive:&lt;/strong&gt; &lt;a href=&quot;https://www.recursive.com/updates/introducing-recursive-flint&quot;&gt;Introducing Flint&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;LiteRT community:&lt;/strong&gt; &lt;a href=&quot;https://huggingface.co/litert-community/iris-3b-Turbo-LiteRT&quot;&gt;iris-3b Turbo LiteRT&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Between October 22 and 24, NVIDIA Bolt, Ollama&apos;s Phonon speech stack, and Tencent WeVisOne-VL each landed pieces you can wire into a laptop or Jetson loop that chats, speaks, and grounds what a camera sees.</summary></entry><entry><title type="html">Why I Still Build Narrow Models</title><link href="/2026/10/25/narrow-models-still-win.html" rel="alternate" type="text/html" title="Why I Still Build Narrow Models" /><published>2026-10-25T00:00:00-07:00</published><updated>2026-10-25T00:00:00-07:00</updated><id>/2026/10/25/narrow-models-still-win</id><content type="html" xml:base="/2026/10/25/narrow-models-still-win.html">&lt;p&gt;I keep watching developers reach for the newest frontier model when a smaller, specialized one would do the job better, cheaper and with more control. A recent test by a practicing dermatologist put that instinct under a very bright light, and I want to share it with you.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/narrow-models-oct-25.jpg&quot; alt=&quot;A small specialized chip and compact neural diagram in the foreground, with a large cloudy frontier-model shape behind them on an empty desk&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-2015-cnn-walks-into-a-dermatology-clinic&quot;&gt;A 2015 CNN walks into a dermatology clinic&lt;/h2&gt;
-
-&lt;p&gt;On October 25, 2026, &lt;a href=&quot;https://lynchlab.net/llm-skin-cancer&quot;&gt;Dr Magnus Lynch of Lynch Lab&lt;/a&gt; published a test that stopped me in my tracks. He is a Consultant Dermatologist at Guy’s Hospital, and he gave the same 200 biopsy-proven lesions from the public MILK10k dataset to three systems: GPT-6 Astra, Claude Fable 5.1, and a fine-tuned Inception v3. That CNN architecture dates to 2015. He fine-tuned it for about twenty minutes on public dermatology images, carefully holding out every photograph of the test lesions.&lt;/p&gt;
-
-&lt;p&gt;The scoreboard, all from Lynch’s own write-up:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;CNN first-choice diagnosis:&lt;/strong&gt; 125 out of 200 (62%)&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;GPT-6 Astra:&lt;/strong&gt; 84 (42%)&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Claude Fable 5.1:&lt;/strong&gt; 85 (42%)&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Lynch is careful about the caveats, and so am I. Two hundred lesions is a small sample, and every case was hard enough that someone had already decided to biopsy it. The CNN is deliberately not state of the art. MILK10k has been public since 2025, so the frontier models might have seen related images in training, which would only have helped them. Even with all of that, a tiny old network named the right diagnosis more often than two of the strongest general models of late 2026.&lt;/p&gt;
-
-&lt;h2 id=&quot;this-pattern-shows-up-again-and-again&quot;&gt;This pattern shows up again and again&lt;/h2&gt;
-
-&lt;p&gt;Lynch’s result is vivid, and it sits in a growing pile of careful comparisons where a fine-tuned specialist beats a prompted giant on a fixed labeling task.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Czech news trustworthiness.&lt;/strong&gt; In a &lt;a href=&quot;https://aclanthology.org/2024.trustnlp-1.5/&quot;&gt;TrustNLP 2024 paper&lt;/a&gt;, Matyas Bohacek and Michal Bravansky compared an Electra plus XGBoost ensemble to GPT-4 and Llama-2-70B on classifying Czech news trustworthiness. The small ensemble reached a micro-F1 of 0.533. GPT-4 scored 0.531 when prompted in Czech and 0.425 in English. The ensemble needed about 0.9 GB of virtual memory. The authors estimate GPT-4 at about 3,370 GB.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Social science labels.&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/html/2406.08660v1&quot;&gt;Martin Bucher and Marco Martini&lt;/a&gt; fine-tuned RoBERTa, DeBERTa and XLNet models and compared them with zero-shot GPT-4 and Claude Opus across stance and emotion tasks. On tweets about the Kavanaugh nomination, DeBERTa reached accuracy of 0.94 while GPT-4 scored 0.58 and Claude Opus 0.61. On German political texts labeled for anger, XLNet reached 0.89 while GPT-4 scored 0.20.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Medical imaging.&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/html/2505.23503v2&quot;&gt;Ahmed, Sakib and Das&lt;/a&gt; compared task CNNs with GPT-4o and Llama3.2-vision on public X-ray, MRI and CT datasets. Accuracy for the CNNs against GPT-4o came out at 0.83 versus 0.62 on chest X-rays, 0.98 versus 0.60 on brain MRI, and 0.91 versus 0.22 on chest CT.&lt;/p&gt;
-
-&lt;p&gt;I read these papers as a reminder that when the output space is a fixed set of labels, a model trained on those labels has a real home-field advantage.&lt;/p&gt;
-
-&lt;h2 id=&quot;an-honest-counter-point&quot;&gt;An honest counter-point&lt;/h2&gt;
-
-&lt;p&gt;Frontier models can still win when the task looks more like open-ended reasoning than like picking from a short label set. In the &lt;a href=&quot;https://arxiv.org/html/2311.16452&quot;&gt;Medprompt study&lt;/a&gt;, GPT-4 with careful prompting reached 90.2% on MedQA (USMLE-style questions), ahead of Med-PaLM 2 at 86.5%. That is a specialist medical exam framed as multiple choice with rich language, and a generalist model with inventive prompting took the lead. I want you to hold both ideas at once: narrow models often win on fixed labels, and frontier models shine when the problem asks for flexible reasoning.&lt;/p&gt;
-
-&lt;h2 id=&quot;a-simple-decision-rule&quot;&gt;A simple decision rule&lt;/h2&gt;
-
-&lt;p&gt;Here is how I decide in my own projects.&lt;/p&gt;
-
-&lt;p&gt;If I have a fixed set of labels and a few hundred labeled examples, I try a narrow model first. Fine-tune a CNN, a RoBERTa-style encoder or a small specialist, measure it on a held-out test set, and only reach for a frontier API if the narrow model falls short.&lt;/p&gt;
-
-&lt;p&gt;If the task is open-ended, keeps changing shape, or needs long chains of reasoning across tools and documents, I start with a frontier model and keep a specialist nearby for the parts that look like classification.&lt;/p&gt;
-
-&lt;p&gt;That rule has saved me money, latency and a lot of quiet evenings spent staring at API bills.&lt;/p&gt;
-
-&lt;h2 id=&quot;keep-practicing-the-craft&quot;&gt;Keep practicing the craft&lt;/h2&gt;
-
-&lt;p&gt;The skill of building a narrow model is still one of the most valuable things a developer can practice. You learn how to choose an architecture, how to split data without leaking test cases, how to read a confusion matrix, and how to ship something that runs on a laptop or a phone. Lynch’s CNN is small enough to run in a phone browser with WebGPU. That kind of craft does not go out of date when the next frontier model ships.&lt;/p&gt;
-
-&lt;p&gt;If you want a place to start, or a place to sharpen those skills, I wrote a hands-on book on building with PyTorch. You can find it here: &lt;a href=&quot;https://link.amazon/B0e4LWazg&quot;&gt;AI and Machine Learning for Coders with PyTorch&lt;/a&gt;. Work through a few chapters, fine-tune something small on a problem you care about, and keep that muscle strong. The frontier models will keep getting better. The people who know when to use a specialist, and how to build one, will keep getting better too.&lt;/p&gt;
-
-&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Lynch Lab:&lt;/strong&gt; &lt;a href=&quot;https://lynchlab.net/llm-skin-cancer&quot;&gt;A 10-year-old CNN outperforms frontier LLMs for skin cancer diagnosis&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Bohacek and Bravansky (TrustNLP 2024):&lt;/strong&gt; &lt;a href=&quot;https://aclanthology.org/2024.trustnlp-1.5/&quot;&gt;When XGBoost Outperforms GPT-4 on Text Classification&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Bucher and Martini:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/html/2406.08660v1&quot;&gt;Fine-Tuned ‘Small’ LLMs (Still) Significantly Outperform Zero-Shot Generative AI Models in Text Classification&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Ahmed, Sakib and Das:&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/html/2505.23503v2&quot;&gt;Can Large Language Models Challenge CNNs in Medical Image Analysis?&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Nori et al. (Medprompt):&lt;/strong&gt; &lt;a href=&quot;https://arxiv.org/html/2311.16452&quot;&gt;Can Generalist Foundation Models Outcompete Special-Purpose Tuning?&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">A dermatologist&apos;s 2015 CNN beat two frontier LLMs on skin cancer diagnosis, and similar patterns keep showing up across text and imaging. Here is why I want developers to keep practicing the craft of building specialized models.</summary></entry><entry><title type="html">Robot Brains You Can Rent or Download</title><link href="/2026/10/23/robot-brains-for-builders.html" rel="alternate" type="text/html" title="Robot Brains You Can Rent or Download" /><published>2026-10-23T00:00:00-07:00</published><updated>2026-10-23T00:00:00-07:00</updated><id>/2026/10/23/robot-brains-for-builders</id><content type="html" xml:base="/2026/10/23/robot-brains-for-builders.html">&lt;p&gt;For most of my career, if you wanted a robot to do something new, you needed a robotics team, months of specialized programming and a lot of patience. Over the past week, a cluster of announcements made me think that is starting to change, because the model that drives a robot is becoming something you can call over an API or download and run yourself.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/robot-brains-oct-23.jpg&quot; alt=&quot;A developer at a laptop with a pair of robot arms on the desk beside them, picking up a small object while code scrolls on the screen&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-robot-brain-behind-an-api&quot;&gt;A robot brain behind an API&lt;/h2&gt;
-
-&lt;p&gt;On October 19, &lt;a href=&quot;https://siliconangle.com/2026/10/19/dream-labs-raises-90m-to-help-build-more-intelligent-robots-with-simple-video-feeds/&quot;&gt;SiliconANGLE reported&lt;/a&gt; that Dream Labs raised $90 million in seed funding, jointly led by B Capital and Kindred Ventures, alongside the launch of a public API for its robot foundation model, Dream-1.&lt;/p&gt;
-
-&lt;p&gt;The idea is lovely in its simplicity. Dream-1 treats robot skills as a video prediction problem, learning from videos of people doing physical tasks, then working out what action the robot needs to take. Dream Labs says it is designed to work with any two-armed robot equipped with parallel grippers, and all you need to get started is a video feed and natural language instructions. The company says Dream-1 controls robots it has never seen, on tasks it was never shown. Pricing, according to SiliconANGLE, is $3 an hour for the most capable version and 75 cents an hour for a lightweight one.&lt;/p&gt;
-
-&lt;p&gt;CEO Joel Jang used an analogy I really like. Climb into a rental car and you simply find the controls, then let your past driving experience do the rest. Whether a robot can really do that across hardware is exactly what developers will now be able to test for themselves.&lt;/p&gt;
-
-&lt;h2 id=&quot;learning-physics-in-simulation&quot;&gt;Learning physics in simulation&lt;/h2&gt;
-
-&lt;p&gt;On October 20, &lt;a href=&quot;https://ekarobotics.com/blog/eka-robotics-raises-150m-to-build-superhuman-intelligence-for-the-physical-world&quot;&gt;Eka Robotics announced&lt;/a&gt; a $150 million Series A led by Andreessen Horowitz and F-Prime. Eka is building what it calls a vision-force-action model, trained with reinforcement learning at scale in simulation, so the robot learns from both what it sees and what it feels.&lt;/p&gt;
-
-&lt;p&gt;Eka says its robots can pick a wide variety of objects outside their training distribution at 1,500 operations per hour, roughly two and a half times its stated human baseline of about 600. Those are Eka’s own figures. I love the framing of feel as a first-class input, because anyone who has tried to pick up a ripe raspberry knows vision alone won’t get you there.&lt;/p&gt;
-
-&lt;h2 id=&quot;an-open-toolbox-from-nvidia&quot;&gt;An open toolbox from NVIDIA&lt;/h2&gt;
-
-&lt;p&gt;On October 21 at GTC Berlin, &lt;a href=&quot;https://nvidianews.nvidia.com/news/nvidia-advances-isaac-platform-for-general-purpose-robotics-with-new-reference-humanoid-frameworks-simulation-pipelines-and-data&quot;&gt;NVIDIA announced&lt;/a&gt; a broad expansion of its Isaac robotics platform. The pieces that stood out to me as a developer:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Isaac Lab 3.0 is generally available&lt;/strong&gt;, an open source framework for training robot policies from desktop to data center.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Isaac OS&lt;/strong&gt;, a new open source runtime that connects AI, sensors, controls and robot hardware for real-time performance from simulation to physical robots.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Data on Hugging Face&lt;/strong&gt;: the SimReady Central Library with more than 2,000 simulation-ready assets, plus the Human 1M Dataset of human activities with synchronized three-view video and 3D hand tracking. NVIDIA says the full Human 1M Dataset is accessible to Cosmos Coalition partners.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Agile ONE SN&lt;/strong&gt;, a reference humanoid from Agile Robots built on NVIDIA Isaac GR00T and Jetson Thor, scheduled to be available in early 2027.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;open-weights-you-can-download-right-now&quot;&gt;Open weights you can download right now&lt;/h2&gt;
-
-&lt;p&gt;The one I would point developers to first is &lt;a href=&quot;https://huggingface.co/kyutai/reki-2b-libero&quot;&gt;REKI from Kyutai&lt;/a&gt;, developed with Inria and École nationale des ponts et chaussées. It is a 2.4 billion parameter vision-language-action model pretrained on public data only. The LIBERO fine-tune reports a 97.6% mean success rate across the four LIBERO suites and 90.4% overall on the perturbed LIBERO-Plus benchmark.&lt;/p&gt;
-
-&lt;p&gt;What I appreciate most is how clearly the model card states its limits: these results are from simulation only, with no real-robot or safety evaluation. The weights are CC BY-NC-SA 4.0, so non-commercial, and the code is MIT. It ships with files for a LeRobot plugin, which makes it an easy weekend experiment if you already play with LeRobot.&lt;/p&gt;
-
-&lt;h2 id=&quot;robots-leaving-the-lab-in-korea&quot;&gt;Robots leaving the lab in Korea&lt;/h2&gt;
-
-&lt;p&gt;Policy is moving too. According to &lt;a href=&quot;https://en.sedaily.com/finance/2026/10/14/korea-clears-safety-rules-to-put-20-humanoid-robots-on&quot;&gt;Seoul Economic Daily&lt;/a&gt;, a South Korean regulatory sandbox committee met on October 13 and granted Robros a demonstration exemption to deploy 20 of its bipedal humanoids at Nepes, Sungwoo Hitech, HD Hyundai Samho and Delivery Lab. The robots will work in spaces shared with or adjacent to people, cleaning semiconductor components, placing auto body parts, stacking ship scaffolding and moving refrigerated packaging. The exemption is conditional on risk assessments and safety measures, and the data gathered will help shape future safety standards.&lt;/p&gt;
-
-&lt;h2 id=&quot;keeping-our-feet-on-the-ground&quot;&gt;Keeping our feet on the ground&lt;/h2&gt;
-
-&lt;p&gt;I am excited, and I also want to be honest about where things stand.&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Most benchmarks are simulated.&lt;/strong&gt; REKI’s numbers are simulation only by Kyutai’s own account, and Eka’s training happens in simulation. I have not seen independent real-robot success rates for any of these models yet.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;The big claims are self-reported.&lt;/strong&gt; Dream-1’s ability to control unseen robots and Eka’s 1,500 operations per hour come from the companies.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Deployments are small and conditional.&lt;/strong&gt; Twenty humanoids under a sandbox exemption is a pilot, and Agile ONE SN is still a 2027 product.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Funding is running ahead of revenue.&lt;/strong&gt; $240 million across two rounds in two days is a bet on where this goes, and neither announcement shared revenue figures.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;go-and-try-it&quot;&gt;Go and try it&lt;/h2&gt;
-
-&lt;p&gt;Here is my encouragement, especially if you write code. Download REKI, run the LIBERO evaluation and see the numbers for yourself. Grab Isaac Lab 3.0 and the SimReady assets and build something small in simulation. If you have a pair of arms on your desk, try an hour on the Dream API. And whichever model you pick, read the model card all the way through, especially the limitations section. That is where you learn what a model can truly do, and it is the habit that will make you a better builder of physical AI.&lt;/p&gt;
-
-&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;SiliconANGLE:&lt;/strong&gt; &lt;a href=&quot;https://siliconangle.com/2026/10/19/dream-labs-raises-90m-to-help-build-more-intelligent-robots-with-simple-video-feeds/&quot;&gt;Dream Labs raises $90M to help build more intelligent robots with simple video feeds&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Eka Robotics:&lt;/strong&gt; &lt;a href=&quot;https://ekarobotics.com/blog/eka-robotics-raises-150m-to-build-superhuman-intelligence-for-the-physical-world&quot;&gt;Eka Robotics Raises $150M to Build Superhuman Intelligence for the Physical World&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;NVIDIA:&lt;/strong&gt; &lt;a href=&quot;https://nvidianews.nvidia.com/news/nvidia-advances-isaac-platform-for-general-purpose-robotics-with-new-reference-humanoid-frameworks-simulation-pipelines-and-data&quot;&gt;NVIDIA Advances Isaac Platform for General-Purpose Robotics&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Kyutai:&lt;/strong&gt; &lt;a href=&quot;https://huggingface.co/kyutai/reki-2b-libero&quot;&gt;REKI-2B LIBERO model card&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Seoul Economic Daily:&lt;/strong&gt; &lt;a href=&quot;https://en.sedaily.com/finance/2026/10/14/korea-clears-safety-rules-to-put-20-humanoid-robots-on&quot;&gt;Korea Clears Safety Rules to Put 20 Humanoid Robots on Factory Floors&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">From a $3 an hour robot API to open-weight models on Hugging Face, the intelligence that drives a robot is becoming something developers can actually get their hands on.</summary></entry><entry><title type="html">AI Music Gets a Label, and Listeners Get a Choice</title><link href="/2026/10/22/ai-music-labels.html" rel="alternate" type="text/html" title="AI Music Gets a Label, and Listeners Get a Choice" /><published>2026-10-22T00:00:00-07:00</published><updated>2026-10-22T00:00:00-07:00</updated><id>/2026/10/22/ai-music-labels</id><content type="html" xml:base="/2026/10/22/ai-music-labels.html">&lt;p&gt;I love making music with AI tools, and I love listening to music made by people. Over the last couple of weeks, the three streaming services I hear about most have each said something meaningful about how they will tell those two apart, and I think it is worth slowing down to look at what they actually announced.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/ai-music-labels-oct-22.jpg&quot; alt=&quot;A pair of headphones resting beside a phone showing a music player with a small glowing AI label next to a song title&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;spotify-is-turning-down-the-volume-on-slop&quot;&gt;Spotify is turning down the volume on slop&lt;/h2&gt;
-
-&lt;p&gt;On October 20, &lt;a href=&quot;https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/&quot;&gt;Spotify shared an update&lt;/a&gt; on how it is handling AI-generated content. The figures, all from Spotify:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;More than 50 million&lt;/strong&gt; slop and spam tracks taken out of recommendations this year.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;More than 75 million&lt;/strong&gt; spammy tracks removed from the platform altogether for serious or repeated violations of its rules.&lt;/li&gt;
-  &lt;li&gt;Tracks with indicators showing a high probability of being AI-generated are &lt;strong&gt;10 times more likely&lt;/strong&gt; to fall below its 1,000-stream royalty threshold, which has been in place since 2024.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;That last point is the clever one. Spotify describes the threshold as a first line of defense for human artists, because it makes it harder for anyone generating music at scale to siphon royalties away from real musicians. Spotify also says it now labels thousands of AI Personas, meaning artist identities it believes are AI-generated.&lt;/p&gt;
-
-&lt;h2 id=&quot;youtube-music-puts-a-label-on-the-player&quot;&gt;YouTube Music puts a label on the player&lt;/h2&gt;
-
-&lt;p&gt;On October 14, &lt;a href=&quot;https://blog.youtube/news-and-events/youtube-music-ai-labels/&quot;&gt;YouTube announced&lt;/a&gt; that YouTube Music is rolling out labels for songs “created primarily using generative AI.” YouTube gives an example: using a generative model to create the composition and vocals. When AI played a significant role, you see a label right on the player page, and tapping it gives you more detail.&lt;/p&gt;
-
-&lt;p&gt;How does YouTube know? It says it is teaming up with music partners and using its own detection tools, applying the same labeling principles it already uses across YouTube. It also says these music labels will expand to the main YouTube app, which matters, because that is where a huge amount of casual listening happens.&lt;/p&gt;
-
-&lt;h2 id=&quot;deezer-hands-the-switch-to-you&quot;&gt;Deezer hands the switch to you&lt;/h2&gt;
-
-&lt;p&gt;On October 13, &lt;a href=&quot;https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/&quot;&gt;Deezer announced&lt;/a&gt; an on/off toggle that lets you exclude fully AI-generated tracks, albums and related artists from search results. Deezer says it will arrive globally before the end of 2026, so it is a promise for now. The company also says it receives nearly 90,000 fully AI-generated tracks every day, more than half of its daily deliveries on peak days, and that it has detected and pulled more than 42 million AI-generated tracks from recommendations between January 2025 and August 2026. Those are Deezer’s own numbers.&lt;/p&gt;
-
-&lt;p&gt;What I like about Deezer’s approach is that it treats listeners as adults. If you want to hear AI music, you can. If you would rather focus on human creators, you flip a switch.&lt;/p&gt;
-
-&lt;h2 id=&quot;meanwhile-ai-keeps-moving-into-everyday-life&quot;&gt;Meanwhile, AI keeps moving into everyday life&lt;/h2&gt;
-
-&lt;p&gt;These music changes are arriving while more people bring AI into their daily routines, and with a healthy dose of caution about it.&lt;/p&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://www.surveymonkey.com/curiosity/surveymonkey-research-ai-sentiment-study/&quot;&gt;SurveyMonkey’s quarterly AI sentiment study&lt;/a&gt;, published October 15, surveyed 18,853 US adults between July 1 and September 30. It found that 40% use AI daily or weekly, up from 31% a year earlier. Only 18% said AI in a product makes them want that product more, roughly level with 16% a year ago. So adoption is climbing while the “AI inside” sticker still does very little to win people over.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/economic-research/publications/specials/en/2026/october/20261014-allianz-pulse-2026-on-ai.pdf&quot;&gt;Allianz Pulse 2026&lt;/a&gt; surveyed about 1,000 adults in each of eight countries: Germany, France, Italy, Spain, Poland, Austria, the UK and the US. Allianz reports that 48% use AI at least weekly, with a striking generational split of 77% among Gen Z and 23% among Boomers. Among AI users, 53% use it mainly for private purposes, which tells me AI is showing up first in everyday life, in the same places we listen to music. Allianz also classes 52% of respondents as AI “detractors”, scoring their overall view of AI between 0 and 6 out of 10, against 18% “promoters” scoring 9 or 10.&lt;/p&gt;
-
-&lt;p&gt;Put those together and I see a clear thread. People are happy to use AI as a tool in their own hands, and they want to know when it is shaping what they consume. Labels and filters respond to exactly that.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-honest-limits&quot;&gt;The honest limits&lt;/h2&gt;
-
-&lt;p&gt;I am genuinely glad these labels exist, and I also want to be clear about what they can and cannot do.&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Detectors only hear the finished audio.&lt;/strong&gt; They cannot see the creative process, so a track where a human wrote every note and used AI for one layer may be judged very differently from what its maker would describe.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Definitions differ.&lt;/strong&gt; YouTube talks about songs “created primarily” with generative AI. Deezer’s toggle targets “fully” AI-generated music. Spotify’s labels focus on AI artist identities. The same song could be treated differently on each service.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Platform numbers are self-reported.&lt;/strong&gt; Spotify’s and Deezer’s figures come from the companies themselves, and their detection methods are not independently audited in what they published.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Surveys measure different things.&lt;/strong&gt; SurveyMonkey and Allianz both run web panels, and they define “use” differently: daily or weekly in one, at least weekly in the other, across different countries. I would treat them as signals pointing the same way, without lining the numbers up side by side.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;what-i-would-love-to-see-next&quot;&gt;What I would love to see next&lt;/h2&gt;
-
-&lt;p&gt;If you make music with AI, I would encourage you to disclose it proudly and early. Labels work best when creators supply them, and honest credit builds trust with listeners far faster than any detector can. If you are a listener, try the labels and toggles as they land and notice how they change the way you discover music. And if you build products, take the lesson from those survey numbers: people welcome AI that helps them, and they want to stay in control of it.&lt;/p&gt;
-
-&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Spotify:&lt;/strong&gt; &lt;a href=&quot;https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/&quot;&gt;Prioritizing human artistry&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;YouTube:&lt;/strong&gt; &lt;a href=&quot;https://blog.youtube/news-and-events/youtube-music-ai-labels/&quot;&gt;YouTube Music adds new labels for AI music&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;SurveyMonkey:&lt;/strong&gt; &lt;a href=&quot;https://www.surveymonkey.com/curiosity/surveymonkey-research-ai-sentiment-study/&quot;&gt;AI Sentiment Study&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Allianz:&lt;/strong&gt; &lt;a href=&quot;https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/economic-research/publications/specials/en/2026/october/20261014-allianz-pulse-2026-on-ai.pdf&quot;&gt;Allianz Pulse 2026 on AI&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Spotify, YouTube Music and Deezer are all moving to label or filter AI-generated music, at the same moment surveys show AI settling into everyday life with plenty of caution attached.</summary></entry><entry><title type="html">Sanxingdui and the First Real Box Office Test for AI Cinema</title><link href="/2026/10/22/sanxingdui-ai-film-box-office.html" rel="alternate" type="text/html" title="Sanxingdui and the First Real Box Office Test for AI Cinema" /><published>2026-10-22T00:00:00-07:00</published><updated>2026-10-22T00:00:00-07:00</updated><id>/2026/10/22/sanxingdui-ai-film-box-office</id><content type="html" xml:base="/2026/10/22/sanxingdui-ai-film-box-office.html">&lt;p&gt;For years, the AI film conversation has lived on social feeds, festival screens and demo reels. On October 23 it walks into a cinema and asks people to buy a ticket. I find that genuinely exciting, and a little nerve-racking, because box office numbers are about the most honest feedback a filmmaker can get.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/sanxingdui-ai-film-oct-22.jpg&quot; alt=&quot;A packed cinema audience lit by a giant screen showing an ancient bronze mask dissolving into glowing digital patterns&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;a-permitted-feature-made-with-ai&quot;&gt;A permitted feature, made with AI&lt;/h2&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://www.globaltimes.cn/page/202610/1372724.shtml&quot;&gt;Global Times reports&lt;/a&gt; that Sanxingdui is China’s first fully AI-generated feature film to receive a theatrical release permit, and that it is set to hit cinemas on Friday, October 23. The promotional material is credited to Bona Film Group, and one of the film’s producers, Jiang Defu, is Bona’s COO.&lt;/p&gt;
-
-&lt;p&gt;The story draws on the Sanxingdui ruins in Sichuan Province, famous for their striking bronze masks and sculptures from the ancient Shu civilization. According to producer Qu Jixiaojiang, the film uses mysterious symbols engraved on those bronzes to link an ancient civilization with a future confronting superintelligent AI. She told Global Times that the team consulted Sanxingdui experts on separating established archaeological evidence from open academic questions and cinematic imagination. I love that detail. It suggests a team that cared about getting the history right while it played with the future.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-work-behind-it&quot;&gt;The work behind it&lt;/h2&gt;
-
-&lt;p&gt;I want to linger on the production story, because it pushes back on the myth that AI films come from typing a prompt and waiting. Here are the figures, all as reported by Global Times from the filmmakers:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;More than two years&lt;/strong&gt; of development.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;More than 1.2 million&lt;/strong&gt; preliminary images generated.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;More than 100&lt;/strong&gt; full-film iterations before reaching the final cut, and Qu said the team substantially reworked the film from beginning to end at least five times.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Over 10 million yuan&lt;/strong&gt; to make, which Global Times puts at about $1.5 million.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;17 professional functions&lt;/strong&gt;, according to Jiang, with roles covering screenwriting, directing, production, art design, cinematography, lighting, sound and editing.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Jiang also described a step I think every creator working with generative tools will recognize. Images that looked fine on a phone did not necessarily hold up on a cinema screen, so different groups of reviewers went through the film frame by frame to find problems. That is craft, and a lot of it.&lt;/p&gt;
-
-&lt;p&gt;Global Times also reports that the film was presented at the Cannes Film Festival, where an international trailer was released, and that Malaysia plans to release it on the same Friday, with talks under way in markets including Russia and France.&lt;/p&gt;
-
-&lt;h2 id=&quot;why-this-is-the-real-test&quot;&gt;Why this is the real test&lt;/h2&gt;
-
-&lt;p&gt;A release permit gets a film onto screens, and from there the audience gets the final say.&lt;/p&gt;
-
-&lt;p&gt;The producers seem very aware of that. Global Times notes that online reactions to the trailer included skepticism, with some people asking why they should pay for images that seem cheap to create. Qu said she understood those reservations, and that the team would judge its work by the responses of people who actually watch the film, positive and negative. Whether the film recoups its cost is, in Global Times’ words, a question the industry is watching closely.&lt;/p&gt;
-
-&lt;p&gt;One quote from Qu stuck with me: “Audiences still expect a story worth watching.” I think that is the whole game. Opening weekend will tell us far more than the “first” label ever could, and I will be watching the numbers with real interest.&lt;/p&gt;
-
-&lt;h2 id=&quot;ai-films-are-finding-other-doors-too&quot;&gt;AI films are finding other doors too&lt;/h2&gt;
-
-&lt;p&gt;Theatrical release is one route. Several other moves show how many paths are opening up for this kind of work.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Connected TV.&lt;/strong&gt; &lt;a href=&quot;https://www.televisual.com/news/wonder-strikes-distribution-deal-to-include-ai-films/&quot;&gt;Televisual reports&lt;/a&gt; that Wonder Studios struck a deal with Foundation Distribution to bring AI-native content from emerging filmmakers to TV streaming services via platforms such as Roku, Samsung TV and Amazon. First up is the second season of Wonder’s anthology Beyond the Loop. Wonder says the series has drawn 14.8 million combined views across all platforms, and Season 2 was executive produced by CapCut, ElevenLabs, OpenArt and invideo. Each film will appear as its own title, which feels like a sign of respect for the filmmakers.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;A volume studio.&lt;/strong&gt; In a &lt;a href=&quot;https://www.einpresswire.com/article/947535011/tricoast-advanced-technology-studios-launches-global-ai-feature-film-production-company-with-captive-distribution&quot;&gt;press release&lt;/a&gt;, TriCoast Advanced Technology Studios says it aims for 35 or more features a year once fully operational, at an average production cost of $500,000, distributed through its affiliate TriCoast Worldwide. The company says its films are made with a “Human-in-the-Loop” workflow, where human writers, directors, performers and supervisors guide and approve all AI-generated output. These are TriCoast’s own plans and projections.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Tools inside enterprise budgets.&lt;/strong&gt; &lt;a href=&quot;https://runway.com/news/company-news/runway-claude-marketplace&quot;&gt;Runway announced&lt;/a&gt; on October 20 that eligible enterprise customers can buy Runway Creative through Claude Marketplace using part of their existing Anthropic commitment. Runway Creative bundles models including Gen-4.5, Aleph 2.0, Seedance 2.5, Kling 4.0 and ElevenLabs V4, and Claude powers the reasoning behind Runway Agent. Runway says more than 65 million creators, filmmakers and marketing teams use its tools.&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;Longer generations.&lt;/strong&gt; &lt;a href=&quot;https://videogen.io/news/videogen-model-1-launch&quot;&gt;VideoGen says&lt;/a&gt; its Model 1 turns text prompts and images into finished, multi-shot videos up to ten minutes long, with a limited private-partner rollout that began October 20. VideoGen also says it expects Model 1 to cost more than 50% less than comparable models based on internal validation, with official benchmarks and third-party validation still underway.&lt;/p&gt;
-
-&lt;h2 id=&quot;keeping-it-honest&quot;&gt;Keeping it honest&lt;/h2&gt;
-
-&lt;p&gt;A few things I would keep in mind as the story unfolds:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;A permit is not demand.&lt;/strong&gt; Sanxingdui clearing regulators is meaningful. Ticket sales are what will show whether audiences care.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Self-reported numbers.&lt;/strong&gt; TriCoast’s output plans, VideoGen’s cost and length claims, Runway’s 65 million users and Wonder’s view counts all come from the companies themselves.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Context on the source.&lt;/strong&gt; Global Times is a state-affiliated outlet, so I would read its framing with care and look for box office data from other sources after opening.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;go-and-watch-then-go-and-make&quot;&gt;Go and watch, then go and make&lt;/h2&gt;
-
-&lt;p&gt;If Sanxingdui reaches a cinema near you, I would love for you to see it with an open mind and judge it as a film. And if you make things yourself, try these tools on something small and personal. Keep people at the heart of the work, give credit to the humans who shaped it, and use likenesses and voices only with consent. Then read the original coverage for yourself, because each piece has detail I could not fit here.&lt;/p&gt;
-
-&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Global Times:&lt;/strong&gt; &lt;a href=&quot;https://www.globaltimes.cn/page/202610/1372724.shtml&quot;&gt;China’s first fully AI-generated feature film to hit cinemas on Friday&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Televisual:&lt;/strong&gt; &lt;a href=&quot;https://www.televisual.com/news/wonder-strikes-distribution-deal-to-include-ai-films/&quot;&gt;Wonder strikes distribution deal to include AI content&lt;/a&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Runway:&lt;/strong&gt; &lt;a href=&quot;https://runway.com/news/company-news/runway-claude-marketplace&quot;&gt;Runway Joins Claude Marketplace&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">Bona Film Group&apos;s Sanxingdui, reported as China&apos;s first fully AI-generated feature with a theatrical release permit, opens in cinemas on October 23, and its audience will tell us more than any launch announcement can.</summary></entry></feed>
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Between October 22 and 24, NVIDIA Bolt, Ollama&apos;s Phonon speech stack, and Tencent WeVisOne-VL each landed pieces you can wire into a laptop or Jetson loop that chats, speaks, and grounds what a camera sees.</summary></entry></feed>

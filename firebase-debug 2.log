@@ -1,0 +1,54 @@
+[debug] [2026-12-07T18:34:07.337Z] ----------------------------------------------------------------------
+[debug] [2026-12-07T18:34:07.338Z] Command:       /opt/homebrew/Cellar/node/25.2.1/bin/node /opt/homebrew/bin/firebase deploy
+[debug] [2026-12-07T18:34:07.338Z] CLI Version:   15.38.1
+[debug] [2026-12-07T18:34:07.338Z] Platform:      darwin
+[debug] [2026-12-07T18:34:07.338Z] Node Version:  v25.2.1
+[debug] [2026-12-07T18:34:07.338Z] Detected Agent: unknown
+[debug] [2026-12-07T18:34:07.338Z] Time:          Mon Dec 07 2026 10:34:07 GMT-0800 (Pacific Standard Time)
+[debug] [2026-12-07T18:34:07.338Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-07T18:34:07.667Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-07T18:34:07.667Z] > authorizing via signed-in user (lmoroney@gmail.com)
+[debug] [2026-12-07T18:34:07.667Z] [iam] checking project laurence-blog-2021 for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-07T18:34:07.672Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.672Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.672Z] > refreshing access token with scopes: []
+[debug] [2026-12-07T18:34:07.672Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-07T18:34:07.673Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:07.790Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-07T18:34:07.790Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:07.790Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions [none]
+[debug] [2026-12-07T18:34:07.790Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions  x-goog-user-project=laurence-blog-2021
+[debug] [2026-12-07T18:34:07.790Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-07T18:34:07.903Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions 401
+[debug] [2026-12-07T18:34:07.903Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"CREDENTIALS_MISSING","metadata":{"method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions","service":"cloudresourcemanager.googleapis.com"}}]}}
+[debug] [2026-12-07T18:34:07.903Z] Got a 401 Unauthenticated error for a call that required authentication. Refreshing tokens.
+[debug] [2026-12-07T18:34:07.903Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.903Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.903Z] > refreshing access token with scopes: []
+[debug] [2026-12-07T18:34:07.903Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-07T18:34:07.903Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:07.952Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-07T18:34:07.952Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:07.952Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/laurence-blog-2021:testIamPermissions had HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-12-07T18:34:07.953Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.953Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:07.953Z] > refreshing access token with scopes: []
+[debug] [2026-12-07T18:34:07.954Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-07T18:34:07.954Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:07.999Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-07T18:34:07.999Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:08.000Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/laurence-blog-2021 [none]
+[debug] [2026-12-07T18:34:08.317Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/laurence-blog-2021 401
+[debug] [2026-12-07T18:34:08.317Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/laurence-blog-2021 {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED"}}
+[debug] [2026-12-07T18:34:08.317Z] Got a 401 Unauthenticated error for a call that required authentication. Refreshing tokens.
+[debug] [2026-12-07T18:34:08.317Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:08.317Z] Checked if tokens are valid: false, expires at: 1796500787751
+[debug] [2026-12-07T18:34:08.317Z] > refreshing access token with scopes: []
+[debug] [2026-12-07T18:34:08.318Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-07T18:34:08.318Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:08.371Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-12-07T18:34:08.371Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-07T18:34:08.372Z] Request to https://firebase.googleapis.com/v1beta1/projects/laurence-blog-2021 had HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[error] 
+[error] Error: Assertion failed: resolving hosting target of a site with no site name or target name. This should have caused an error earlier
