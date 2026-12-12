@@ -16,11 +16,11 @@
 
 ## => Site Settings
 ##############################
-text_skin: "ocean" # "default" (default), "dark", "forest", "ocean", "chocolate", "orange"
-highlight_theme: "tomorrow" # "default" (default), "tomorrow", "tomorrow-night", "tomorrow-night-eighties", "tomorrow-night-blue", "tomorrow-night-bright"
+text_skin: "quiet" # "default" (default), "dark", "forest", "ocean", "chocolate", "orange"
+highlight_theme: "tomorrow-night" # "default" (default), "tomorrow", "tomorrow-night", "tomorrow-night-eighties", "tomorrow-night-blue", "tomorrow-night-bright"
 url     : # the base hostname & protocol for your site e.g. https://www.someone.com
 baseurl : # does not include hostname
-title   : Laurence Moroney - The AI Guy. 
+title   : Laurence Moroney
 description: > # this means to ignore newlines until "Language & timezone"
   This is the blog and general web site of Laurence Moroney, AI expert and advisor, speaker, researcher, and author.
 
@@ -62,8 +62,8 @@ repository_tree: master
 ## => Paths
 ##############################
 paths:
-  root    : /about.html # title link url, "/" (default)
-  home    : /about.html # home layout url, "/" (default)
+  root    : / # title link url, "/" (default)
+  home    : / # home layout url, "/" (default)
   archive : /archive.html # "/archive.html" (default)
   rss     : # "/feed.xml" (default)
 

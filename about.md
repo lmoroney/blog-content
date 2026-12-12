@@ -7,7 +7,7 @@ key: page-about
 
 ---
 
-I'm Laurence Moroney:  I am a best-selling AI author, and award winning researcher. I'm freelancing as an advisor on Artificial Intelligence and Machine Learning. Please get in touch if you want to learn more. 
+I'm Laurence Moroney:  I am a best-selling AI author, and award winning researcher. I'm Director of AI at Arm, where I'm focusing on bringing artificial intelligence to every possible device. Please get in touch if you want to learn more. 
 
 I particularly love to speak at events, and you can see more about this on my speaking page, or check out my professional speaking and advisory pages [here](https://writerof.ai)
 
@@ -30,26 +30,26 @@ For many years, I led AI Advocacy at Google, where I spent a lot of time educati
 
 ![Korea Bootcamp](/assets/korea.jpeg)
 
-I get daily questions from developers or students who want to know how to get started with a *career* in AI. With this in mind, we like to inspire, connected with the education initiative by:
+I got daily questions from developers and students who wanted to know how to get started with a *career* in AI. With this in mind, we worked to inspire them, connected with the education initiative:
 
-- I designed a [certificate curriculum and test](https://www.tensorflow.org/certificate) that demonstrates to potential employers that the person with this certificate has gained expertise in building AI and ML systems for common scenarios like Computer Vision, Natural Language Processing, and Sequence modeling.
+- I designed a [certificate curriculum and test](https://www.tensorflow.org/certificate) that demonstrated to potential employers that the person with this certificate had gained expertise in building AI and ML systems for common scenarios like Computer Vision, Natural Language Processing, and Sequence modeling.
 
-- I work with communities like [Google Developer Groups](https://developers.google.com/community/gdg), [TensorFlow User Groups](https://www.tensorflow.org/community/groups), and many more to help them have material for their meet-ups, and when possible, attend them ourselves.
+- I worked with communities like [Google Developer Groups](https://developers.google.com/community/gdg), [TensorFlow User Groups](https://www.tensorflow.org/community/groups), and many more to help them have material for their meet-ups, and when possible, attended them myself.
 
-- I drive the messaging and narratives used by Google at major events. I was privileged to help write the keynotes for [Google IO](https://youtu.be/D_mVOAXcrtc) this year!
+- I drove the messaging and narratives used by Google at major events, and I was privileged to help write the keynotes for [Google IO](https://youtu.be/D_mVOAXcrtc)!
 
-- I deliver keynote conferences at developer events. The largest I ever did was at a [Google Developer Days in Shanghai](https://youtu.be/Vf4oac3EViU) that got streamed to 10 million people!
+- I delivered keynotes at developer conferences. The largest I ever did was at a [Google Developer Days in Shanghai](https://youtu.be/Vf4oac3EViU) that got streamed to 10 million people!
 
-- I regularly keynote hackathons, workshops and bootcamps. My recent favorite (in the picture above), as for a [Korean AI bootcamp](https://developers-kr.googleblog.com/2020/09/mlbootcamp_11.html) that I got to kick off along with Jeff Dean and Andrew Ng.
+- I regularly gave keynotes at hackathons, workshops and bootcamps. A favorite (in the picture above) was a [Korean AI bootcamp](https://developers-kr.googleblog.com/2020/09/mlbootcamp_11.html) that I got to kick off along with Jeff Dean and Andrew Ng.
 
 ## Inform:
 ![Youtube Thumbnail](/assets/hqdefault.jpeg)
 
-Developers need regular updates on frameworks, technology, and roadmaps, and it's my job to drive this forward for Google AI. 
+Developers need regular updates on frameworks, technology, and roadmaps, and it was my job to drive this forward for Google AI. 
 
-- The TensorFlow YouTube Channel has regular updates and how-tos
-- We drive, create, and present talks and workshops at conferences like Google IO and the TensorFlow Dev Summit
-- We write and run the TensorFlow blog and regularly contribute to other Google outreach.
+- We ran the TensorFlow YouTube Channel with regular updates and how-tos
+- We drove, created, and presented talks and workshops at conferences like Google IO and the TensorFlow Dev Summit
+- We wrote and ran the TensorFlow blog and regularly contributed to other Google outreach.
 
 ## My Writing
 

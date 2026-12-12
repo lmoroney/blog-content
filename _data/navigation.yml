@@ -1,6 +1,6 @@
 header:
 
-  - title: Home
+  - title: About
     url: /about.html
 
   - title: Blog
@@ -11,6 +11,9 @@ header:
 
   - title: Teaching
     url: /teaching.html
+
+  - title: AI Movies
+    url: /ai-movies.html
 
   - title: Datasets
     url: /datasets.html

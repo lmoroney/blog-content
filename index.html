@@ -1,0 +1,70 @@
+---
+layout: page
+full_width: true
+show_title: false
+comment: false
+sharing: false
+---
+{%- assign tag_names = "ai:AI|media:Media and film" | split: "|" -%}
+{%- assign featured = site.posts | first -%}
+
+<div class="q-home">
+
+  <section class="q-hero">
+    <h1>Notes on AI you can run, tune and build with.</h1>
+    <p class="q-lede">Best-selling AI author and award-winning researcher. I write about small and local models, fine-tuning, AI in movie making, and the stories we tell about the future.</p>
+  </section>
+
+  {%- if featured -%}
+  {%- assign _parts = featured.content | split: '<img src="' -%}
+  {%- assign _img = nil -%}
+  {%- if _parts.size > 1 -%}{%- assign _img = _parts[1] | split: '"' | first -%}{%- endif -%}
+  {%- assign _tag = featured.tags | first -%}
+  <section class="q-featured" aria-label="Featured post">
+    {%- if _img -%}
+    <a href="{{ featured.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ _img }}" alt=""></a>
+    {%- endif -%}
+    <div class="q-featured__body">
+      <p class="q-meta">{{ featured.date | date: "%b %-d, %Y" }}</p>
+      <h2><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h2>
+      <p>{{ featured.excerpt | strip_html | truncatewords: 45 }}</p>
+      <a class="q-readmore" href="{{ featured.url | relative_url }}">Read the post</a>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <section class="q-latest" aria-label="Latest posts">
+    <div class="q-latest__head">
+      <h2>Latest</h2>
+      <a href="{{ '/archive.html' | relative_url }}">All posts</a>
+    </div>
+    {%- for post in site.posts offset: 1 limit: 8 -%}
+    {%- assign _tag = post.tags | first -%}
+    <article class="q-row">
+      <p class="q-meta">{{ post.date | date: "%b %-d, %Y" }}</p>
+      <div class="q-row__body">
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      </div>
+    </article>
+    {%- endfor -%}
+  </section>
+
+  <section class="q-cards" aria-label="More from Laurence">
+    <a class="q-card" href="{{ '/writing.html' | relative_url }}">
+      <span class="q-kicker">Books</span>
+      <span class="q-card__title">Fine-Tuning AI</span>
+      <span class="q-card__text">My newest book with O'Reilly, on building models you own and run privately.</span>
+    </a>
+    <a class="q-card" href="{{ '/teaching.html' | relative_url }}">
+      <span class="q-kicker">Teaching</span>
+      <span class="q-card__title">12 LinkedIn Learning courses</span>
+      <span class="q-card__text">From AI basics to building local agents with Gemma and Ollama.</span>
+    </a>
+    <a class="q-card" href="{{ '/ai-movies.html' | relative_url }}">
+      <span class="q-kicker">AI Movies</span>
+      <span class="q-card__title">On Location, Grandfather (Paradox)</span>
+      <span class="q-card__text">Films and trailers made with generative AI.</span>
+    </a>
+  </section>
+
+</div>

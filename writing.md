@@ -10,6 +10,12 @@ I enjoy writing, and am delighted to have written many books, including several 
 
 ## Programming Books
 
+My two most recent books are both with O'Reilly. *Fine-Tuning AI* is a practical guide to building your own domain-specific language models that you can own and run privately, moving beyond prompt engineering and expensive API calls. It covers preparing your data, adaptation techniques like LoRA, multimodal models, and optimizing, quantizing and serving your models in production. *AI and ML for Coders in PyTorch* is a code-first introduction to AI and machine learning for programmers, with very little advanced math, covering computer vision, natural language processing, sequence modeling and generative AI with Hugging Face, plus deploying your models to the web and the cloud.
+
+2026 [Fine-Tuning AI](https://www.oreilly.com/library/view/fine-tuning-ai/0642572310455/) (O'Reilly)
+
+2025 [AI and ML for Coders in PyTorch](https://www.oreilly.com/library/view/ai-and-ml/9781098199166/) (O'Reilly)
+
 2021 [AI and Machine Learning for On-Device Developers](https://www.oreilly.com/library/view/ai-and-machine/9781098101732/) (O'Reilly)
 
 2020 [AI and Machine Learning for Coders](https://amzn.to/2Ry8683) (O'Reilly)

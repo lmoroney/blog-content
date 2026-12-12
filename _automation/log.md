@@ -17,3 +17,4 @@ Areas: local-ai, fine-tuning, ai-movies, scifi-tv, ai-sports (no rotation: pick 
 | 2026-12-09 | local-ai + ai-movies (on demand) | _posts/2026-12-09-apple-fastframes-interactive-video.md | published (deployed from MacBook) + X (with image); LinkedIn pending |
 | 2026-12-10 | fine-tuning + local-ai | _drafts/2026-12-10-atlantic-models-that-say-i-dont-know.md | draft deleted (not published) |
 | 2026-12-11 | local-ai + fine-tuning | _drafts/2026-12-11-minicpm5-olympiad-math-on-your-phone.md | draft deleted (not published) |
+| 2026-12-12 | ai-movies | _posts/2026-12-12-born-of-the-tide-hybrid-ai-animation.md | published + X + LinkedIn (with image) |
