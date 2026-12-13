@@ -18,3 +18,4 @@ Areas: local-ai, fine-tuning, ai-movies, scifi-tv, ai-sports (no rotation: pick 
 | 2026-12-10 | fine-tuning + local-ai | _drafts/2026-12-10-atlantic-models-that-say-i-dont-know.md | draft deleted (not published) |
 | 2026-12-11 | local-ai + fine-tuning | _drafts/2026-12-11-minicpm5-olympiad-math-on-your-phone.md | draft deleted (not published) |
 | 2026-12-12 | ai-movies | _posts/2026-12-12-born-of-the-tide-hybrid-ai-animation.md | published + X + LinkedIn (with image) |
+| 2026-12-13 | local-ai | _posts/2026-12-13-molmo-3-open-3d-vision.md | in _posts for review (not deployed, social not posted) |

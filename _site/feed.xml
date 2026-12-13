@@ -1,5 +1,80 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-12T08:43:00-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Laurence Moroney</title><subtitle>This is the blog and general web site of Laurence Moroney, AI expert and advisor, speaker, researcher, and author.
-</subtitle><author><name>Laurence Moroney</name></author><entry><title type="html">Born of the Tide: A Feature-Length Look at Hybrid AI Animation</title><link href="http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation.html" rel="alternate" type="text/html" title="Born of the Tide: A Feature-Length Look at Hybrid AI Animation" /><published>2026-12-12T00:00:00-08:00</published><updated>2026-12-12T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation</id><content type="html" xml:base="http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation.html">&lt;p&gt;Most of the AI films I’ve written about this year have been short, or experimental, or both. This week a full animated feature came along that I’ve been hoping to see for a while: one made by experienced animators who kept their craft at the center and used AI to do some of the heaviest lifting. It’s called &lt;em&gt;Born of the Tide&lt;/em&gt;, it runs 105 minutes, and it started streaming in China on December 5. What excites me most isn’t that AI was involved. It’s how it was involved, because the approach is one that any of us making films can learn from. Let me walk you through it.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-13T08:48:25-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Laurence Moroney</title><subtitle>This is the blog and general web site of Laurence Moroney, AI expert and advisor, speaker, researcher, and author.
+</subtitle><author><name>Laurence Moroney</name></author><entry><title type="html">Molmo 3: Small Open Vision Models That Understand Depth and 3D Space</title><link href="http://localhost:4000/2026/12/13/molmo-3-open-3d-vision.html" rel="alternate" type="text/html" title="Molmo 3: Small Open Vision Models That Understand Depth and 3D Space" /><published>2026-12-13T00:00:00-08:00</published><updated>2026-12-13T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/13/molmo-3-open-3d-vision</id><content type="html" xml:base="http://localhost:4000/2026/12/13/molmo-3-open-3d-vision.html">&lt;p&gt;I spend a lot of time thinking about what it takes for a model to be useful in the physical world, and one thing keeps coming up: understanding where things are. Most vision models can tell you there is a mug on the table. Far fewer can tell you how far away it is, which way its surface faces, or where to grab it. Ai2’s new Molmo 3 family takes that problem on directly, in models small enough to run on a single workstation GPU. Let me walk you through what was released, what the numbers say, where the caveats are, and how you could try it this week.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/molmo3-3d-dec-13.jpg&quot; alt=&quot;A small robot arm on a wooden workbench in warm evening light, reaching toward a ceramic mug, with soft glowing depth contour lines and faint 3D grid points hovering over the objects&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-ai2-released&quot;&gt;What Ai2 released&lt;/h2&gt;
+
+&lt;p&gt;According to &lt;a href=&quot;https://allenai.org/blog/molmo3&quot;&gt;Ai2’s announcement&lt;/a&gt;, published on December 3 as the last of four releases in its “Beyond the Model” week, Molmo 3 comes in two sizes, &lt;strong&gt;4B and 8B&lt;/strong&gt;. Both checkpoints are in the &lt;a href=&quot;https://huggingface.co/collections/allenai/molmo3&quot;&gt;Molmo 3 collection on Hugging Face&lt;/a&gt;, and the &lt;a href=&quot;https://huggingface.co/allenai/Molmo3-8B&quot;&gt;8B model card&lt;/a&gt; lists an Apache 2.0 license with research and education as the intended use.&lt;/p&gt;
+
+&lt;p&gt;Molmo 3 builds on Molmo 2’s image and video understanding and adds a set of spatial skills:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Depth and distance&lt;/strong&gt;: estimating how far away an object or a point is.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Surface normals&lt;/strong&gt;: working out which way a surface is facing.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Multi-view pointing&lt;/strong&gt;: finding the same point across different camera views, and noticing when it is hidden.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Grounding in 3D&lt;/strong&gt;: finding objects from a plain-language description and returning points, segmentation masks or 3D bounding boxes, with segmentation built into the model.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;One detail I liked is a confidence threshold, so you can ask the model to say “no match” instead of forcing an answer. Ai2’s example is lovely in its simplicity: show it photos of a kettle and it can show where to grip it and which way to move it.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-the-numbers-say&quot;&gt;What the numbers say&lt;/h2&gt;
+
+&lt;p&gt;All of these come from Ai2’s own evaluations, so read them as the lab’s claims until others reproduce them.&lt;/p&gt;
+
+&lt;p&gt;On Ai2’s Depth-Eval, the 8B model scores &lt;strong&gt;83.0&lt;/strong&gt;, against 62.0 for Gemini 4 Argon. The 4B model scores 83.6, which tells you size is not doing all the work here. On distance estimation, the 8B reaches 76.0% against 58.3% for Gemini 4 Argon. The biggest gap is on 3D multi-view pointing, where the 8B scores 66.6 and GPT-6 Astra scores 12.3.&lt;/p&gt;
+
+&lt;p&gt;For spatial reasoning, the 4B model averages &lt;strong&gt;64.5&lt;/strong&gt; across seven benchmarks, ahead of the much larger Qwen3.8-27B at 55.1. Ai2 sums up the general picture this way: “these gains come without a broad decline in general visual understanding.”&lt;/p&gt;
+
+&lt;p&gt;What I appreciate is that the announcement shows where Molmo 3 does not win:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Gemini 4 Argon is ahead on PixMoPoints-Eval2 (89.0 against 86.8), on segmentation (69.5 against 68.7 mIoU) and on CrossPoint correspondence (92.2% against 90.1%).&lt;/li&gt;
+  &lt;li&gt;On the SACo/Gold segmentation test, SAM 3 scores 92.2 mIoU against 84.0 for Molmo 3 8B, partly because SAM 3 is better at knowing when not to return a mask.&lt;/li&gt;
+  &lt;li&gt;Long-video understanding dips a little compared with Molmo 2.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;A model that tells you where it loses is a model whose wins I find easier to trust.&lt;/p&gt;
+
+&lt;h2 id=&quot;why-this-matters-for-robots&quot;&gt;Why this matters for robots&lt;/h2&gt;
+
+&lt;p&gt;Ai2 says the work is motivated by robotics, augmented reality and 3D reconstruction, and it tested the 4B model as the backbone of a vision-language-action model. On the LIBERO benchmark it matched Qwen at 98.2%. On the harder RoboTwin 2.0 Hard set it scored &lt;strong&gt;28.7%&lt;/strong&gt;, against 16.3% for Qwen3.5-4B.&lt;/p&gt;
+
+&lt;p&gt;Two things are worth keeping in mind. These are simulation benchmarks, and the model card is clear that Molmo 3 is out of scope for directly predicting robot actions. It is a perception and reasoning model you build on, which is exactly the piece that small robot projects have been missing. If you have read my earlier post on &lt;a href=&quot;/2026/10/23/robot-brains-for-builders.html&quot;&gt;robot brains for builders&lt;/a&gt;, this is the kind of open component I hoped would arrive.&lt;/p&gt;
+
+&lt;h2 id=&quot;open-with-a-few-pieces-still-to-come&quot;&gt;Open, with a few pieces still to come&lt;/h2&gt;
+
+&lt;p&gt;Ai2’s announcement describes Molmo 3 as open weights, data and code, including 11 new datasets such as DepthPoints, NormPoints and MultiViewPoints, plus a tech report, an interactive explainer and a demo of the 8B model on the Ai2 Playground. When I checked, the weights and the model and processor code were available, along with a vLLM implementation that supports the pointing and segmentation heads. The &lt;a href=&quot;https://github.com/allenai/molmo3&quot;&gt;training repository&lt;/a&gt; still said “Code coming soon”, and the model card described the new datasets as ones Ai2 will release. As &lt;a href=&quot;https://www.unite.ai/ai2-releases-open-weight-molmo-3-for-3d-vision-and-spatial-reasoning/&quot;&gt;Unite.AI&lt;/a&gt; put it, the open release is not complete yet.&lt;/p&gt;
+
+&lt;p&gt;There is also a licensing detail to read carefully. The weights are Apache 2.0, but the model card warns that some of the training datasets carry academic, non-commercial restrictions. If you plan to ship something, check those sources first.&lt;/p&gt;
+
+&lt;p&gt;The model card is also honest about limits: 3D accuracy is better indoors, unusual lenses like panoramas hurt it, masks are not pixel-precise, and it is weaker on complex step-by-step reasoning. It also flags misuse risks such as tracking people without their consent.&lt;/p&gt;
+
+&lt;h2 id=&quot;try-it-this-week&quot;&gt;Try it this week&lt;/h2&gt;
+
+&lt;p&gt;The model card recommends at least &lt;strong&gt;16 GB of GPU memory for the 4B&lt;/strong&gt; and &lt;strong&gt;24 GB for the 8B&lt;/strong&gt;, with more for long videos or many images. It needs &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;transformers&lt;/code&gt; 5.2 or later, and loading it looks like this:&lt;/p&gt;
+
+&lt;div class=&quot;language-python highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;torch&lt;/span&gt;
+&lt;span class=&quot;kn&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;transformers&lt;/span&gt; &lt;span class=&quot;kn&quot;&gt;import&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;AutoModelForImageTextToText&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;AutoProcessor&lt;/span&gt;
+
+&lt;span class=&quot;n&quot;&gt;model_id&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;&lt;span class=&quot;s&quot;&gt;allenai/Molmo3-8B&lt;/span&gt;&lt;span class=&quot;sh&quot;&gt;&quot;&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;processor&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;AutoProcessor&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;from_pretrained&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;model_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;trust_remote_code&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;bp&quot;&gt;True&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;span class=&quot;n&quot;&gt;model&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;AutoModelForImageTextToText&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;from_pretrained&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;
+    &lt;span class=&quot;n&quot;&gt;model_id&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;trust_remote_code&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;bp&quot;&gt;True&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;dtype&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;torch&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;bfloat16&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;).&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;cuda&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;().&lt;/span&gt;&lt;span class=&quot;nf&quot;&gt;eval&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;()&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;The card’s full example adds a small &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;generate&lt;/code&gt; helper that decodes the points and masks along with the text. It also links to community quantizations for llama.cpp, Ollama and LM Studio, though Ai2 does not document a quantized path itself, so test those against the full model before you rely on them.&lt;/p&gt;
+
+&lt;p&gt;Here is my encouragement. Take a photo of your own desk, ask Molmo 3 how far away your coffee cup is and where you would grab it, and compare the answer with a tape measure. If you have a small robot arm, try it as the eyes for a pick-and-place experiment. If you don’t have a GPU, the Ai2 Playground lets you try the 8B model in your browser. Spatial understanding in a 4B model with open weights is a real gift to builders, and I can’t wait to see what you make with it.&lt;/p&gt;
+
+&lt;h2 id=&quot;read-the-sources&quot;&gt;Read the sources&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Ai2:&lt;/strong&gt; &lt;a href=&quot;https://allenai.org/blog/molmo3&quot;&gt;Molmo 3 announcement&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Hugging Face:&lt;/strong&gt; &lt;a href=&quot;https://huggingface.co/collections/allenai/molmo3&quot;&gt;Molmo 3 collection&lt;/a&gt; and &lt;a href=&quot;https://huggingface.co/allenai/Molmo3-8B&quot;&gt;Molmo3-8B model card&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;GitHub:&lt;/strong&gt; &lt;a href=&quot;https://github.com/allenai/molmo3&quot;&gt;allenai/molmo3&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Unite.AI:&lt;/strong&gt; &lt;a href=&quot;https://www.unite.ai/ai2-releases-open-weight-molmo-3-for-3d-vision-and-spatial-reasoning/&quot;&gt;Ai2 Releases Open-Weight Molmo 3 for 3D Vision and Spatial Reasoning&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Ai2 has released Molmo 3, open-weight 4B and 8B vision-language models that estimate depth, surface orientation and 3D object positions. On Ai2&apos;s Depth-Eval the 8B model scores 83.0 against 62.0 for Gemini 4 Argon, and the model card asks for a 16 GB GPU for the 4B and 24 GB for the 8B.</summary></entry><entry><title type="html">Born of the Tide: A Feature-Length Look at Hybrid AI Animation</title><link href="http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation.html" rel="alternate" type="text/html" title="Born of the Tide: A Feature-Length Look at Hybrid AI Animation" /><published>2026-12-12T00:00:00-08:00</published><updated>2026-12-12T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation</id><content type="html" xml:base="http://localhost:4000/2026/12/12/born-of-the-tide-hybrid-ai-animation.html">&lt;p&gt;Most of the AI films I’ve written about this year have been short, or experimental, or both. This week a full animated feature came along that I’ve been hoping to see for a while: one made by experienced animators who kept their craft at the center and used AI to do some of the heaviest lifting. It’s called &lt;em&gt;Born of the Tide&lt;/em&gt;, it runs 105 minutes, and it started streaming in China on December 5. What excites me most isn’t that AI was involved. It’s how it was involved, because the approach is one that any of us making films can learn from. Let me walk you through it.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;/assets/born-of-the-tide-dec-12.jpg&quot; alt=&quot;An animator&apos;s desk at dusk with hand-drawn storyboard sketches of boats and waves pinned above a monitor, a glowing 3D wireframe of a wooden boat floating over the desk, and warm lamplight&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
 
@@ -100,7 +175,73 @@
 
 &lt;p&gt;For a long time, the conversation about hallucination has felt like something only the biggest labs could address. Atlantic points somewhere much friendlier. A small team took open base models, used LoRA adapters with SFT and DPO, borrowed other open models as writers and judges, and spent about $1,300 in total to push a 4B model toward honesty. Then they published the weak spots alongside the wins.&lt;/p&gt;
 
-&lt;p&gt;That’s exactly the kind of work I wrote &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt; to help people do: taking an open model and shaping its behavior for the job you care about, from preparing your data to LoRA and preference tuning, and serving the result locally. Whether or not you pick up the book, I hope you’ll try teaching a small model when to say “I don’t know.” It’s one of the most valuable things you can give it.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Krummholz AI, a small team in Belfast, Maine, has released Atlantic 27B 1.0 and Atlantic Lite 4B 1.0 under Apache 2.0. Both are LoRA fine-tunes trained to search before they guess and to abstain when they can&apos;t verify an answer. On the company&apos;s 832-question gate, the 4B model&apos;s confidently wrong answers fell from 14 to 1.</summary></entry><entry><title type="html">Cohere Transcribe 2 Nano: Accurate Speech Recognition in 450M Parameters</title><link href="http://localhost:4000/2026/12/09/cohere-transcribe-2-nano.html" rel="alternate" type="text/html" title="Cohere Transcribe 2 Nano: Accurate Speech Recognition in 450M Parameters" /><published>2026-12-09T00:00:00-08:00</published><updated>2026-12-09T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/09/cohere-transcribe-2-nano</id><content type="html" xml:base="http://localhost:4000/2026/12/09/cohere-transcribe-2-nano.html">&lt;p&gt;I have a soft spot for speech recognition, because it is the piece that turns a pile of models on your desk into something you can actually talk to. This week Cohere released Transcribe 2, and alongside it a small sibling called Transcribe 2 Nano at just 450 million parameters. Both are open weights under Apache 2.0, both add word-level timestamps and automatic language detection, and Nano is designed to run on your own devices. Let me walk you through what Cohere announced, what the numbers say, and how you could try it this week.&lt;/p&gt;
+&lt;p&gt;That’s exactly the kind of work I wrote &lt;a href=&quot;https://t.co/ccMTtmviP1&quot;&gt;&lt;em&gt;Fine-Tuning AI&lt;/em&gt;&lt;/a&gt; to help people do: taking an open model and shaping its behavior for the job you care about, from preparing your data to LoRA and preference tuning, and serving the result locally. Whether or not you pick up the book, I hope you’ll try teaching a small model when to say “I don’t know.” It’s one of the most valuable things you can give it.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Krummholz AI, a small team in Belfast, Maine, has released Atlantic 27B 1.0 and Atlantic Lite 4B 1.0 under Apache 2.0. Both are LoRA fine-tunes trained to search before they guess and to abstain when they can&apos;t verify an answer. On the company&apos;s 832-question gate, the 4B model&apos;s confidently wrong answers fell from 14 to 1.</summary></entry><entry><title type="html">Apple’s FastFrames: AI Video You Can Steer in Real Time</title><link href="http://localhost:4000/2026/12/09/apple-fastframes-interactive-video.html" rel="alternate" type="text/html" title="Apple’s FastFrames: AI Video You Can Steer in Real Time" /><published>2026-12-09T00:00:00-08:00</published><updated>2026-12-09T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/09/apple-fastframes-interactive-video</id><content type="html" xml:base="http://localhost:4000/2026/12/09/apple-fastframes-interactive-video.html">&lt;p&gt;Most AI video today works like ordering a meal: you write a prompt, wait, and see what arrives. I have always found the more exciting idea to be video you can steer while it is being made, where you press a key and the camera moves right then, like walking through a world as it is imagined. This week Apple’s FastFrames research, a pair of video models designed to respond in around 50 milliseconds, reached a wider audience. The code is on GitHub and the model weights are on Hugging Face. Let me walk you through what they built, the clever insight behind it, and what you would need to try it.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/assets/fastframes-dec-09.jpg&quot; alt=&quot;A glowing monitor on a wooden desk at dusk showing a soft dreamlike valley landscape mid-transition, with a keyboard in front and two keys lit warm amber, and a coil of film strip and a cup of coffee beside it&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;what-apple-released&quot;&gt;What Apple released&lt;/h2&gt;
+
+&lt;p&gt;The paper is &lt;a href=&quot;https://arxiv.org/abs/2611.23226&quot;&gt;FastFrames: Video Generation at Interactive Latency&lt;/a&gt;, from Gene Chou, Vladlen Koltun and colleagues. It was first posted in mid-November, and Apple’s &lt;a href=&quot;https://machinelearning.apple.com/research/fastframes-video-generation&quot;&gt;machine learning research site&lt;/a&gt; and &lt;a href=&quot;https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/&quot;&gt;9to5Mac’s coverage&lt;/a&gt; brought it to a wider audience this week. Chou did the work while at Apple and is now at Cornell.&lt;/p&gt;
+
+&lt;p&gt;There are two models:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;FastFrames-S&lt;/strong&gt;, at &lt;strong&gt;1.3 billion parameters&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;FastFrames-L&lt;/strong&gt;, at &lt;strong&gt;14 billion parameters&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Both are autoregressive video diffusion models, which means they build the video a piece at a time and can react to new input as they go. According to the &lt;a href=&quot;https://huggingface.co/apple/FastFrames-S&quot;&gt;FastFrames-S model card&lt;/a&gt;, the small model is built on Wan2.1’s 1.3B text-to-video model, uses just two diffusion steps, and outputs 832 by 480 video at 16 frames per second.&lt;/p&gt;
+
+&lt;h2 id=&quot;the-insight-look-at-the-whole-pipeline&quot;&gt;The insight: look at the whole pipeline&lt;/h2&gt;
+
+&lt;p&gt;This is the part I love, because it is a lesson for anyone optimizing AI systems. When people try to make video models faster, they usually focus on the big diffusion network. The FastFrames team profiled the whole pipeline instead, and found that two parts usually treated as fixed overhead, decoding the frames back into pixels and updating the model’s memory cache, took &lt;strong&gt;more than half&lt;/strong&gt; of the total time.&lt;/p&gt;
+
+&lt;p&gt;So they replaced those parts with lightweight alternatives. The &lt;a href=&quot;https://github.com/apple-aiml-research/ml-fastframes&quot;&gt;GitHub README&lt;/a&gt; shows the result for the small model: the pixel decoder now takes under a millisecond, and a full step comes in at about 35 milliseconds.&lt;/p&gt;
+
+&lt;p&gt;The headline numbers from the paper:&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;FastFrames-S produces a frame in &lt;strong&gt;36 milliseconds&lt;/strong&gt; on a single NVIDIA B200 GPU, about 28 responses per second. The authors say it matches the quality of a leading model that is nearly 8 times slower.&lt;/li&gt;
+  &lt;li&gt;FastFrames-L takes 45 milliseconds on a node of eight B200 GPUs. 9to5Mac reports that on a single B200 it takes 158 milliseconds, so the big model needs serious hardware to feel instant.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Why 50 milliseconds? 9to5Mac explains that research suggests people start to notice delay at around 50 to 60 milliseconds. Get below that, and the response should feel immediate.&lt;/p&gt;
+
+&lt;h2 id=&quot;steering-a-world-with-your-keyboard&quot;&gt;Steering a world with your keyboard&lt;/h2&gt;
+
+&lt;p&gt;The most fun demo applies FastFrames to LingBot, an existing model where you move a camera through a generated world with the keyboard. According to 9to5Mac, the delay between pressing a key and seeing the camera move dropped from &lt;strong&gt;827 milliseconds to 52&lt;/strong&gt;. That is the difference between a slideshow and something that feels like a game.&lt;/p&gt;
+
+&lt;p&gt;9to5Mac also reports a blind test against the original LingBot. 72% of participants found the FastFrames version more responsive, against 9% who preferred the original. On photorealism, most people saw no difference, and slightly more preferred the original. I appreciate that honesty. Speed came with a small cost in looks for some viewers, and the published results show it.&lt;/p&gt;
+
+&lt;p&gt;For filmmakers, this is where my imagination goes. Imagine scouting a location that doesn’t exist yet, or blocking out a camera move by actually flying it, before anyone builds a set. That is my speculation, not a claim from Apple, but tools like this are the first step toward it.&lt;/p&gt;
+
+&lt;h2 id=&quot;trying-it-yourself&quot;&gt;Trying it yourself&lt;/h2&gt;
+
+&lt;p&gt;The release is research code, and the requirements are clear in the README: Linux on x86-64, an NVIDIA GPU, and a driver that supports CUDA 12.8. There is no Mac support yet, and the authors list running interactive video models on-device as future work. The README doesn’t give a memory requirement, so start with the small model.&lt;/p&gt;
+
+&lt;p&gt;Once you have downloaded the checkpoints using the repository’s guide, generating a clip looks like this:&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;uv &lt;span class=&quot;nb&quot;&gt;sync
+&lt;/span&gt;uv run python scripts/generate.py &lt;span class=&quot;nt&quot;&gt;--model&lt;/span&gt; ff-s &lt;span class=&quot;nt&quot;&gt;--checkpoint-dir&lt;/span&gt; checkpoints &lt;span class=&quot;se&quot;&gt;\&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;--prompt&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;a corgi running along a beach at sunset&quot;&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;--seed&lt;/span&gt; 0 &lt;span class=&quot;nt&quot;&gt;--output&lt;/span&gt; outputs/corgi.mp4
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;There is also an interactive LingBot demo that runs in your browser on localhost.&lt;/p&gt;
+
+&lt;h2 id=&quot;what-i-would-check-first&quot;&gt;What I would check first&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;The license.&lt;/strong&gt; The code is under the Apple Sample Code License, the model is listed under Apple’s own model license on Hugging Face, and the LingBot parts carry a non-commercial CC BY-NC-SA 4.0 license. Read those before you build anything commercial.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The speed figures are on B200s.&lt;/strong&gt; These are top-end data center GPUs. Your own card will likely be slower, so measure before you promise anyone real time.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;480p is the ceiling for now.&lt;/strong&gt; The authors name higher resolution and better long-term consistency as open problems.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;The quality claims are the authors’ own,&lt;/strong&gt; measured against models they chose. Independent comparisons will tell us more.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
+
+&lt;p&gt;For a long time, generating video felt like rendering: submit a job and wait. FastFrames shows that with careful engineering, a 1.3B model can respond quickly enough to feel alive. And the lesson behind it applies to all of us: profile everything, because the slow part is often not where you expect.&lt;/p&gt;
+
+&lt;p&gt;If you have a Linux box with a recent NVIDIA card, clone the repo this week and try the LingBot demo. Press a key, watch the world move, and think about what you could make if every video tool felt this responsive. I would love to hear what you build.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Apple researchers have released FastFrames, two video generation models at 1.3B and 14B parameters built for interactive use. The 1.3B model produces each new frame in about 36 milliseconds on a single B200 GPU, and Apple has published the code and model weights.</summary></entry><entry><title type="html">Cohere Transcribe 2 Nano: Accurate Speech Recognition in 450M Parameters</title><link href="http://localhost:4000/2026/12/09/cohere-transcribe-2-nano.html" rel="alternate" type="text/html" title="Cohere Transcribe 2 Nano: Accurate Speech Recognition in 450M Parameters" /><published>2026-12-09T00:00:00-08:00</published><updated>2026-12-09T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/09/cohere-transcribe-2-nano</id><content type="html" xml:base="http://localhost:4000/2026/12/09/cohere-transcribe-2-nano.html">&lt;p&gt;I have a soft spot for speech recognition, because it is the piece that turns a pile of models on your desk into something you can actually talk to. This week Cohere released Transcribe 2, and alongside it a small sibling called Transcribe 2 Nano at just 450 million parameters. Both are open weights under Apache 2.0, both add word-level timestamps and automatic language detection, and Nano is designed to run on your own devices. Let me walk you through what Cohere announced, what the numbers say, and how you could try it this week.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;/assets/transcribe-nano-dec-09.jpg&quot; alt=&quot;A small silver microphone on a wooden desk in warm evening light, in front of an open laptop showing soft glowing sound waves flowing into neat lines of abstract light, with a notebook and a steaming cup of tea nearby&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
 
@@ -173,73 +314,7 @@
 
 &lt;p&gt;A few years ago, good multilingual speech recognition meant sending your audio to a cloud service. Now a 450M model with word timestamps, released under a license you can build a business on, is ready to download. That changes what one developer can make on a weekend: a private dictation tool, a searchable archive of your own recordings, captions for a video, or the ears for a local voice assistant.&lt;/p&gt;
 
-&lt;p&gt;So here is my suggestion for this week. Pick an hour of audio you care about, a podcast episode, a lecture, or a recording of your own team meeting with permission, and run Nano on it on your own machine. Look at the timestamps, look at the mistakes, and ask what you could build if this ran quietly in the background on every device you own. I would love to hear what you try.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Cohere has released Transcribe 2 (2B) and Transcribe 2 Nano (450M), open-weight speech recognition models under Apache 2.0 with word-level timestamps and language detection across 14 languages. Cohere reports 4.39% English word error rate for the 2B model and 5.22% for Nano, both ahead of Whisper large-v3.</summary></entry><entry><title type="html">Apple’s FastFrames: AI Video You Can Steer in Real Time</title><link href="http://localhost:4000/2026/12/09/apple-fastframes-interactive-video.html" rel="alternate" type="text/html" title="Apple’s FastFrames: AI Video You Can Steer in Real Time" /><published>2026-12-09T00:00:00-08:00</published><updated>2026-12-09T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/09/apple-fastframes-interactive-video</id><content type="html" xml:base="http://localhost:4000/2026/12/09/apple-fastframes-interactive-video.html">&lt;p&gt;Most AI video today works like ordering a meal: you write a prompt, wait, and see what arrives. I have always found the more exciting idea to be video you can steer while it is being made, where you press a key and the camera moves right then, like walking through a world as it is imagined. This week Apple’s FastFrames research, a pair of video models designed to respond in around 50 milliseconds, reached a wider audience. The code is on GitHub and the model weights are on Hugging Face. Let me walk you through what they built, the clever insight behind it, and what you would need to try it.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/fastframes-dec-09.jpg&quot; alt=&quot;A glowing monitor on a wooden desk at dusk showing a soft dreamlike valley landscape mid-transition, with a keyboard in front and two keys lit warm amber, and a coil of film strip and a cup of coffee beside it&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;what-apple-released&quot;&gt;What Apple released&lt;/h2&gt;
-
-&lt;p&gt;The paper is &lt;a href=&quot;https://arxiv.org/abs/2611.23226&quot;&gt;FastFrames: Video Generation at Interactive Latency&lt;/a&gt;, from Gene Chou, Vladlen Koltun and colleagues. It was first posted in mid-November, and Apple’s &lt;a href=&quot;https://machinelearning.apple.com/research/fastframes-video-generation&quot;&gt;machine learning research site&lt;/a&gt; and &lt;a href=&quot;https://9to5mac.com/2026/12/08/apples-experimental-ai-model-lets-users-interact-with-video-as-it-is-generated/&quot;&gt;9to5Mac’s coverage&lt;/a&gt; brought it to a wider audience this week. Chou did the work while at Apple and is now at Cornell.&lt;/p&gt;
-
-&lt;p&gt;There are two models:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;FastFrames-S&lt;/strong&gt;, at &lt;strong&gt;1.3 billion parameters&lt;/strong&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;FastFrames-L&lt;/strong&gt;, at &lt;strong&gt;14 billion parameters&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Both are autoregressive video diffusion models, which means they build the video a piece at a time and can react to new input as they go. According to the &lt;a href=&quot;https://huggingface.co/apple/FastFrames-S&quot;&gt;FastFrames-S model card&lt;/a&gt;, the small model is built on Wan2.1’s 1.3B text-to-video model, uses just two diffusion steps, and outputs 832 by 480 video at 16 frames per second.&lt;/p&gt;
-
-&lt;h2 id=&quot;the-insight-look-at-the-whole-pipeline&quot;&gt;The insight: look at the whole pipeline&lt;/h2&gt;
-
-&lt;p&gt;This is the part I love, because it is a lesson for anyone optimizing AI systems. When people try to make video models faster, they usually focus on the big diffusion network. The FastFrames team profiled the whole pipeline instead, and found that two parts usually treated as fixed overhead, decoding the frames back into pixels and updating the model’s memory cache, took &lt;strong&gt;more than half&lt;/strong&gt; of the total time.&lt;/p&gt;
-
-&lt;p&gt;So they replaced those parts with lightweight alternatives. The &lt;a href=&quot;https://github.com/apple-aiml-research/ml-fastframes&quot;&gt;GitHub README&lt;/a&gt; shows the result for the small model: the pixel decoder now takes under a millisecond, and a full step comes in at about 35 milliseconds.&lt;/p&gt;
-
-&lt;p&gt;The headline numbers from the paper:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;FastFrames-S produces a frame in &lt;strong&gt;36 milliseconds&lt;/strong&gt; on a single NVIDIA B200 GPU, about 28 responses per second. The authors say it matches the quality of a leading model that is nearly 8 times slower.&lt;/li&gt;
-  &lt;li&gt;FastFrames-L takes 45 milliseconds on a node of eight B200 GPUs. 9to5Mac reports that on a single B200 it takes 158 milliseconds, so the big model needs serious hardware to feel instant.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Why 50 milliseconds? 9to5Mac explains that research suggests people start to notice delay at around 50 to 60 milliseconds. Get below that, and the response should feel immediate.&lt;/p&gt;
-
-&lt;h2 id=&quot;steering-a-world-with-your-keyboard&quot;&gt;Steering a world with your keyboard&lt;/h2&gt;
-
-&lt;p&gt;The most fun demo applies FastFrames to LingBot, an existing model where you move a camera through a generated world with the keyboard. According to 9to5Mac, the delay between pressing a key and seeing the camera move dropped from &lt;strong&gt;827 milliseconds to 52&lt;/strong&gt;. That is the difference between a slideshow and something that feels like a game.&lt;/p&gt;
-
-&lt;p&gt;9to5Mac also reports a blind test against the original LingBot. 72% of participants found the FastFrames version more responsive, against 9% who preferred the original. On photorealism, most people saw no difference, and slightly more preferred the original. I appreciate that honesty. Speed came with a small cost in looks for some viewers, and the published results show it.&lt;/p&gt;
-
-&lt;p&gt;For filmmakers, this is where my imagination goes. Imagine scouting a location that doesn’t exist yet, or blocking out a camera move by actually flying it, before anyone builds a set. That is my speculation, not a claim from Apple, but tools like this are the first step toward it.&lt;/p&gt;
-
-&lt;h2 id=&quot;trying-it-yourself&quot;&gt;Trying it yourself&lt;/h2&gt;
-
-&lt;p&gt;The release is research code, and the requirements are clear in the README: Linux on x86-64, an NVIDIA GPU, and a driver that supports CUDA 12.8. There is no Mac support yet, and the authors list running interactive video models on-device as future work. The README doesn’t give a memory requirement, so start with the small model.&lt;/p&gt;
-
-&lt;p&gt;Once you have downloaded the checkpoints using the repository’s guide, generating a clip looks like this:&lt;/p&gt;
-
-&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;uv &lt;span class=&quot;nb&quot;&gt;sync
-&lt;/span&gt;uv run python scripts/generate.py &lt;span class=&quot;nt&quot;&gt;--model&lt;/span&gt; ff-s &lt;span class=&quot;nt&quot;&gt;--checkpoint-dir&lt;/span&gt; checkpoints &lt;span class=&quot;se&quot;&gt;\&lt;/span&gt;
-  &lt;span class=&quot;nt&quot;&gt;--prompt&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;a corgi running along a beach at sunset&quot;&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;--seed&lt;/span&gt; 0 &lt;span class=&quot;nt&quot;&gt;--output&lt;/span&gt; outputs/corgi.mp4
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;There is also an interactive LingBot demo that runs in your browser on localhost.&lt;/p&gt;
-
-&lt;h2 id=&quot;what-i-would-check-first&quot;&gt;What I would check first&lt;/h2&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;The license.&lt;/strong&gt; The code is under the Apple Sample Code License, the model is listed under Apple’s own model license on Hugging Face, and the LingBot parts carry a non-commercial CC BY-NC-SA 4.0 license. Read those before you build anything commercial.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;The speed figures are on B200s.&lt;/strong&gt; These are top-end data center GPUs. Your own card will likely be slower, so measure before you promise anyone real time.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;480p is the ceiling for now.&lt;/strong&gt; The authors name higher resolution and better long-term consistency as open problems.&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;The quality claims are the authors’ own,&lt;/strong&gt; measured against models they chose. Independent comparisons will tell us more.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;why-this-makes-me-hopeful&quot;&gt;Why this makes me hopeful&lt;/h2&gt;
-
-&lt;p&gt;For a long time, generating video felt like rendering: submit a job and wait. FastFrames shows that with careful engineering, a 1.3B model can respond quickly enough to feel alive. And the lesson behind it applies to all of us: profile everything, because the slow part is often not where you expect.&lt;/p&gt;
-
-&lt;p&gt;If you have a Linux box with a recent NVIDIA card, clone the repo this week and try the LingBot demo. Press a key, watch the world move, and think about what you could make if every video tool felt this responsive. I would love to hear what you build.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Apple researchers have released FastFrames, two video generation models at 1.3B and 14B parameters built for interactive use. The 1.3B model produces each new frame in about 36 milliseconds on a single B200 GPU, and Apple has published the code and model weights.</summary></entry><entry><title type="html">Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes</title><link href="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html" rel="alternate" type="text/html" title="Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes" /><published>2026-12-07T00:00:00-08:00</published><updated>2026-12-07T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning</id><content type="html" xml:base="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html">&lt;p&gt;I love it when an idea we use every day with language models turns up somewhere completely different and works there too. This week Mistral announced Crashtral, its first physics foundation model, which predicts how a car crumples in a frontal crash. The model is impressive on its own, but what really caught my eye is the pattern underneath it: pretrain one broad model, then fine-tune it for a new job with a small amount of data. That is exactly the recipe so many of us use with language models, and here it is saving engineers hours of supercomputer time. Let me walk you through what Mistral announced, what the numbers say, and why I think it is an encouraging sign for anyone who builds with foundation models.&lt;/p&gt;
+&lt;p&gt;So here is my suggestion for this week. Pick an hour of audio you care about, a podcast episode, a lecture, or a recording of your own team meeting with permission, and run Nano on it on your own machine. Look at the timestamps, look at the mistakes, and ask what you could build if this ran quietly in the background on every device you own. I would love to hear what you try.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Cohere has released Transcribe 2 (2B) and Transcribe 2 Nano (450M), open-weight speech recognition models under Apache 2.0 with word-level timestamps and language detection across 14 languages. Cohere reports 4.39% English word error rate for the 2B model and 5.22% for Nano, both ahead of Whisper large-v3.</summary></entry><entry><title type="html">Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes</title><link href="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html" rel="alternate" type="text/html" title="Crashtral: Fine-Tuning Lessons From a Model That Simulates Car Crashes" /><published>2026-12-07T00:00:00-08:00</published><updated>2026-12-07T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning</id><content type="html" xml:base="http://localhost:4000/2026/12/07/mistral-crashtral-fine-tuning.html">&lt;p&gt;I love it when an idea we use every day with language models turns up somewhere completely different and works there too. This week Mistral announced Crashtral, its first physics foundation model, which predicts how a car crumples in a frontal crash. The model is impressive on its own, but what really caught my eye is the pattern underneath it: pretrain one broad model, then fine-tune it for a new job with a small amount of data. That is exactly the recipe so many of us use with language models, and here it is saving engineers hours of supercomputer time. Let me walk you through what Mistral announced, what the numbers say, and why I think it is an encouraging sign for anyone who builds with foundation models.&lt;/p&gt;
 
 &lt;p&gt;&lt;img src=&quot;/assets/crashtral-dec-07.jpg&quot; alt=&quot;A glowing blue and amber wireframe mesh of a generic car, its front gently crumpled, floating above a wooden desk at dusk beside a leather notebook, a pencil and a cup of coffee&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
 
@@ -521,55 +596,4 @@
   &lt;li&gt;&lt;strong&gt;No Film School:&lt;/strong&gt; &lt;a href=&quot;https://nofilmschool.com/academy-disqualifies-animated-feature&quot;&gt;Academy disqualifies Apollo 10 ½&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;SBS:&lt;/strong&gt; &lt;a href=&quot;https://news.sbs.co.kr/english/article.do?news_id=N1008874697&quot;&gt;43 Generative AI-Made Films to Premiere in Theaters at KAIX 2026&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;&lt;strong&gt;The Korea Times:&lt;/strong&gt; &lt;a href=&quot;https://www.koreatimes.co.kr/business/20261202/ai-opens-new-creative-possibilities-for-filmmakers&quot;&gt;AI opens new creative possibilities for filmmakers&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">Gods Don&apos;t Give Gifts, the R-rated AI feature from Fable and director Zack London, opens a limited U.S. run today, missing from the Academy&apos;s record list of 38 animated contenders. In Seoul, KAIX 2026 is screening 43 AI-made films this week.</summary></entry><entry><title type="html">Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma</title><link href="http://localhost:4000/2026/12/03/flint-cellgemma-small-models.html" rel="alternate" type="text/html" title="Two Small Models Worth Your Desk This Week: Flint 1.1 and CellGemma" /><published>2026-12-03T00:00:00-08:00</published><updated>2026-12-03T00:00:00-08:00</updated><id>http://localhost:4000/2026/12/03/flint-cellgemma-small-models</id><content type="html" xml:base="http://localhost:4000/2026/12/03/flint-cellgemma-small-models.html">&lt;p&gt;Some weeks the most exciting releases are the giant ones. This week, the two that made me smile were small. On December 1, Google DeepMind released CellGemma, an open model that predicts how human cells respond to treatments, built to run on one workstation GPU. A day later, Recursive shipped Flint 1.1, an update to its open coding-agent model that you can pull straight into Ollama. One is for code and one is for cells, but they tell the same encouraging story: serious work is moving onto hardware you can actually own.&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;/assets/flint-cellgemma-dec-03.jpg&quot; alt=&quot;A compact workstation on a warm desk with a glowing code window on one side and a softly lit cell diagram on the other&quot; class=&quot;align-center&quot; /&gt;&lt;/p&gt;
-
-&lt;h2 id=&quot;flint-11-a-coding-agent-that-calls-tools-more-reliably&quot;&gt;Flint 1.1: a coding agent that calls tools more reliably&lt;/h2&gt;
-
-&lt;p&gt;Flint is Recursive’s mixture-of-experts model for coding agents. The &lt;a href=&quot;https://huggingface.co/RecursiveSI/flint-v1.1&quot;&gt;Hugging Face model card&lt;/a&gt; describes it as 39.8 billion parameters in total, with about &lt;strong&gt;2.5 billion active per token&lt;/strong&gt;. That active count is what makes it feel light when it runs. It has a 262,144-token context window and ships under Apache 2.0.&lt;/p&gt;
-
-&lt;p&gt;Version 1.1 uses the same pretrained base as the first Flint, with new post-training. The focus is tool calling, which is exactly where small agent models tend to stumble. Recursive says tool-call errors dropped sharply across six coding harnesses, with solve rates between 91.0% and 93.5% and unexecutable tool calls at or below 0.4%.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;https://ollama.com/library/flint-1.1&quot;&gt;Ollama library page&lt;/a&gt; lays out the before and after from Recursive’s own evaluations:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Terminal-Bench 2.1:&lt;/strong&gt; 54.9 to 64.5&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;SWE-bench Verified:&lt;/strong&gt; 74.2 to 76.6&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;MCP-Atlas (filtered):&lt;/strong&gt; 44.2 to 66.8&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Claude Code task completion:&lt;/strong&gt; 67% to 93.5%&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;These are vendor numbers, measured on Recursive’s harnesses and settings, so treat them as a strong hint and run your own repo tasks before you trust them. The MCP-Atlas figure also uses a filtered subset of 407 of 500 tasks, which is worth knowing when you compare it with other models.&lt;/p&gt;
-
-&lt;p&gt;The part I like most is the quantization result. Recursive reports that at 4 bits the solve rate drops only &lt;strong&gt;1.2 points&lt;/strong&gt;, compared with 3.4 points for Flint 1.0. That matters for local work, because the 4-bit download is the one most of us will actually run.&lt;/p&gt;
-
-&lt;h2 id=&quot;running-flint-on-your-own-machine&quot;&gt;Running Flint on your own machine&lt;/h2&gt;
-
-&lt;p&gt;The Ollama tags make this easy. The default and 4-bit tags are about 24 GB, and the full-precision BF16 tags are about 80 GB. There is also an NVFP4 tag for MLX on Apple Silicon.&lt;/p&gt;
-
-&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama run flint-1.1
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;If you want to try it as the brain behind Claude Code, Ollama lists a launcher for that too:&lt;/p&gt;
-
-&lt;div class=&quot;language-shell highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;ollama launch claude &lt;span class=&quot;nt&quot;&gt;--model&lt;/span&gt; flint-1.1
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;Recursive recommends temperature 1.0, top-p 0.95, top-k 20, and an output budget of at least 32K tokens for hard problems, because the model decides for itself when to reason. Its card is also honest about the limits. Long reasoning can add latency, a big context window is not a promise of even accuracy across it, and a tidy tool-call format does not stop a model from choosing a bad action. Give your agent sensible permissions, and review what it changes.&lt;/p&gt;
-
-&lt;h2 id=&quot;cellgemma-a-biology-model-on-one-gpu&quot;&gt;CellGemma: a biology model on one GPU&lt;/h2&gt;
-
-&lt;p&gt;CellGemma comes from a very different world, and I think it deserves attention from developers anyway. Google DeepMind’s &lt;a href=&quot;https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/&quot;&gt;announcement&lt;/a&gt; describes an open foundation model that predicts how human cells respond to small-molecule drugs, cytokines, CRISPR gene edits, and treatments seen in patient tumor data. It is built on the Gemma 4 E4B architecture and is about one-sixth the size of Google’s 27B cell model from last year.&lt;/p&gt;
-
-&lt;p&gt;Google says CellGemma was trained on more than &lt;strong&gt;564 million cell states&lt;/strong&gt;, and that each of nearly 20,000 human genes gets its own token. On Google’s benchmark suite, it is described as the only model in the study to beat a simple population average across all 32 evaluations, capturing nearly 50% more true biological signal than that average. The comparison models are not named in the post, so I would read the paper before leaning on that claim.&lt;/p&gt;
-
-&lt;p&gt;The lab story is the inspiring part. Researchers ran over a million simulations, screening nearly 20,000 genes and 15,000 drugs, looking for ways to make thyroid cancer cells show more of a target called GPNMB. Several of the drugs it flagged did increase GPNMB in the lab, and CAR T cells then cleared tumor cells they could not clear alone. Google calls this a laboratory proof of concept, and that is the right framing. It is one target in one cell context, and a long way from a clinic.&lt;/p&gt;
-
-&lt;p&gt;The &lt;a href=&quot;https://huggingface.co/google/cellgemma-e4b&quot;&gt;weights are on Hugging Face&lt;/a&gt; under Apache 2.0, with demos in Colab and Google AI Studio.&lt;/p&gt;
-
-&lt;h2 id=&quot;why-small-matters&quot;&gt;Why small matters&lt;/h2&gt;
-
-&lt;p&gt;Put these two side by side and the pattern is hard to miss. A coding agent with 2.5 billion active parameters that keeps its accuracy at 4 bits. A cell-response model small enough that a lab can run virtual screens on one workstation instead of renting a cluster. In both cases the work gets cheaper, more private, and easier to experiment with.&lt;/p&gt;
-
-&lt;p&gt;That is the part I want you to take away. You do not need a data center to build something meaningful this week. Pull Flint and point it at a small repo you know well, then watch how it handles your tests. If you are anywhere near biology, open the CellGemma Colab and see what a virtual screen looks like. And if you are just curious about how these models are built, both cards are well worth a read. Small models keep getting more capable, and they are ready for you to try.&lt;/p&gt;</content><author><name>Laurence Moroney</name></author><category term="ai" /><summary type="html">Recursive&apos;s Flint 1.1 brings a 40B mixture-of-experts coding agent with about 2.5B active parameters to Ollama, and Google DeepMind&apos;s CellGemma puts a cell-response model on a single workstation GPU. Both are Apache 2.0.</summary></entry></feed>
+&lt;/ul&gt;</content><author><name>Laurence Moroney</name></author><category term="media" /><summary type="html">Gods Don&apos;t Give Gifts, the R-rated AI feature from Fable and director Zack London, opens a limited U.S. run today, missing from the Academy&apos;s record list of 38 animated contenders. In Seoul, KAIX 2026 is screening 43 AI-made films this week.</summary></entry></feed>
